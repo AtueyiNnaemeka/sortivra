@@ -1,0 +1,20 @@
+{
+  "kicker": "Cách hoạt động",
+  "title": "Một điểm số, năm thành phần, trọng số cố định.",
+  "lede": "Mọi việc làm có ít nhất một kỹ năng chung với bạn (hoặc một từ trong chức danh, nếu bạn chỉ nhập vị trí) đều được chấm điểm theo cùng một cách. K điểm cao nhất sẽ được chọn. Hệ thống không học gì từ bạn và không giấu điều gì.",
+  "formula": "Công thức tính điểm",
+  "scoreWord": "điểm",
+  "missing": {
+    "title": "Khi thiếu dữ liệu",
+    "text": "Nếu tin tuyển dụng không liệt kê kỹ năng, trọng số kỹ năng được chuyển sang phần ngữ nghĩa. Nếu tắt chấm điểm ngữ nghĩa, trọng số của phần này được chuyển sang kỹ năng. Khi tin tuyển dụng không yêu cầu kinh nghiệm, hoặc bạn để trống thành phố, hình thức làm việc hay vị trí, thành phần đó được tính trung lập ở mức 0,5. Khi bằng điểm, hệ thống xếp theo mã việc làm, nên cùng một hồ sơ luôn cho cùng một thứ tự."
+  },
+  "path": {
+    "title": "Hành trình của một lượt tìm kiếm",
+    "s1": "Kỹ năng của bạn được chuẩn hóa theo từ điển bí danh (ví dụ “py” thành “python”).",
+    "s2": "Chỉ mục đảo ngược chỉ trả về những việc làm có chung kỹ năng với bạn, còn tập facet và cây AVL cho mức lương áp dụng các bộ lọc.",
+    "s3": "Mỗi việc làm trong tập được tính năm điểm thành phần; độ tương đồng cosine chạy bằng NumPy trên các vector nhúng của tập đó.",
+    "s4": "Một min-heap giới hạn kích thước K giữ lại các điểm cao nhất trong thời gian O(m log K).",
+    "s5": "Lượt chạy được lưu cùng chi tiết điểm số để trang chi tiết việc làm giải thích được mọi thứ hạng."
+  },
+  "cta": "Thử với kỹ năng của bạn"
+}

@@ -1,0 +1,61 @@
+{
+  "kicker": "Insights",
+  "title": "How fast the engine is, measured.",
+  "lede": "The optimised pipeline (inverted index + bounded heap) against a baseline (linear scan + merge sort), with identical scoring, on growing slices of the dataset. Median of repeated runs.",
+  "empty": { "title": "No benchmark results yet", "text": "Run <code>make benchmarks</code> in the repository root, then reload this page.", "running": "A benchmark is running", "runningText": "This page refreshes by itself when it finishes." },
+  "tiles": {
+    "speedup": "Speed-up at {{size}} jobs",
+    "perQuery": "{{fast}} vs {{slow}} per query",
+    "binary": "Binary search at {{size}} jobs",
+    "binarySub": "comparisons per lookup, over {{count}} sorted keys"
+  },
+  "correctness": {
+    "pass": "All correctness checks passed",
+    "fail_one": "{{count}} correctness check failed",
+    "fail_other": "{{count}} correctness checks failed",
+    "detail": "{{ok}} of {{total}} runs matched the trusted full-sort result"
+  },
+  "latency": {
+    "title": "Query latency vs dataset size",
+    "sub": "Median milliseconds per query. Lower is better.",
+    "aria": "Line chart: at {{size}} jobs the optimised pipeline takes {{fast}} and the baseline {{slow}}. Full values in the table below.",
+    "axis": "jobs in the index",
+    "baseline": "Baseline: linear scan + merge sort",
+    "optimised": "Optimised: inverted index + heap",
+    "baselineShort": "Baseline",
+    "optimisedShort": "Optimised",
+    "tooltipJobs": "{{size}} jobs",
+    "faster": "{{value}}× faster"
+  },
+  "counts": {
+    "title": "Comparisons to pick the Top 10",
+    "sub": "Key comparisons each method makes on the same scored pool. Fewer is better.",
+    "sizes": "Dataset size",
+    "aria": "Bar chart of comparisons at {{size}} jobs. Full values in the table below.",
+    "comparisons": "{{count}} comparisons",
+    "median": "median {{value}}",
+    "skipped": "Not run at this size: {{names}} (quadratic, capped at 2,000 pooled jobs)."
+  },
+  "algorithms": {
+    "heap_top_k": "Heap Top-K (used)",
+    "merge_sort": "Merge sort",
+    "quick_sort": "Quick sort",
+    "heap_sort": "Heap sort",
+    "insertion_sort": "Insertion sort",
+    "bubble_sort": "Bubble sort"
+  },
+  "table": {
+    "summary": "Table view: every benchmark row",
+    "algorithm": "Algorithm",
+    "jobs": "Jobs",
+    "median": "Median",
+    "p95": "p95",
+    "comparisons": "Comparisons",
+    "examined": "Examined",
+    "correct": "Correct",
+    "note": "Note",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "env": { "title": "Environment", "run": "Run", "seed": "Seed", "repetitions": "Repetitions" }
+}

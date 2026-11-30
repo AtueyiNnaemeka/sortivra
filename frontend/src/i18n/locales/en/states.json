@@ -1,0 +1,23 @@
+{
+  "empty": {
+    "title": "No jobs matched your skills yet",
+    "hint": "Try adding a skill or a target role, or removing a filter.",
+    "hintFiltered": "Remove a filter, or add a skill or target role to widen the search.",
+    "hintPlain": "Add a skill or a target role to widen the search.",
+    "clearFilters": "Clear filters"
+  },
+  "error": { "hint": "Check that the API is running, then try again. Your profile is kept." },
+  "loading": "Loading results",
+  "saved": {
+    "kicker": "Saved jobs",
+    "title_zero": "Nothing saved yet",
+    "title_one": "{{count}} saved job",
+    "title_other": "{{count}} saved jobs",
+    "lede": "Saved jobs live in this browser only. Clearing site data removes them.",
+    "emptyTitle": "Save jobs from your results",
+    "emptyText": "Use the bookmark button on any result card.",
+    "cta": "Start a search"
+  },
+  "notFound": { "title": "This page is not in the index", "text": "The link may be old, or mistyped.", "cta": "Back to the start" },
+  "insightsLoading": "Loading Insights"
+}

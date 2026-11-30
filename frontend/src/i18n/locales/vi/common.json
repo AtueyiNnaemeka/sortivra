@@ -1,0 +1,73 @@
+{
+  "titles": {
+    "home": "Sortivra · The Living Index",
+    "start": "Tạo hồ sơ của bạn · Sortivra",
+    "matching": "Đang tìm việc phù hợp · Sortivra",
+    "results": "Kết quả · Sortivra",
+    "resultsCount": "Top {{count}} việc làm phù hợp · Sortivra",
+    "insights": "Phân tích · Sortivra",
+    "howItWorks": "Cách hoạt động · Sortivra",
+    "saved": "Việc làm đã lưu · Sortivra",
+    "notFound": "Không tìm thấy trang · Sortivra",
+    "job": "Chi tiết việc làm · Sortivra"
+  },
+  "meta": { "description": "Sortivra xếp hạng tin tuyển dụng theo mức độ phù hợp với kỹ năng của bạn và cho bạn biết lý do." },
+  "nav": {
+    "howItWorks": "Cách hoạt động",
+    "insights": "Phân tích",
+    "saved": "Đã lưu",
+    "start": "Bắt đầu",
+    "startSearch": "Bắt đầu tìm việc",
+    "main": "Điều hướng chính",
+    "mainMobile": "Điều hướng chính (di động)",
+    "footer": "Chân trang",
+    "home": "Trang chủ Sortivra",
+    "skip": "Chuyển đến nội dung chính",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu"
+  },
+  "language": {
+    "label": "Ngôn ngữ",
+    "menu": "Chọn ngôn ngữ",
+    "current": "Ngôn ngữ: {{name}}"
+  },
+  "banner": { "startingUp": "Hệ thống tìm kiếm đang khởi động. Kết quả sẽ hiển thị ngay khi API phản hồi." },
+  "footer": {
+    "blurb": "Đồ án môn COMP50065. Tin tuyển dụng lấy từ bộ dữ liệu VietJobs (giấy phép MIT). Việc xếp hạng chạy trên các cấu trúc dữ liệu tự viết; thông tin của bạn không được lưu trừ khi bạn đồng ý.",
+    "apiDocs": "Tài liệu API"
+  },
+  "actions": {
+    "tryAgain": "Thử lại",
+    "back": "Quay lại",
+    "next": "Tiếp theo",
+    "close": "Đóng",
+    "editProfile": "Chỉnh sửa hồ sơ",
+    "clearAll": "Xóa tất cả",
+    "showAll": "Xem tất cả {{count}}",
+    "showFewer": "Thu gọn",
+    "remove": "Xóa {{name}}",
+    "save": "Lưu {{title}}",
+    "unsave": "Bỏ lưu {{title}}"
+  },
+  "state": { "on": "Bật", "off": "Tắt" },
+  "score": { "aria": "Điểm phù hợp {{value}} phần trăm" },
+  "jobCard": {
+    "rank": "Hạng {{rank}}",
+    "companyMissing": "Tin tuyển dụng không nêu tên công ty",
+    "salaryNotStated": "Chưa nêu mức lương",
+    "matched": "Phù hợp:",
+    "missing": "Còn thiếu:",
+    "more": "+{{count}}",
+    "skills": "Kỹ năng"
+  },
+  "originalAd": "Tin gốc bằng {{language}}",
+  "langName": { "en": "tiếng Anh", "vi": "tiếng Việt" },
+  "units": { "msValue": "{{value}} ms" },
+  "components": {
+    "skill": { "label": "Kỹ năng", "blurb": "Tỷ lệ kỹ năng của công việc mà bạn đã có." },
+    "semantic": { "label": "Ngữ nghĩa", "blurb": "Mức độ hồ sơ của bạn gần với nội dung tin tuyển dụng, tính bằng mô hình nhúng đa ngôn ngữ." },
+    "experience": { "label": "Kinh nghiệm", "blurb": "Số năm kinh nghiệm của bạn so với số năm mà tin tuyển dụng yêu cầu." },
+    "role": { "label": "Vị trí", "blurb": "Mức trùng khớp giữa vị trí mong muốn của bạn và chức danh tuyển dụng." },
+    "location": { "label": "Địa điểm", "blurb": "Thành phố và hình thức làm việc có phù hợp với bạn hay không." }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "close": "Close",
+  "back": "Back to results",
+  "notFound": "This job is no longer in the index",
+  "openFromResults": "Open this job from your results to see its score breakdown.",
+  "whyRank": "Why it ranks here",
+  "skills": "Skills",
+  "youHave": "You have",
+  "toLearn": "Skills to learn",
+  "noneYet": "None of the listed skills yet.",
+  "nothingMissing": "Nothing missing. You cover every listed skill.",
+  "skillsInAd": "Skills in this ad",
+  "description": "Description",
+  "requirements": "Requirements",
+  "yearsAsked_one": "{{count}}+ year asked",
+  "yearsAsked_other": "{{count}}+ years asked",
+  "scoreOf": "{{name}} score",
+  "dialog": "Job details"
+}

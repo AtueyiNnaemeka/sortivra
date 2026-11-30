@@ -1,0 +1,42 @@
+{
+  "hero": {
+    "kicker": "Danh sách việc làm đã xếp hạng",
+    "title": "Top {{count}} trong {{pool}} việc làm được xét <time>trong {{ms}}</time>",
+    "loading": "Đang xếp hạng việc làm cho bạn…",
+    "unavailable": "Chưa có kết quả",
+    "moreSkills": "+{{count}} kỹ năng",
+    "profile": "Hồ sơ của bạn",
+    "show": "Hiển thị",
+    "topK": "Top {{count}}"
+  },
+  "list": {
+    "aria": "Việc làm đã xếp hạng",
+    "only_other": "Chỉ có {{count}} việc làm phù hợp; đã hiển thị tất cả.",
+    "footer": "Chấm điểm bằng {{version}} trên chỉ mục {{index}}. Việc làm đã lưu chỉ nằm trong trình duyệt này.",
+    "footerSemantic": "Chấm điểm bằng {{version}} trên chỉ mục {{index}} · chấm điểm ngữ nghĩa: {{state}}. Việc làm đã lưu chỉ nằm trong trình duyệt này."
+  },
+  "matching": {
+    "kicker": "Đang tìm việc",
+    "working": "Đang thu hẹp chỉ mục",
+    "done": "Top {{count}} của bạn",
+    "searching": "Đang tìm trong {{total}} việc làm…",
+    "searchingUnknown": "Đang tìm trong chỉ mục…",
+    "reading": "Đang đọc chỉ mục…",
+    "pool": "{{pool}} trên {{total}} việc làm có điểm chung với bạn.",
+    "poolUnknown": "{{pool}} việc làm có điểm chung với bạn.",
+    "serverTime": "Đã xếp hạng {{count}} việc làm trong {{ms}} trên máy chủ.",
+    "onlyMatched": "Chỉ có {{count}} việc làm phù hợp.",
+    "seeAll": "Xem tất cả {{count}} kết quả",
+    "stay": "Giữ nguyên màn hình này",
+    "opening": "Sắp chuyển sang trang kết quả…",
+    "podiumNote": "Bục chỉ hiển thị top 10; toàn bộ {{count}} kết quả có ở trang kết quả.",
+    "podiumAria": "Những việc làm phù hợp nhất",
+    "skillsMatched_other": "{{count}} kỹ năng phù hợp"
+  },
+  "stages": {
+    "read": { "label": "Đọc hồ sơ của bạn", "detail": "mã hóa kỹ năng và phần giới thiệu" },
+    "find": { "label": "Tìm việc làm ứng viên", "detail": "chỉ mục đảo ngược + bộ lọc" },
+    "score": { "label": "Chấm điểm", "detail": "năm thành phần có trọng số cho mỗi việc làm" },
+    "rank": { "label": "Xếp hạng việc tốt nhất", "detail": "min-heap giới hạn Top-K" }
+  }
+}

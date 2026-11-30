@@ -1,0 +1,25 @@
+{
+  "codes": {
+    "VALIDATION_ERROR": "Một số thông tin của bạn cần được xem lại.",
+    "FILE_TOO_LARGE": "Tệp quá lớn. CV phải có dung lượng tối đa 5 MB.",
+    "RATE_LIMITED": "Bạn gửi quá nhiều yêu cầu. Vui lòng chờ một lát rồi thử lại.",
+    "INDEX_NOT_READY": "Hệ thống tìm kiếm vẫn đang khởi động. Hãy thử lại sau vài giây.",
+    "INTERNAL_ERROR": "Dịch vụ tìm kiếm gặp sự cố. Vui lòng thử lại.",
+    "NOT_FOUND": "Chúng tôi không tìm thấy nội dung bạn yêu cầu.",
+    "BAD_REQUEST": "Không hiểu được yêu cầu này hoặc loại tệp không được hỗ trợ.",
+    "NETWORK": "Không thể kết nối đến dịch vụ tìm kiếm",
+    "UNKNOWN": "Đã xảy ra lỗi. Vui lòng thử lại."
+  },
+  "fieldIssue": "Hãy kiểm tra mục “{{field}}”.",
+  "fields": {
+    "skills": "kỹ năng",
+    "experience_years": "số năm kinh nghiệm",
+    "target_roles": "vị trí mong muốn",
+    "preferred_locations": "thành phố",
+    "preferred_work_modes": "hình thức làm việc",
+    "summary": "giới thiệu ngắn",
+    "k": "số lượng kết quả",
+    "filters": "bộ lọc",
+    "body": "yêu cầu"
+  }
+}

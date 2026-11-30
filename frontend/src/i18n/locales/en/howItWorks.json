@@ -1,0 +1,20 @@
+{
+  "kicker": "How it works",
+  "title": "One score, five parts, fixed weights.",
+  "lede": "Every job that shares at least one skill (or a title word, if you only gave roles) is scored the same way. The highest K scores win. Nothing is learned from you and nothing is hidden.",
+  "formula": "Score formula",
+  "scoreWord": "score",
+  "missing": {
+    "title": "When data is missing",
+    "text": "If an ad lists no skills, the skill weight moves to the meaning (semantic) part. If semantic scoring is switched off, its weight moves to skills. When an ad gives no experience requirement, or you leave cities, work modes or roles empty, that part scores a neutral 0.5. Ties are broken by job ID, so the same profile always gives the same order."
+  },
+  "path": {
+    "title": "The path of one search",
+    "s1": "Your skills are normalised against an alias dictionary (for example “py” becomes “python”).",
+    "s2": "The inverted index returns only jobs that share a skill with you, and facet sets and the AVL salary tree apply filters.",
+    "s3": "Each pooled job gets its five component scores; cosine similarity runs in NumPy over the pooled embeddings.",
+    "s4": "A bounded min-heap of size K keeps the best scores in O(m log K) time.",
+    "s5": "The run is stored with its breakdown so the job detail can explain every rank."
+  },
+  "cta": "Try it with your skills"
+}

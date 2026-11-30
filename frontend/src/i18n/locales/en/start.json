@@ -1,0 +1,81 @@
+{
+  "intro": {
+    "eyebrow": "Build your profile",
+    "title": "Tell the index what you bring.",
+    "text": "Three short steps. Nothing is stored on the server unless you tick the box on step 3.",
+    "progress": "Progress"
+  },
+  "steps": { "skills": "Skills", "experience": "Experience and roles", "preferences": "Preferences" },
+  "stepCount": "Step {{current}} of {{total}}",
+  "cv": {
+    "drop": "Drop your CV here",
+    "reading": "Reading {{name}}…",
+    "found_one": "Found {{count}} skill in {{name}}",
+    "found_other": "Found {{count}} skills in {{name}}",
+    "yearsDetected_one": "About {{count}} year of experience detected. Check the chips below.",
+    "yearsDetected_other": "About {{count}} years of experience detected. Check the chips below.",
+    "checkChips": "Check the chips below and add anything we missed.",
+    "hint": "PDF, DOCX or TXT, up to 5 MB. The file is read in memory and not stored.",
+    "choose": "Choose a file",
+    "chooseAnother": "Choose another file",
+    "errFormat": "Use a PDF, DOCX or TXT file.",
+    "errSize": "The CV must be 5 MB or smaller.",
+    "errRead": "We could not read that file.",
+    "tooBig": "It is over 5 MB.",
+    "keep": "Your profile is not lost.",
+    "typeInstead": "Type skills instead"
+  },
+  "skills": {
+    "label": "Type your skills",
+    "hint": "Start typing for suggestions. Paste a comma-separated list to add many at once.",
+    "placeholder": "python, sql, excel…",
+    "or": "or"
+  },
+  "experience": {
+    "years": "Years of experience",
+    "yearsNone": "none yet",
+    "yearsValue_one": "{{count}} year",
+    "yearsValue_other": "{{count}} years",
+    "roles": "Target roles",
+    "rolesHint": "Suggestions come from real job titles in the index.",
+    "rolesPlaceholder": "Data Engineer, Kế toán…",
+    "summary": "Short summary",
+    "optional": "(optional)",
+    "summaryHint": "A sentence or two about what you do. It feeds the semantic part of the score.",
+    "summaryPlaceholder": "I build data pipelines in Python and SQL…"
+  },
+  "prefs": {
+    "cities": "Cities",
+    "citiesHint": "Leave empty to consider every city.",
+    "citiesError": "City list unavailable right now; you can skip this.",
+    "citiesPlaceholder": "Hà Nội, Hồ Chí Minh…",
+    "workMode": "Work mode",
+    "workModeHint": "Pick any that suit you, or none.",
+    "k": "How many matches?",
+    "kGroup": "Number of matches",
+    "top": "Top {{count}}",
+    "consent": "Store my profile on the server",
+    "consentHint": "Off by default. When off, your profile is kept in memory for this session only and never written to the database.",
+    "submit": "Show my matches",
+    "saving": "Saving…",
+    "saveError": "{{reason}} Your answers are kept; try again in a moment."
+  },
+  "chipInput": {
+    "added_one": "{{label}}: {{count}} added",
+    "added_other": "{{label}}: {{count}} added",
+    "suggestions": "{{label}} suggestions",
+    "max": "Maximum of {{max}} reached"
+  },
+  "validation": {
+    "skillsMax": "Keep it to {{max}} skills or fewer",
+    "yearsType": "Enter a number of years",
+    "yearsMin": "Years cannot be negative",
+    "yearsMax": "Use {{max}} years or fewer",
+    "rolesMax": "Keep it to {{max}} roles or fewer",
+    "summaryMax": "Keep the summary under {{max}} characters",
+    "citiesMax": "Pick {{max}} cities or fewer",
+    "kMin": "Show at least 1 job",
+    "kMax": "Show at most {{max}} jobs",
+    "needSomething": "Add at least one skill (step 1) or one target role, so there is something to search with."
+  }
+}

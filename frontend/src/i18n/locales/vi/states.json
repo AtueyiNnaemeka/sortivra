@@ -1,0 +1,22 @@
+{
+  "empty": {
+    "title": "Chưa có việc làm nào phù hợp với kỹ năng của bạn",
+    "hint": "Hãy thử thêm một kỹ năng hoặc vị trí mong muốn, hoặc bỏ bớt một bộ lọc.",
+    "hintFiltered": "Hãy bỏ một bộ lọc, hoặc thêm kỹ năng hay vị trí mong muốn để mở rộng tìm kiếm.",
+    "hintPlain": "Hãy thêm kỹ năng hoặc vị trí mong muốn để mở rộng tìm kiếm.",
+    "clearFilters": "Xóa bộ lọc"
+  },
+  "error": { "hint": "Hãy kiểm tra API đã chạy chưa, rồi thử lại. Hồ sơ của bạn vẫn được giữ." },
+  "loading": "Đang tải kết quả",
+  "saved": {
+    "kicker": "Việc làm đã lưu",
+    "title_zero": "Chưa lưu việc làm nào",
+    "title_other": "{{count}} việc làm đã lưu",
+    "lede": "Việc làm đã lưu chỉ nằm trong trình duyệt này. Xóa dữ liệu trang web sẽ xóa chúng.",
+    "emptyTitle": "Lưu việc làm từ trang kết quả",
+    "emptyText": "Dùng nút đánh dấu trên mỗi thẻ kết quả.",
+    "cta": "Bắt đầu tìm việc"
+  },
+  "notFound": { "title": "Không tìm thấy trang này trong chỉ mục", "text": "Liên kết có thể đã cũ hoặc bị gõ sai.", "cta": "Về trang đầu" },
+  "insightsLoading": "Đang tải trang Phân tích"
+}

@@ -1,0 +1,31 @@
+{
+  "kicker": "The Living Index",
+  "headline": "Tìm công việc phù hợp với bạn, <em>xếp hạng theo mức độ phù hợp.</em>",
+  "lede": "Mỗi điểm sáng phía sau dòng chữ này là một tin tuyển dụng trong chỉ mục. Hãy cho Sortivra biết kỹ năng của bạn và xem chỉ mục thu hẹp lại còn vài việc làm phù hợp nhất, kèm lý do cho từng thứ hạng.",
+  "cta": { "primary": "Tìm việc phù hợp với tôi", "secondary": "Cách tính điểm", "cue": "Cuộn xuống để khám phá" },
+  "stats": { "jobs": "Việc làm trong chỉ mục", "search": "Thời gian tìm kiếm điển hình", "searchValue": "< 50 ms", "semantic": "Chấm điểm ngữ nghĩa" },
+  "sample": {
+    "label": "Ví dụ về một kết quả được xếp hạng",
+    "meta": "Acme Vietnam · Hà Nội · Kết hợp",
+    "caption": "Thẻ minh họa. Kết quả thật của bạn lấy từ chỉ mục đang hoạt động."
+  },
+  "how": {
+    "kicker": "Ba bước",
+    "title": "Từ danh sách kỹ năng đến danh sách việc làm được xếp hạng.",
+    "s1": { "title": "Cho chúng tôi biết kỹ năng của bạn", "text": "Tải CV lên hoặc nhập kỹ năng. Thêm số năm kinh nghiệm, vị trí mong muốn và các thành phố bạn muốn làm việc." },
+    "s2": { "title": "Chúng tôi tìm trong chỉ mục", "text": "Chỉ mục đảo ngược chỉ lấy những việc làm có chung kỹ năng với bạn. Bộ lọc thu hẹp thêm danh sách." },
+    "s3": { "title": "Xem vì sao bạn xếp hạng như vậy", "text": "Mỗi việc làm có năm điểm thành phần, kết hợp theo trọng số cố định. Một heap giữ lại K việc tốt nhất; mỗi thẻ đều nêu rõ lý do." }
+  },
+  "engine": {
+    "kicker": "Bên dưới chỉ mục",
+    "title": "Cấu trúc dữ liệu tự viết, mỗi loại một nhiệm vụ.",
+    "inverted": { "name": "Chỉ mục đảo ngược", "text": "Kỹ năng → danh sách việc làm, nên chỉ những việc có chung kỹ năng mới được chấm điểm." },
+    "heap": { "name": "Min-heap Top-K", "text": "Giữ K việc tốt nhất trong O(m log K) thay vì sắp xếp toàn bộ." },
+    "avl": { "name": "Cây AVL cho mức lương", "text": "Truy vấn khoảng cân bằng cho bộ lọc mức lương." },
+    "binary": { "name": "Tìm kiếm nhị phân", "text": "Gợi ý tự động trên danh sách bí danh kỹ năng và chức danh đã sắp xếp." },
+    "hash": { "name": "Loại trùng bằng SHA-256", "text": "Các tin đăng lặp lại được gộp thành một trước khi lập chỉ mục." },
+    "embedding": { "name": "Mô hình nhúng đa ngôn ngữ", "text": "So sánh tin tuyển dụng tiếng Việt và tiếng Anh theo ý nghĩa, không chỉ theo từ khóa." },
+    "note": "Có đo đạc, không chỉ tuyên bố: <link>trang Phân tích</link> so sánh quy trình tối ưu với quét tuần tự và sắp xếp toàn bộ trên cùng dữ liệu."
+  },
+  "final": { "title": "Kỹ năng của bạn chính là câu truy vấn.", "text": "Chỉ mất khoảng một phút để điền. Không cần tài khoản, không cần đăng ký.", "cta": "Bắt đầu tìm việc" }
+}

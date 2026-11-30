@@ -1,0 +1,27 @@
+{
+  "title": "Bộ lọc",
+  "toggle": "Bộ lọc",
+  "toggleCount": "Bộ lọc ({{count}})",
+  "close": "Đóng bộ lọc",
+  "active": "Bộ lọc đang áp dụng",
+  "removeFilter": "Bỏ bộ lọc {{name}}",
+  "loadError": "Không tải được bộ lọc. Kết quả vẫn hoạt động bình thường khi không có bộ lọc.",
+  "showResults": "Xem kết quả",
+  "groups": {
+    "category": "Ngành nghề",
+    "location": "Địa điểm",
+    "workMode": "Hình thức làm việc",
+    "employmentType": "Loại hợp đồng",
+    "salary": "Mức lương hằng tháng (triệu VND)"
+  },
+  "search": { "label": "Tìm địa điểm", "placeholder": "Tìm thành phố…", "none": "Không có địa điểm phù hợp" },
+  "salary": {
+    "min": "Mức lương tối thiểu (triệu VND)",
+    "max": "Mức lương tối đa (triệu VND)",
+    "minPlaceholder": "Tối thiểu",
+    "maxPlaceholder": "Tối đa",
+    "hint": "Các tin đăng nằm trong khoảng {{min}}–{{max}}. Tin không nêu mức lương sẽ bị ẩn khi bạn đặt khoảng lương.",
+    "chip": "{{min}}–{{max}} VND",
+    "any": "không giới hạn"
+  }
+}

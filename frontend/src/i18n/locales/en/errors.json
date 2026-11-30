@@ -1,0 +1,25 @@
+{
+  "codes": {
+    "VALIDATION_ERROR": "Some of your answers need a second look.",
+    "FILE_TOO_LARGE": "That file is too large. The CV must be 5 MB or smaller.",
+    "RATE_LIMITED": "Too many requests. Please wait a moment and try again.",
+    "INDEX_NOT_READY": "Search is still starting up. Try again in a few seconds.",
+    "INTERNAL_ERROR": "The search service ran into a problem. Please try again.",
+    "NOT_FOUND": "We could not find what you asked for.",
+    "BAD_REQUEST": "That request could not be understood or the file type is not supported.",
+    "NETWORK": "Could not reach the search service",
+    "UNKNOWN": "Something went wrong. Please try again."
+  },
+  "fieldIssue": "Check the “{{field}}” field.",
+  "fields": {
+    "skills": "skills",
+    "experience_years": "years of experience",
+    "target_roles": "target roles",
+    "preferred_locations": "cities",
+    "preferred_work_modes": "work mode",
+    "summary": "summary",
+    "k": "number of matches",
+    "filters": "filters",
+    "body": "request"
+  }
+}

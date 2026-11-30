@@ -1,0 +1,44 @@
+{
+  "hero": {
+    "kicker": "Your ranked shortlist",
+    "title": "Top {{count}} of {{pool}} jobs checked <time>in {{ms}}</time>",
+    "loading": "Ranking your matches…",
+    "unavailable": "Results unavailable",
+    "moreSkills": "+{{count}} skills",
+    "profile": "Your profile",
+    "show": "Show",
+    "topK": "Top {{count}}"
+  },
+  "list": {
+    "aria": "Ranked jobs",
+    "only_one": "Only {{count}} job matched; showing all of them.",
+    "only_other": "Only {{count}} jobs matched; showing all of them.",
+    "footer": "Scored with {{version}} on index {{index}}. Saved jobs stay in this browser only.",
+    "footerSemantic": "Scored with {{version}} on index {{index}} · semantic scoring {{state}}. Saved jobs stay in this browser only."
+  },
+  "matching": {
+    "kicker": "Matching",
+    "working": "Narrowing the field",
+    "done": "Your top {{count}}",
+    "searching": "Searching {{total}} jobs…",
+    "searchingUnknown": "Searching the index…",
+    "reading": "Reading the index…",
+    "pool": "{{pool}} of {{total}} jobs share something with you.",
+    "poolUnknown": "{{pool}} jobs share something with you.",
+    "serverTime": "Ranked {{count}} in {{ms}} on the server.",
+    "onlyMatched": "Only {{count}} jobs matched.",
+    "seeAll": "See all {{count}} results",
+    "stay": "Stay on this view",
+    "opening": "Opening your results in a moment…",
+    "podiumNote": "The podium shows the top 10; all {{count}} are on the results page.",
+    "podiumAria": "Top matches",
+    "skillsMatched_one": "{{count}} skill matched",
+    "skillsMatched_other": "{{count}} skills matched"
+  },
+  "stages": {
+    "read": { "label": "Reading your profile", "detail": "embedding your skills and summary" },
+    "find": { "label": "Finding candidate jobs", "detail": "inverted index + facet filters" },
+    "score": { "label": "Scoring", "detail": "five weighted components per job" },
+    "rank": { "label": "Ranking the best", "detail": "bounded min-heap Top-K" }
+  }
+}

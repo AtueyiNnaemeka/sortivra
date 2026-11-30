@@ -1,0 +1,31 @@
+{
+  "kicker": "The Living Index",
+  "headline": "Find the jobs that fit you, <em>ranked by how well they match.</em>",
+  "lede": "Every point behind this text stands for job ads in the index. Tell Sortivra your skills and watch the field narrow to the few that fit, with the reason for every rank.",
+  "cta": { "primary": "Find my matches", "secondary": "How the score works", "cue": "Scroll into the index" },
+  "stats": { "jobs": "Jobs indexed", "search": "Typical search", "searchValue": "< 50 ms", "semantic": "Semantic scoring" },
+  "sample": {
+    "label": "Example of a ranked result",
+    "meta": "Acme Vietnam · Hà Nội · Hybrid",
+    "caption": "Sample card. Your real matches come from the live index."
+  },
+  "how": {
+    "kicker": "Three steps",
+    "title": "From a list of skills to a ranked shortlist.",
+    "s1": { "title": "Tell us your skills", "text": "Drop a CV or type skills. Add years of experience, target roles and the cities you would work in." },
+    "s2": { "title": "We search the index", "text": "The inverted index pulls only jobs that share a skill with you. Filters cut the pool further." },
+    "s3": { "title": "See why you rank", "text": "Each job gets five scores, combined with fixed weights. A heap keeps the best K; every card shows its reasons." }
+  },
+  "engine": {
+    "kicker": "Under the field",
+    "title": "Hand-written data structures, one job each.",
+    "inverted": { "name": "Inverted index", "text": "Skill → job lists, so only jobs sharing a skill are ever scored." },
+    "heap": { "name": "Min-heap Top-K", "text": "Keeps the best K in O(m log K) instead of sorting every job." },
+    "avl": { "name": "AVL salary tree", "text": "Balanced range queries for the salary filter." },
+    "binary": { "name": "Binary search", "text": "Autocomplete over sorted skill aliases and job titles." },
+    "hash": { "name": "SHA-256 dedupe", "text": "Repeated ads collapse to one before indexing." },
+    "embedding": { "name": "Multilingual embedding", "text": "Vietnamese and English ads compared by meaning, not just words." },
+    "note": "Measured, not claimed: the <link>Insights page</link> plots the optimised pipeline against a linear scan and full sort on the same data."
+  },
+  "final": { "title": "Your skills are the query.", "text": "About a minute to fill in. No account, no sign-up.", "cta": "Start a search" }
+}

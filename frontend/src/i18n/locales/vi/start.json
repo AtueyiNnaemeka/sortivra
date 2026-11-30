@@ -1,0 +1,77 @@
+{
+  "intro": {
+    "eyebrow": "Tạo hồ sơ của bạn",
+    "title": "Hãy cho chỉ mục biết bạn có gì.",
+    "text": "Chỉ ba bước ngắn. Máy chủ không lưu gì về bạn trừ khi bạn đánh dấu ô đồng ý ở bước 3.",
+    "progress": "Tiến độ"
+  },
+  "steps": { "skills": "Kỹ năng", "experience": "Kinh nghiệm và vị trí", "preferences": "Mong muốn" },
+  "stepCount": "Bước {{current}} / {{total}}",
+  "cv": {
+    "drop": "Thả CV của bạn vào đây",
+    "reading": "Đang đọc {{name}}…",
+    "found_other": "Tìm thấy {{count}} kỹ năng trong {{name}}",
+    "yearsDetected_other": "Phát hiện khoảng {{count}} năm kinh nghiệm. Hãy kiểm tra các thẻ bên dưới.",
+    "checkChips": "Hãy kiểm tra các thẻ bên dưới và bổ sung những gì chúng tôi bỏ sót.",
+    "hint": "PDF, DOCX hoặc TXT, tối đa 5 MB. Tệp được đọc trong bộ nhớ và không được lưu lại.",
+    "choose": "Chọn tệp",
+    "chooseAnother": "Chọn tệp khác",
+    "errFormat": "Hãy dùng tệp PDF, DOCX hoặc TXT.",
+    "errSize": "CV phải có dung lượng tối đa 5 MB.",
+    "errRead": "Chúng tôi không đọc được tệp này.",
+    "tooBig": "Tệp lớn hơn 5 MB.",
+    "keep": "Hồ sơ của bạn vẫn được giữ nguyên.",
+    "typeInstead": "Nhập kỹ năng thủ công"
+  },
+  "skills": {
+    "label": "Nhập kỹ năng của bạn",
+    "hint": "Bắt đầu gõ để xem gợi ý. Có thể dán danh sách ngăn cách bằng dấu phẩy để thêm nhiều kỹ năng cùng lúc.",
+    "placeholder": "python, sql, excel…",
+    "or": "hoặc"
+  },
+  "experience": {
+    "years": "Số năm kinh nghiệm",
+    "yearsNone": "chưa có",
+    "yearsValue_other": "{{count}} năm",
+    "roles": "Vị trí mong muốn",
+    "rolesHint": "Gợi ý lấy từ các chức danh tuyển dụng có thật trong chỉ mục.",
+    "rolesPlaceholder": "Data Engineer, Kế toán…",
+    "summary": "Giới thiệu ngắn",
+    "optional": "(không bắt buộc)",
+    "summaryHint": "Một hai câu về công việc bạn làm. Nội dung này được dùng cho phần điểm ngữ nghĩa.",
+    "summaryPlaceholder": "Tôi xây dựng quy trình dữ liệu bằng Python và SQL…"
+  },
+  "prefs": {
+    "cities": "Thành phố",
+    "citiesHint": "Để trống nếu bạn muốn xem tất cả thành phố.",
+    "citiesError": "Hiện chưa tải được danh sách thành phố; bạn có thể bỏ qua mục này.",
+    "citiesPlaceholder": "Hà Nội, Hồ Chí Minh…",
+    "workMode": "Hình thức làm việc",
+    "workModeHint": "Chọn hình thức phù hợp, hoặc bỏ trống.",
+    "k": "Bạn muốn xem bao nhiêu kết quả?",
+    "kGroup": "Số lượng kết quả",
+    "top": "Top {{count}}",
+    "consent": "Lưu hồ sơ của tôi trên máy chủ",
+    "consentHint": "Mặc định là tắt. Khi tắt, hồ sơ chỉ được giữ trong bộ nhớ trong phiên này và không bao giờ được ghi vào cơ sở dữ liệu.",
+    "submit": "Xem việc làm phù hợp",
+    "saving": "Đang lưu…",
+    "saveError": "{{reason}} Câu trả lời của bạn vẫn được giữ; hãy thử lại sau giây lát."
+  },
+  "chipInput": {
+    "added_other": "{{label}}: đã thêm {{count}}",
+    "suggestions": "Gợi ý cho {{label}}",
+    "max": "Đã đạt tối đa {{max}}"
+  },
+  "validation": {
+    "skillsMax": "Tối đa {{max}} kỹ năng",
+    "yearsType": "Hãy nhập số năm",
+    "yearsMin": "Số năm không được âm",
+    "yearsMax": "Tối đa {{max}} năm",
+    "rolesMax": "Tối đa {{max}} vị trí",
+    "summaryMax": "Phần giới thiệu tối đa {{max}} ký tự",
+    "citiesMax": "Chọn tối đa {{max}} thành phố",
+    "kMin": "Hiển thị ít nhất 1 việc làm",
+    "kMax": "Hiển thị tối đa {{max}} việc làm",
+    "needSomething": "Hãy thêm ít nhất một kỹ năng (bước 1) hoặc một vị trí mong muốn để có thông tin tìm kiếm."
+  }
+}

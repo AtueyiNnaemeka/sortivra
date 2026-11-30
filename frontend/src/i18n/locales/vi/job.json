@@ -1,0 +1,18 @@
+{
+  "close": "Đóng",
+  "back": "Quay lại kết quả",
+  "notFound": "Việc làm này không còn trong chỉ mục",
+  "openFromResults": "Hãy mở việc làm này từ trang kết quả để xem chi tiết điểm số.",
+  "whyRank": "Vì sao xếp hạng này",
+  "skills": "Kỹ năng",
+  "youHave": "Bạn đã có",
+  "toLearn": "Kỹ năng cần học",
+  "noneYet": "Bạn chưa có kỹ năng nào trong danh sách.",
+  "nothingMissing": "Không thiếu kỹ năng nào. Bạn đáp ứng mọi kỹ năng được nêu.",
+  "skillsInAd": "Kỹ năng trong tin tuyển dụng",
+  "description": "Mô tả công việc",
+  "requirements": "Yêu cầu",
+  "yearsAsked_other": "Yêu cầu từ {{count}} năm kinh nghiệm",
+  "scoreOf": "Điểm {{name}}",
+  "dialog": "Chi tiết việc làm"
+}

@@ -1,0 +1,60 @@
+{
+  "kicker": "Phân tích",
+  "title": "Tốc độ của bộ máy, được đo đạc thực tế.",
+  "lede": "So sánh quy trình tối ưu (chỉ mục đảo ngược + heap giới hạn) với quy trình cơ sở (quét tuần tự + merge sort), dùng cùng cách chấm điểm, trên các lát dữ liệu lớn dần. Lấy trung vị của nhiều lần chạy.",
+  "empty": { "title": "Chưa có kết quả đo hiệu năng", "text": "Hãy chạy <code>make benchmarks</code> ở thư mục gốc của repository, rồi tải lại trang này.", "running": "Đang chạy đo hiệu năng", "runningText": "Trang này sẽ tự làm mới khi hoàn tất." },
+  "tiles": {
+    "speedup": "Mức tăng tốc với {{size}} việc làm",
+    "perQuery": "{{fast}} so với {{slow}} mỗi truy vấn",
+    "binary": "Tìm kiếm nhị phân với {{size}} việc làm",
+    "binarySub": "lần so sánh mỗi lượt tra cứu, trên {{count}} khóa đã sắp xếp"
+  },
+  "correctness": {
+    "pass": "Tất cả kiểm tra tính đúng đắn đều đạt",
+    "fail_other": "{{count}} kiểm tra tính đúng đắn không đạt",
+    "detail": "{{ok}} trên {{total}} lần chạy khớp với kết quả sắp xếp toàn bộ đáng tin cậy"
+  },
+  "latency": {
+    "title": "Độ trễ truy vấn theo kích thước dữ liệu",
+    "sub": "Trung vị số mili giây mỗi truy vấn. Càng thấp càng tốt.",
+    "aria": "Biểu đồ đường: với {{size}} việc làm, quy trình tối ưu mất {{fast}} còn quy trình cơ sở mất {{slow}}. Xem toàn bộ giá trị ở bảng bên dưới.",
+    "axis": "số việc làm trong chỉ mục",
+    "baseline": "Cơ sở: quét tuần tự + merge sort",
+    "optimised": "Tối ưu: chỉ mục đảo ngược + heap",
+    "baselineShort": "Cơ sở",
+    "optimisedShort": "Tối ưu",
+    "tooltipJobs": "{{size}} việc làm",
+    "faster": "nhanh hơn {{value}} lần"
+  },
+  "counts": {
+    "title": "Số lần so sánh để chọn Top 10",
+    "sub": "Số lần so sánh khóa của mỗi phương pháp trên cùng tập đã chấm điểm. Càng ít càng tốt.",
+    "sizes": "Kích thước dữ liệu",
+    "aria": "Biểu đồ cột số lần so sánh với {{size}} việc làm. Xem toàn bộ giá trị ở bảng bên dưới.",
+    "comparisons": "{{count}} lần so sánh",
+    "median": "trung vị {{value}}",
+    "skipped": "Không chạy ở kích thước này: {{names}} (bậc hai, giới hạn 2.000 việc làm trong tập)."
+  },
+  "algorithms": {
+    "heap_top_k": "Heap Top-K (đang dùng)",
+    "merge_sort": "Merge sort",
+    "quick_sort": "Quick sort",
+    "heap_sort": "Heap sort",
+    "insertion_sort": "Insertion sort",
+    "bubble_sort": "Bubble sort"
+  },
+  "table": {
+    "summary": "Dạng bảng: mọi dòng đo hiệu năng",
+    "algorithm": "Thuật toán",
+    "jobs": "Số việc làm",
+    "median": "Trung vị",
+    "p95": "p95",
+    "comparisons": "Số lần so sánh",
+    "examined": "Số bản ghi xét",
+    "correct": "Đúng",
+    "note": "Ghi chú",
+    "yes": "Có",
+    "no": "Không"
+  },
+  "env": { "title": "Môi trường", "run": "Thời điểm chạy", "seed": "Seed", "repetitions": "Số lần lặp" }
+}

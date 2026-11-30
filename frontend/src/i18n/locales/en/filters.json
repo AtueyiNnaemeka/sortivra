@@ -1,0 +1,27 @@
+{
+  "title": "Filters",
+  "toggle": "Filters",
+  "toggleCount": "Filters ({{count}})",
+  "close": "Close filters",
+  "active": "Active filters",
+  "removeFilter": "Remove filter {{name}}",
+  "loadError": "Filters could not load. Results still work without them.",
+  "showResults": "Show results",
+  "groups": {
+    "category": "Category",
+    "location": "Location",
+    "workMode": "Work mode",
+    "employmentType": "Employment type",
+    "salary": "Monthly salary (million VND)"
+  },
+  "search": { "label": "Search locations", "placeholder": "Search cities…", "none": "No location matches" },
+  "salary": {
+    "min": "Minimum salary in million VND",
+    "max": "Maximum salary in million VND",
+    "minPlaceholder": "Min",
+    "maxPlaceholder": "Max",
+    "hint": "Ads range {{min}}–{{max}}. Ads with no salary are hidden once you set a range.",
+    "chip": "{{min}}–{{max}} VND",
+    "any": "any"
+  }
+}
