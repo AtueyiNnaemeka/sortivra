@@ -1,12 +1,14 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { pseudo } from "./pseudo";
 import { formatCount, formatDateTime, formatMillions, formatMs, parseSalary } from "../lib/format";
 import { labelFor, type LabelKind } from "./dataLabels";
 import { useLang } from "./useLang";
 
 /** Locale-bound formatters and dataset labels. Re-computed when the language changes. */
 export function useFormat() {
-  const { t } = useTranslation("common");
+  const { t, i18n } = useTranslation("common");
+  const inPseudo = i18n.language === "pseudo"; // dev-only ?lang=pseudo: dataset labels are transformed too, to prove they pass through here
   const { lang, locale } = useLang();
   return useMemo(() => {
     const decimal = (value: number, digits = 1) =>
@@ -31,7 +33,7 @@ export function useFormat() {
       /** million-VND bound for the salary filter chip */
       bound: (vnd: number | null, side: "min" | "max") =>
         vnd === null ? null : side === "min" ? t("salary.from", { value: number(vnd / 1e6) }) : t("salary.upTo", { value: number(vnd / 1e6) }),
-      label: (kind: LabelKind, raw: string | null | undefined) => labelFor(kind, raw, lang),
+      label: (kind: LabelKind, raw: string | null | undefined) => (inPseudo ? pseudo(labelFor(kind, raw, lang)) : labelFor(kind, raw, lang)),
     };
-  }, [lang, locale, t]);
+  }, [lang, locale, t, inPseudo]);
 }

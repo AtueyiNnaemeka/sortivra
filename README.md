@@ -159,6 +159,24 @@ Only five colours are used (`#164A41 #4D774E #9DC88D #F1B24A #FFFFFF`, tints via
   the three.js chunk (~250 KB gzip) loads lazily and never blocks the first paint.
 - The canvas is `aria-hidden`; everything it shows is also in the HTML (stage list, live summary, results).
 
+## Language: English and Vietnamese
+
+A language switcher ("EN ▾" / "VI ▾") sits in the header (and the mobile menu). The choice is stored in the browser and can be forced
+with `?lang=vi` or `?lang=en`; the first visit follows the browser language. All interface text, dataset labels (employment type,
+work mode, categories, cities), numbers, salaries and error messages change without a reload. Job ad text is shown as written
+(it is source data) with a small "Original ad in Vietnamese" tag when it differs from the interface language.
+
+```bash
+cd frontend
+npm run i18n:check     # en/vi have the same keys, placeholders and markup; no empty or unused strings
+npm run lint           # no hardcoded text in JSX (eslint-plugin-i18next)
+npm run i18n:values    # regenerate docs/i18n-data-values.md from the running API
+npm run test:e2e       # Playwright + axe in both languages (needs the API on :8000 and Chrome)
+```
+
+In development `?lang=pseudo` turns every translated string into accented, longer text in brackets: anything still in plain
+English is hardcoded. The Vietnamese was written by an AI and **needs native-speaker review** (`docs/i18n-glossary.md`).
+
 ## Configuration
 
 Copy `.env.example` to `.env` (optional). Key variables: `DATABASE_URL` (default SQLite file; PostgreSQL supported),

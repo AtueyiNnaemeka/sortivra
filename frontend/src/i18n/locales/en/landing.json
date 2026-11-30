@@ -25,7 +25,7 @@
     "binary": { "name": "Binary search", "text": "Autocomplete over sorted skill aliases and job titles." },
     "hash": { "name": "SHA-256 dedupe", "text": "Repeated ads collapse to one before indexing." },
     "embedding": { "name": "Multilingual embedding", "text": "Vietnamese and English ads compared by meaning, not just words." },
-    "note": "Measured, not claimed: the <link>Insights page</link> plots the optimised pipeline against a linear scan and full sort on the same data."
+    "note": "Measured, not claimed: the <insights>Insights page</insights> plots the optimised pipeline against a linear scan and full sort on the same data."
   },
   "final": { "title": "Your skills are the query.", "text": "About a minute to fill in. No account, no sign-up.", "cta": "Start a search" }
 }

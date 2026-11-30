@@ -12,7 +12,7 @@
   --border: color-mix(in srgb, var(--color-forest) 16%, white);
   --border-strong: color-mix(in srgb, var(--color-forest) 32%, white);
   --text: var(--color-forest);
-  --text-muted: color-mix(in srgb, var(--color-forest) 72%, white);
+  --text-muted: color-mix(in srgb, var(--color-forest) 80%, white); /* 5.3:1 on the sage tint (WCAG AA needs 4.5) */
   --text-on-dark: var(--color-white);
   --text-on-dark-muted: color-mix(in srgb, var(--color-white) 78%, var(--color-forest));
   --glass: color-mix(in srgb, var(--color-forest) 52%, transparent);
@@ -36,4 +36,14 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --header-h: 64px;
   --page-max: 1200px;
+}
+
+/*
+ * DM Sans on Google Fonts ships only the latin and latin-ext subsets: the Vietnamese precomposed letters
+ * U+1EA0-1EF1 (ạ ả ấ ầ ậ ẹ ế ệ ị ọ ố ộ ợ ụ ứ ự ...) are missing and would fall back glyph by glyph to a system font.
+ * In Vietnamese the body face is therefore Be Vietnam Pro (a close geometric sans, designed for Vietnamese).
+ * Bricolage Grotesque (headings) does include a Vietnamese subset.
+ */
+:root[data-script="vi"] {
+  --font-body: "Be Vietnam Pro", "DM Sans", system-ui, sans-serif;
 }

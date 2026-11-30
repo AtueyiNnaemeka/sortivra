@@ -155,7 +155,7 @@ export function Matching() {
     <div className={styles.matching} data-tier={tier}>
       <section className={styles.panel} aria-labelledby="matching-title">
         <p className={styles.kicker}>{t("matching.kicker")}</p>
-        <h1 id="matching-title">{settled && response ? t("matching.done", { count: Math.min(response.returned, 10) }) : t("matching.working")}</h1>
+        <h1 id="matching-title">{settled && response ? (response.returned > 0 ? t("matching.done", { count: Math.min(response.returned, 10) }) : t("matching.none")) : t("matching.working")}</h1>
         <p className={styles.summary} aria-live="polite">
           {summary}
         </p>

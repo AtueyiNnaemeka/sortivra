@@ -153,7 +153,7 @@ export function Landing() {
             ))}
           </ul>
           <p className={styles.engineNote}>
-            <Trans t={t} i18nKey="engine.note" components={{ link: <Link to="/insights" /> }} />
+            <Trans t={t} i18nKey="engine.note" components={{ insights: <Link to="/insights" /> }} />
           </p>
         </div>
       </section>

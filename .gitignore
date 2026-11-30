@@ -15,3 +15,6 @@ data/rejected/*.csv
 .venv*/
 *.log
 *.tsbuildinfo
+e2e/screenshots/
+test-results/
+playwright-report/

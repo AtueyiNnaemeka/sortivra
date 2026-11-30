@@ -25,7 +25,7 @@
     "binary": { "name": "Tìm kiếm nhị phân", "text": "Gợi ý tự động trên danh sách bí danh kỹ năng và chức danh đã sắp xếp." },
     "hash": { "name": "Loại trùng bằng SHA-256", "text": "Các tin đăng lặp lại được gộp thành một trước khi lập chỉ mục." },
     "embedding": { "name": "Mô hình nhúng đa ngôn ngữ", "text": "So sánh tin tuyển dụng tiếng Việt và tiếng Anh theo ý nghĩa, không chỉ theo từ khóa." },
-    "note": "Có đo đạc, không chỉ tuyên bố: <link>trang Phân tích</link> so sánh quy trình tối ưu với quét tuần tự và sắp xếp toàn bộ trên cùng dữ liệu."
+    "note": "Có đo đạc, không chỉ tuyên bố: <insights>trang Phân tích</insights> so sánh quy trình tối ưu với quét tuần tự và sắp xếp toàn bộ trên cùng dữ liệu."
   },
   "final": { "title": "Kỹ năng của bạn chính là câu truy vấn.", "text": "Chỉ mất khoảng một phút để điền. Không cần tài khoản, không cần đăng ký.", "cta": "Bắt đầu tìm việc" }
 }

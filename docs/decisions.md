@@ -68,3 +68,37 @@ Defects found and fixed, then the decisions taken where the PRD is silent (Secti
   pre-pass does not redraw 35k points. `backdrop-filter` is not used over the canvas (it re-blurs every frame).
 - **Fallbacks.** `prefers-reduced-motion` and missing/lost WebGL render a still SVG field and an HTML podium; phones get
   5k points and no transmission material.
+
+
+## 2026-11-30: English / Vietnamese interface
+
+- **Library:** i18next + react-i18next with a small custom language detector (no extra dependency). Namespaces are loaded
+  lazily per route; English is the fallback and the source of the TypeScript key types, so a misspelled key does not compile.
+- **Precedence:** `?lang=` URL parameter, then `localStorage["sortivra.lang"]`, then `navigator.language` (Vietnamese if it starts
+  with "vi"), then English. Nothing renders until the language and the opening route's namespaces are loaded, so there is no flash of the wrong language.
+- **Dataset labels are a dictionary, not translation.** Filters keep sending the original dataset value; only the label changes
+  (`src/i18n/dataLabels.ts`). Vietnamese place names without an entry are shown without diacritics in English ("Bac Ninh") and
+  title-cased in Vietnamese; the unmapped list is in `docs/i18n-data-values.md`.
+- **Ad text is never machine-translated.** It is shown as written with the correct `lang` attribute and a small
+  "Original ad in Vietnamese" tag when it differs from the interface language.
+- **Body font in Vietnamese.** DM Sans on Google Fonts ships only `latin` and `latin-ext`, which lacks the Vietnamese
+  letters U+1EA0-1EF1 (ạ ả ấ ậ ẹ ế ệ ị ọ ố ộ ợ ụ ứ ự …). Rather than let them fall back glyph by glyph to a system font, Vietnamese
+  uses **Be Vietnam Pro** for body text (designed for Vietnamese, close to DM Sans). English keeps DM Sans. Bricolage Grotesque
+  (headings) has a Vietnamese subset. This is a deviation from "DM Sans for body"; it is one CSS rule (`tokens.css`) to revert.
+- **Companies are blank in the dataset (100% of 35,404 jobs).** Cards no longer print "Company not named in the ad" on every
+  result; the job detail states it once. Fake company names were rejected: it would present invented data as real.
+- **Accessibility fixes found while adding axe to every route:** muted text was 4.19:1 on the tinted surface (WCAG AA needs 4.5);
+  `--text-muted` is now darker. The `<link>` tag in a translation was dropped by the Trans parser (HTML void element): renamed.
+
+### Open question: "Translate this ad" (not implemented, needs your decision)
+
+A per-ad translation button would send the job text to a translation service. Options:
+
+| Option | Cost / privacy | Quality | Effort |
+| --- | --- | --- | --- |
+| Self-hosted open model (e.g. Helsinki-NLP `opus-mt-vi-en` run in the backend) | free; text never leaves your machine | decent for plain ads, weaker on slang and layout | backend change + ~300 MB model + CPU time |
+| Google Cloud Translation API | pay per character (there is a monthly free tier; check current prices); text goes to Google | good | small backend proxy + API key |
+| An LLM API (e.g. Claude) | pay per token; text goes to the provider | best for context and formatting | small backend proxy + API key |
+
+**Recommendation:** for a class demo, the self-hosted model: no key, no cost, no third party, and it works offline at the presentation.
+It needs a backend endpoint (out of scope until you approve) and a cache so each ad is translated once. I have not built any of this.

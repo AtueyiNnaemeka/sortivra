@@ -1,7 +1,7 @@
 {
   "hero": {
     "kicker": "Danh sách việc làm đã xếp hạng",
-    "title": "Top {{count}} trong {{pool}} việc làm được xét <time>trong {{ms}}</time>",
+    "title": "Top {{count}} trên {{pool}} việc làm được xét <time>trong {{ms}}</time>",
     "loading": "Đang xếp hạng việc làm cho bạn…",
     "unavailable": "Chưa có kết quả",
     "moreSkills": "+{{count}} kỹ năng",
@@ -31,12 +31,25 @@
     "opening": "Sắp chuyển sang trang kết quả…",
     "podiumNote": "Bục chỉ hiển thị top 10; toàn bộ {{count}} kết quả có ở trang kết quả.",
     "podiumAria": "Những việc làm phù hợp nhất",
-    "skillsMatched_other": "{{count}} kỹ năng phù hợp"
+    "skillsMatched_other": "{{count}} kỹ năng phù hợp",
+    "none": "Chưa có kết quả phù hợp"
   },
   "stages": {
-    "read": { "label": "Đọc hồ sơ của bạn", "detail": "mã hóa kỹ năng và phần giới thiệu" },
-    "find": { "label": "Tìm việc làm ứng viên", "detail": "chỉ mục đảo ngược + bộ lọc" },
-    "score": { "label": "Chấm điểm", "detail": "năm thành phần có trọng số cho mỗi việc làm" },
-    "rank": { "label": "Xếp hạng việc tốt nhất", "detail": "min-heap giới hạn Top-K" }
+    "read": {
+      "label": "Đọc hồ sơ của bạn",
+      "detail": "mã hóa kỹ năng và phần giới thiệu"
+    },
+    "find": {
+      "label": "Tìm việc làm ứng viên",
+      "detail": "chỉ mục đảo ngược + bộ lọc"
+    },
+    "score": {
+      "label": "Chấm điểm",
+      "detail": "năm thành phần có trọng số cho mỗi việc làm"
+    },
+    "rank": {
+      "label": "Xếp hạng việc tốt nhất",
+      "detail": "min-heap giới hạn Top-K"
+    }
   }
 }

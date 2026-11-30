@@ -10,5 +10,5 @@ export default defineConfig({
     // rule here would pull shared helpers into the vendor chunk and make the entry preload it.)
     chunkSizeWarningLimit: 1000,
   },
-  test: { environment: "jsdom", globals: true, setupFiles: ["./src/test/setup.ts"] },
+  test: { environment: "jsdom", globals: true, setupFiles: ["./src/test/setup.ts"], include: ["src/**/*.test.{ts,tsx}"] },
 });

@@ -33,12 +33,25 @@
     "podiumNote": "The podium shows the top 10; all {{count}} are on the results page.",
     "podiumAria": "Top matches",
     "skillsMatched_one": "{{count}} skill matched",
-    "skillsMatched_other": "{{count}} skills matched"
+    "skillsMatched_other": "{{count}} skills matched",
+    "none": "No matches this time"
   },
   "stages": {
-    "read": { "label": "Reading your profile", "detail": "embedding your skills and summary" },
-    "find": { "label": "Finding candidate jobs", "detail": "inverted index + facet filters" },
-    "score": { "label": "Scoring", "detail": "five weighted components per job" },
-    "rank": { "label": "Ranking the best", "detail": "bounded min-heap Top-K" }
+    "read": {
+      "label": "Reading your profile",
+      "detail": "embedding your skills and summary"
+    },
+    "find": {
+      "label": "Finding candidate jobs",
+      "detail": "inverted index + facet filters"
+    },
+    "score": {
+      "label": "Scoring",
+      "detail": "five weighted components per job"
+    },
+    "rank": {
+      "label": "Ranking the best",
+      "detail": "bounded min-heap Top-K"
+    }
   }
 }
