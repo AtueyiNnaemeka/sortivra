@@ -17,6 +17,7 @@ from fastapi.responses import RedirectResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from sortivra.ai.embeddings import create_adapter
+from sortivra.ai.translator import Translator
 from sortivra.api.deps import RateLimiter, Settings
 from sortivra.api.errors import (
     ApiError,
@@ -86,6 +87,8 @@ def create_app(
         settings.embedding_model,
         RateLimiter(settings.rate_limit_per_minute),
     )
+    if settings.translation_enabled:
+        services.translator = Translator(ROOT / settings.translation_model_dir)
 
     def load() -> None:
         try:

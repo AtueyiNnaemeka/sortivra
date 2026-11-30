@@ -16,6 +16,8 @@ class Settings:
     embedding_model: str = "paraphrase-multilingual-MiniLM-L12-v2"
     semantic_enabled: bool = True
     rate_limit_per_minute: int = 60
+    translation_enabled: bool = True
+    translation_model_dir: str = "data/models/opus-mt-vi-en-ct2"
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -26,6 +28,8 @@ class Settings:
             embedding_model=getenv("EMBEDDING_MODEL", cls.embedding_model),
             semantic_enabled=getenv("SEMANTIC_ENABLED", "true").casefold() == "true",
             rate_limit_per_minute=int(getenv("RATE_LIMIT_PER_MIN", "60")),
+            translation_enabled=getenv("TRANSLATION_ENABLED", "true").casefold() == "true",
+            translation_model_dir=getenv("TRANSLATION_MODEL_DIR", cls.translation_model_dir),
         )
 
 

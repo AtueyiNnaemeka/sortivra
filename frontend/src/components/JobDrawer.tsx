@@ -5,6 +5,7 @@ import { useJob } from "../api/hooks";
 import { errorMessage, isNotFound } from "../i18n/errors";
 import { detectLang } from "../i18n/text";
 import { useFormat } from "../i18n/useFormat";
+import { AdText } from "./AdText";
 import { BreakdownBars } from "./BreakdownBars";
 import styles from "./JobDrawer.module.css";
 import { SaveButton } from "./JobCard";
@@ -50,29 +51,10 @@ function useFocusTrap(active: boolean, onEscape: () => void) {
   return ref;
 }
 
-/** Ad text is source data (usually Vietnamese): shown as written, with the right lang attribute. */
-function Paragraphs({ text }: { text: string }) {
-  const lang = detectLang(text);
-  return (
-    <>
-      {text
-        .split(/\n+/)
-        .map((line) => line.trim())
-        .filter(Boolean)
-        .map((line, i) => (
-          <p key={i} lang={lang}>
-            {line.replace(/^[-•*]\s*/, "")}
-          </p>
-        ))}
-    </>
-  );
-}
-
-function Section({ title, tag, children }: { title: string; tag?: string | null; children: ReactNode }) {
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className={styles.section}>
       <h3>{title}</h3>
-      {tag !== undefined && <OriginalTag text={tag} />}
       {children}
     </section>
   );
@@ -196,17 +178,13 @@ export function JobDrawer({ jobId, runId, onClose, asPage = false }: { jobId: st
             </Section>
           )}
           {data.description && (
-            <Section title={t("description")} tag={data.description}>
-              <div className={styles.prose}>
-                <Paragraphs text={data.description} />
-              </div>
+            <Section title={t("description")}>
+              <AdText jobId={data.job_id} field="description" text={data.description} />
             </Section>
           )}
           {data.requirements && (
-            <Section title={t("requirements")} tag={data.requirements}>
-              <div className={styles.prose}>
-                <Paragraphs text={data.requirements} />
-              </div>
+            <Section title={t("requirements")}>
+              <AdText jobId={data.job_id} field="requirements" text={data.requirements} />
             </Section>
           )}
         </>

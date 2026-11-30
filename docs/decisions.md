@@ -90,15 +90,26 @@ Defects found and fixed, then the decisions taken where the PRD is silent (Secti
 - **Accessibility fixes found while adding axe to every route:** muted text was 4.19:1 on the tinted surface (WCAG AA needs 4.5);
   `--text-muted` is now darker. The `<link>` tag in a translation was dropped by the Trans parser (HTML void element): renamed.
 
-### Open question: "Translate this ad" (not implemented, needs your decision)
+### Decision: "Translate this ad" (built, option A: self-hosted model)
 
-A per-ad translation button would send the job text to a translation service. Options:
+Ad text is still never translated automatically. In an English interface each Vietnamese ad section gets a **Translate to English** button.
 
-| Option | Cost / privacy | Quality | Effort |
+| Option considered | Cost / privacy | Quality | Verdict |
 | --- | --- | --- | --- |
-| Self-hosted open model (e.g. Helsinki-NLP `opus-mt-vi-en` run in the backend) | free; text never leaves your machine | decent for plain ads, weaker on slang and layout | backend change + ~300 MB model + CPU time |
-| Google Cloud Translation API | pay per character (there is a monthly free tier; check current prices); text goes to Google | good | small backend proxy + API key |
-| An LLM API (e.g. Claude) | pay per token; text goes to the provider | best for context and formatting | small backend proxy + API key |
+| **Self-hosted open model** (`opus-mt-vi-en` via CTranslate2, CPU) | free; text never leaves the machine; works offline | decent for plain ads, weaker on slang and names | **chosen** |
+| Google Cloud Translation API | pay per character; text goes to Google | good | rejected: key + cost + third party |
+| An LLM API | pay per token; text goes to the provider | best | rejected: key + cost + third party |
 
-**Recommendation:** for a class demo, the self-hosted model: no key, no cost, no third party, and it works offline at the presentation.
-It needs a backend endpoint (out of scope until you approve) and a cache so each ad is translated once. I have not built any of this.
+How it is built:
+- `POST /api/v1/translate {job_id, field: "description" | "requirements"}`. It takes a stored job id, never free text, so it cannot be used as a general translator.
+  Rate-limited like the other write endpoints. Error `TRANSLATION_UNAVAILABLE` (503) when the optional packages or the model are missing.
+- `backend/src/sortivra/ai/translator.py`: lazy load (start-up unchanged), line and bullet structure kept, long lines cut at sentence ends,
+  English-only parentheticals such as "(SQL, Python, Spark)" kept verbatim (the model drops or mangles them), LRU cache of 512 results.
+  Optional extra `backend[translate]` (ctranslate2 + sentencepiece; no PyTorch). The 140 MB model is fetched into `data/models/` on first use.
+- Frontend `AdText`: the original is always shown first; the button appears only when the interface is English, the ad is Vietnamese and
+  `/health` says `translation_available`. The result is labelled "Machine-translated to English" with a "can contain mistakes" note and a
+  show-original toggle; `lang="en"` is set on the translated text. The result stays in the query cache, so reopening an ad is instant.
+- Measured on this machine (Intel Mac, CPU): about 5-10 s for the first translation after a restart (model load), then about 1 s per section; cached 50 ms.
+- Known weaknesses of the small model: some skill names are mistranslated ("Javascript" came out as "Spats"/"Sprague" in tests), grammar can
+  be stilted. It is a gist tool; the original remains the source of truth and is one click away.
+- The scoring and ranking code is untouched; only a new endpoint, a health field and a settings pair were added to the backend.

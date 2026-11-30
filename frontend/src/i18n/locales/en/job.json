@@ -15,5 +15,15 @@
   "yearsAsked_one": "{{count}}+ year asked",
   "yearsAsked_other": "{{count}}+ years asked",
   "scoreOf": "{{name}} score",
-  "dialog": "Job details"
+  "dialog": "Job details",
+  "translate": {
+    "button": "Translate to English",
+    "working": "Translating…",
+    "slow": "The first translation loads the translation model and can take a few seconds.",
+    "tag": "Machine-translated to English",
+    "showOriginal": "Show original",
+    "showTranslation": "Show English translation",
+    "note": "Automatic translation can contain mistakes. The original ad is the source of truth.",
+    "retry": "Try again"
+  }
 }

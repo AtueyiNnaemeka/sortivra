@@ -268,3 +268,46 @@ def test_root_redirects_to_docs_and_cors_lists(seeded):
         assert (
             "access-control-allow-origin" not in c.get("/api/v1/health", headers={"Origin": "http://evil.test"}).headers
         )
+
+
+class FakeTranslator:
+    """Stands in for the CTranslate2 model so the tests need no 140 MB download."""
+
+    def __init__(self) -> None:
+        self.calls = 0
+        self.cache: dict = {}
+
+    def available(self) -> bool:
+        return True
+
+    def translate_cached(self, key, text):
+        if key in self.cache:
+            return self.cache[key], True
+        self.calls += 1
+        self.cache[key] = f"EN[{text}]"
+        return self.cache[key], False
+
+
+def test_translate_endpoint_is_keyed_by_job_and_cached(client):
+    fake = FakeTranslator()
+    client.app.state.services.translator = fake
+    first = client.post("/api/v1/translate", json={"job_id": "T-001", "field": "description"})
+    assert first.status_code == 200
+    body = first.json()
+    assert body["text"].startswith("EN[Description of job 1") and body["cached"] is False
+    assert body["source_lang"] == "vi" and body["target_lang"] == "en"
+    again = client.post("/api/v1/translate", json={"job_id": "T-001", "field": "description"}).json()
+    assert again["cached"] is True and fake.calls == 1
+    assert client.get("/api/v1/health").json()["translation_available"] is True
+
+
+def test_translate_rejects_free_text_unknown_jobs_and_missing_model(client):
+    # Not an open translator: only a stored job id and a known field are accepted.
+    assert client.post("/api/v1/translate", json={"text": "xin chào"}).status_code == 422
+    assert client.post("/api/v1/translate", json={"job_id": "T-001", "field": "title"}).status_code == 422
+    client.app.state.services.translator = FakeTranslator()
+    missing = client.post("/api/v1/translate", json={"job_id": "NOPE", "field": "description"})
+    assert missing.status_code == 404 and missing.json()["error"]["code"] == "NOT_FOUND"
+    client.app.state.services.translator = None
+    off = client.post("/api/v1/translate", json={"job_id": "T-001", "field": "description"})
+    assert off.status_code == 503 and off.json()["error"]["code"] == "TRANSLATION_UNAVAILABLE"

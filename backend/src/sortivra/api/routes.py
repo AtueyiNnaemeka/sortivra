@@ -5,13 +5,15 @@ from __future__ import annotations
 import hmac
 import logging
 from dataclasses import dataclass, field
+from time import perf_counter
 from uuid import uuid4
 
 from fastapi import APIRouter, BackgroundTasks, Depends, File, Header, Query, Request, UploadFile
+from sortivra.ai.translator import Translator, TranslatorUnavailable
 from sortivra.ai.cv_parser import CvReadError, estimate_years, extract_skills, extract_text
 from sortivra.api.deps import RateLimiter
 from sortivra.api.errors import ApiError
-from sortivra.api.schemas import RecommendationInput, StoredProfileInput
+from sortivra.api.schemas import RecommendationInput, StoredProfileInput, TranslateInput
 from sortivra.application.orchestrator import MatchingOrchestrator
 from sortivra.domain.models import CandidateProfile, Filters
 from sortivra.domain.skills import SkillNormaliser
@@ -35,6 +37,7 @@ class Services:
     vocabulary: frozenset[str] = frozenset()
     memory_profiles: dict[str, tuple[CandidateProfile, int]] = field(default_factory=dict)
     running_benchmarks: set[str] = field(default_factory=set)
+    translator: Translator | None = None
 
 
 def _ready(request: Request) -> Services:
@@ -80,6 +83,7 @@ def create_router() -> APIRouter:
             "index_version": orchestrator.indexes.version,
             "embedding_model": services.embedding_model,
             "semantic_enabled": orchestrator.semantic_enabled,
+            "translation_available": services.translator is not None and services.translator.available(),
         }
 
     @router.get("/skills/suggest")
@@ -223,6 +227,36 @@ def create_router() -> APIRouter:
                     },
                 )
         return detail
+
+    @router.post("/translate", dependencies=[Depends(_throttle)])
+    def translate(request: Request, payload: TranslateInput) -> dict[str, object]:
+        """Translate one stored ad field vi->en. Takes a job_id, never free text, so it is not an open translator."""
+        services = _ready(request)
+        orchestrator = services.orchestrator
+        assert orchestrator is not None
+        job = orchestrator.indexes.by_id.get(payload.job_id)
+        if job is None:
+            raise ApiError(404, "NOT_FOUND", "Job not found")
+        translator = services.translator
+        if translator is None:
+            raise ApiError(503, "TRANSLATION_UNAVAILABLE", "Translation is not available")
+        source = (job.description if payload.field == "description" else job.requirements) or ""
+        started = perf_counter()
+        try:
+            text, cached = translator.translate_cached((job.job_id, payload.field), source) if source.strip() else ("", True)
+        except TranslatorUnavailable as exc:
+            logger.warning("translation unavailable: %s", exc)
+            raise ApiError(503, "TRANSLATION_UNAVAILABLE", "Translation is not available") from exc
+        return {
+            "job_id": job.job_id,
+            "field": payload.field,
+            "source_lang": "vi",
+            "target_lang": "en",
+            "text": text,
+            "cached": cached,
+            "model": "opus-mt-vi-en",
+            "elapsed_ms": round((perf_counter() - started) * 1000, 1),
+        }
 
     @router.post("/benchmarks", dependencies=[Depends(_throttle)])
     def start_benchmark(

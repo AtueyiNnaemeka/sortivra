@@ -51,3 +51,8 @@ class RecommendationInput(BaseModel):
 class StoredProfileInput(ProfileInput):
     consent_stored: bool = False
     candidate_id: str | None = None
+
+
+class TranslateInput(BaseModel):
+    job_id: str = Field(min_length=1, max_length=64)
+    field: Literal["description", "requirements"]

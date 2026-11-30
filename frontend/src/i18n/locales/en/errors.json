@@ -8,7 +8,8 @@
     "NOT_FOUND": "We could not find what you asked for.",
     "BAD_REQUEST": "That request could not be understood or the file type is not supported.",
     "NETWORK": "Could not reach the search service",
-    "UNKNOWN": "Something went wrong. Please try again."
+    "UNKNOWN": "Something went wrong. Please try again.",
+    "TRANSLATION_UNAVAILABLE": "Translation is not available right now. You can still read the original ad."
   },
   "fieldIssue": "Check the “{{field}}” field.",
   "fields": {

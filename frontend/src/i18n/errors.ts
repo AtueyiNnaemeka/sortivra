@@ -1,7 +1,7 @@
 import { ApiError } from "../api/client";
 import i18n from "./index";
 
-const CODES = ["VALIDATION_ERROR", "FILE_TOO_LARGE", "RATE_LIMITED", "INDEX_NOT_READY", "INTERNAL_ERROR", "NOT_FOUND", "BAD_REQUEST", "NETWORK"] as const;
+const CODES = ["VALIDATION_ERROR", "FILE_TOO_LARGE", "RATE_LIMITED", "INDEX_NOT_READY", "INTERNAL_ERROR", "NOT_FOUND", "BAD_REQUEST", "NETWORK", "TRANSLATION_UNAVAILABLE"] as const;
 type KnownCode = (typeof CODES)[number];
 const FIELDS = ["skills", "experience_years", "target_roles", "preferred_locations", "preferred_work_modes", "summary", "k", "filters", "body"] as const;
 type KnownField = (typeof FIELDS)[number];

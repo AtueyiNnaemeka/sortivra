@@ -57,6 +57,7 @@ export type Health = {
   index_version: string;
   embedding_model: string;
   semantic_enabled: boolean;
+  translation_available?: boolean;
 };
 
 export type Facet = { value: string; count: number };

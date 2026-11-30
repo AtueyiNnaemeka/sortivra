@@ -58,3 +58,27 @@ def test_docx_zip_bomb_and_text_cap(monkeypatch):
         extract_text("cv.docx", buffer.getvalue())
     monkeypatch.setattr(cv_parser, "MAX_TEXT_CHARS", 5)
     assert extract_text("cv.txt", b"abcdefghij") == "abcde"
+
+
+def test_translator_segmentation_keeps_layout_and_technical_lists():
+    from sortivra.ai.translator import join_segments, split_segments
+
+    text = "- Có kinh nghiệm (SQL, Python). Biết tiếng Anh.\n\nƯu tiên Java."
+    segments = split_segments(text)
+    verbatim = [seg for _, seg, keep in segments if keep and seg]
+    assert "(SQL, Python)" in verbatim  # English-only parenthetical is never sent to the model
+    assert [p for p, _, _ in segments][0].startswith("\n- ")
+    rebuilt = join_segments([p for p, _, _ in segments], [seg for _, seg, _ in segments])
+    assert "\n\n" in rebuilt and rebuilt.startswith("- ")
+
+
+def test_translator_cache_is_lru_and_reports_hits(tmp_path):
+    from sortivra.ai.translator import Translator
+
+    translator = Translator(tmp_path, cache_size=2)
+    translator.translate_text = lambda text: text.upper()  # type: ignore[method-assign]
+    assert translator.translate_cached(("a", "d"), "x") == ("X", False)
+    assert translator.translate_cached(("a", "d"), "x") == ("X", True)
+    translator.translate_cached(("b", "d"), "y")
+    translator.translate_cached(("c", "d"), "z")  # evicts ("a","d")
+    assert translator.translate_cached(("a", "d"), "x")[1] is False

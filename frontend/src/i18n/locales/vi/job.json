@@ -14,5 +14,15 @@
   "requirements": "Yêu cầu",
   "yearsAsked_other": "Yêu cầu từ {{count}} năm kinh nghiệm",
   "scoreOf": "Điểm {{name}}",
-  "dialog": "Chi tiết việc làm"
+  "dialog": "Chi tiết việc làm",
+  "translate": {
+    "button": "Dịch sang tiếng Anh",
+    "working": "Đang dịch…",
+    "slow": "Lần dịch đầu tiên cần tải mô hình dịch nên có thể mất vài giây.",
+    "tag": "Dịch máy sang tiếng Anh",
+    "showOriginal": "Xem bản gốc",
+    "showTranslation": "Xem bản dịch tiếng Anh",
+    "note": "Bản dịch tự động có thể có sai sót. Tin tuyển dụng gốc mới là nội dung chính xác.",
+    "retry": "Thử lại"
+  }
 }

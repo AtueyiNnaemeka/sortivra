@@ -6,6 +6,7 @@ __pycache__/
 node_modules/
 dist/
 data/raw/
+data/models/
 data/processed/
 data/rejected/*.csv
 *.pyc

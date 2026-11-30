@@ -101,7 +101,8 @@ test("(d) the filter panel shows translated labels but the API still receives th
   await expect(page.getByText("Thiết kế, nghệ thuật, giải trí, truyền hình, báo chí")).toBeVisible();
   // accent-insensitive city search
   await page.getByRole("searchbox", { name: "Tìm địa điểm" }).fill("da nang");
-  await expect(page.getByRole("checkbox", { name: "Đà Nẵng" })).toBeVisible();
+  // the dataset has several noisy spellings that share this label, so more than one match is expected
+  await expect(page.getByRole("checkbox", { name: "Đà Nẵng" }).first()).toBeVisible();
 });
 
 test("(e) the switcher works with the keyboard alone", async ({ page }) => {
@@ -186,4 +187,30 @@ test("(h) pseudo-locale: no hardcoded English left in the UI on any route", asyn
     const hardcoded = leftovers.filter((w) => !allowed.test(w) && !/^(ms)$/.test(w));
     expect(hardcoded, `plain-ASCII words in pseudo mode on ${route}`).toEqual([]);
   }
+});
+
+test("(i) translate this ad: on demand, labelled, reversible, and only offered in English", async ({ page }) => {
+  await open(page, "/jobs/VN-18848", "en", false);
+  await page.waitForSelector("h2#job-title");
+  const buttons = page.getByRole("button", { name: "Translate to English" });
+  await expect(buttons).toHaveCount(2); // description and requirements
+  // nothing is translated until the visitor asks
+  await expect(page.getByText("Original ad in Vietnamese")).toHaveCount(2);
+  await buttons.last().click();
+  await expect(page.getByText("Machine-translated to English")).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText("Automatic translation can contain mistakes.")).toBeVisible();
+  const translated = page.locator('p[lang="en"]').filter({ hasText: /experience/i }).first();
+  await expect(translated).toBeVisible();
+  // flip back to the original Vietnamese and forward again
+  await page.getByRole("button", { name: "Show original" }).click();
+  await expect(page.locator('p[lang="vi"]').filter({ hasText: "kinh nghiệm" }).first()).toBeVisible();
+  await page.getByRole("button", { name: "Show English translation" }).click();
+  await expect(translated).toBeVisible();
+  // the other section is untouched
+  await expect(page.getByRole("button", { name: "Translate to English" })).toHaveCount(1);
+  // in Vietnamese the ad already is in the reader's language: no button
+  await page.getByRole("button", { name: /^Language/ }).click();
+  await page.getByRole("option", { name: "Tiếng Việt" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "vi");
+  await expect(page.getByRole("button", { name: /Dịch sang tiếng Anh/ })).toHaveCount(0);
 });

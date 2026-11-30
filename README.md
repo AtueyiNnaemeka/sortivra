@@ -166,6 +166,22 @@ with `?lang=vi` or `?lang=en`; the first visit follows the browser language. All
 work mode, categories, cities), numbers, salaries and error messages change without a reload. Job ad text is shown as written
 (it is source data) with a small "Original ad in Vietnamese" tag when it differs from the interface language.
 
+### Translate this ad (English interface, optional)
+
+With the interface in English, each Vietnamese ad section has a **Translate to English** button. It calls `POST /api/v1/translate`
+(a stored `job_id` and a field, never free text), which runs the self-hosted
+[opus-mt-vi-en](https://huggingface.co/Helsinki-NLP/opus-mt-vi-en) model through CTranslate2 on the CPU: free, no API key, the text never
+leaves your machine. The translation is labelled "Machine-translated to English", can be flipped back to the original, and is cached per ad.
+
+```bash
+pip install -e "backend[translate]"   # ctranslate2 + sentencepiece (no PyTorch)
+# the ~140 MB model downloads to data/models/ on the first translation (or: huggingface-cli download gaudi/opus-mt-vi-en-ctranslate2 --local-dir data/models/opus-mt-vi-en-ct2)
+```
+
+Without the extra, the button simply does not appear (`/health` reports `translation_available`). Set `TRANSLATION_ENABLED=false` to turn it off.
+The first translation after a restart takes about 5-10 s (model load); after that about 1 s per ad section. Quality is that of a small
+open model: fine for the gist, weaker on slang, product names and unusual skill spellings (e.g. "Javascript" can come out wrong).
+
 ```bash
 cd frontend
 npm run i18n:check     # en/vi have the same keys, placeholders and markup; no empty or unused strings

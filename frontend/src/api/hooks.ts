@@ -102,3 +102,17 @@ export function useStoreProfile() {
       api<{ candidate_id: string; profile_version: number }>("/candidates/profile", { method: "POST", json: body }),
   });
 }
+
+export type AdTranslation = { job_id: string; field: "description" | "requirements"; text: string; cached: boolean; elapsed_ms: number };
+
+/** On-demand vi->en translation of one ad field. Disabled until the visitor asks; the result stays in the query cache. */
+export function useAdTranslation(jobId: string, field: AdTranslation["field"], enabled: boolean) {
+  return useQuery({
+    queryKey: ["translation", jobId, field],
+    queryFn: () => api<AdTranslation>("/translate", { method: "POST", json: { job_id: jobId, field } }),
+    enabled,
+    staleTime: Infinity,
+    gcTime: 30 * 60_000,
+    retry: false,
+  });
+}

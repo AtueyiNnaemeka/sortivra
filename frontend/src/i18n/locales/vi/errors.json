@@ -8,7 +8,8 @@
     "NOT_FOUND": "Chúng tôi không tìm thấy nội dung bạn yêu cầu.",
     "BAD_REQUEST": "Không hiểu được yêu cầu này hoặc loại tệp không được hỗ trợ.",
     "NETWORK": "Không thể kết nối đến dịch vụ tìm kiếm",
-    "UNKNOWN": "Đã xảy ra lỗi. Vui lòng thử lại."
+    "UNKNOWN": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "TRANSLATION_UNAVAILABLE": "Hiện chưa thể dịch. Bạn vẫn có thể đọc tin tuyển dụng gốc."
   },
   "fieldIssue": "Hãy kiểm tra mục “{{field}}”.",
   "fields": {
