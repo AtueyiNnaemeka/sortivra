@@ -1,0 +1,17 @@
+.env
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+node_modules/
+dist/
+data/raw/
+data/processed/
+data/rejected/*.csv
+*.pyc
+*.db
+*.egg-info/
+.DS_Store
+.venv*/
+*.log
+*.tsbuildinfo

@@ -1,0 +1,117 @@
+.results {
+  padding-bottom: 80px;
+}
+.band {
+  background:
+    radial-gradient(800px 260px at 90% 0%, color-mix(in srgb, var(--color-fern) 70%, transparent), transparent 70%),
+    var(--color-forest);
+  color: var(--text-on-dark);
+  padding: 36px 0 40px;
+}
+.bandInner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.kicker {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-sage);
+}
+.band h1 {
+  margin-top: 8px;
+  font-size: clamp(26px, 3.4vw, 40px);
+  font-weight: 800;
+}
+.time {
+  color: var(--color-amber);
+}
+.profileChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.role {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 1px solid color-mix(in srgb, var(--color-sage) 50%, transparent);
+  color: var(--color-white);
+}
+.bandActions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.kSelect {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.kSelect select {
+  min-height: 44px;
+  width: auto;
+  padding: 0 36px 0 14px;
+  border-radius: 999px;
+  border-color: color-mix(in srgb, var(--color-white) 30%, transparent);
+  background-color: color-mix(in srgb, var(--color-white) 8%, transparent);
+  color: var(--color-white);
+}
+.kSelect select option {
+  color: var(--color-forest);
+}
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  margin-top: 32px;
+}
+.list {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+}
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  transition: opacity 0.2s;
+}
+.cards[data-updating="true"] {
+  opacity: 0.5;
+}
+.note {
+  padding: 10px 14px;
+  border-radius: var(--radius-input);
+  background: var(--amber-tint);
+  border: 1px solid var(--color-amber);
+  font-weight: 600;
+  font-size: 14.5px;
+}
+.footnote {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 20px;
+  }
+}

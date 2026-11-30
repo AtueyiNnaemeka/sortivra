@@ -1,0 +1,4 @@
+{
+  "version": "v1.0",
+  "weights": {"skill": 0.45, "semantic": 0.2, "experience": 0.15, "role": 0.1, "location": 0.1}
+}

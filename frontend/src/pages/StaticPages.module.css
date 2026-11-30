@@ -1,0 +1,140 @@
+.wrap {
+  padding-bottom: 80px;
+}
+.band {
+  background: var(--color-forest);
+  color: var(--text-on-dark);
+  padding: 48px 0 56px;
+}
+.kicker {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-sage);
+}
+.band h1 {
+  margin-top: 8px;
+  font-size: clamp(32px, 4.4vw, 54px);
+  font-weight: 800;
+  max-width: 20ch;
+}
+.lede {
+  margin-top: 14px;
+  max-width: 64ch;
+  color: var(--text-on-dark-muted);
+}
+.body {
+  display: grid;
+  gap: 24px;
+  margin-top: 32px;
+}
+.formula {
+  padding: 22px 24px;
+  font-family: var(--font-display);
+  font-size: clamp(17px, 2vw, 22px);
+  line-height: 1.6;
+  margin-top: -60px;
+}
+.term {
+  color: var(--color-fern);
+  font-weight: 700;
+}
+.parts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+.parts li {
+  padding: 20px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.partHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.partHead h2 {
+  font-size: 19px;
+}
+.weight {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--color-fern);
+}
+.weightBar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-tint-strong);
+}
+.weightBar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-amber);
+}
+.parts p {
+  font-size: 14.5px;
+  color: var(--text-muted);
+}
+.prose {
+  display: grid;
+  gap: 14px;
+  max-width: 72ch;
+  justify-items: start;
+}
+.prose h2 {
+  font-size: 24px;
+  margin-top: 12px;
+}
+.prose ol {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+.savedList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.saved {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 20px;
+}
+.saved h2 {
+  font-size: 18px;
+}
+.saved h2 a {
+  color: var(--color-forest);
+  text-decoration: none;
+}
+.saved h2 a:hover {
+  text-decoration: underline;
+}
+.saved p {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+@media (max-width: 960px) {
+  .parts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .parts {
+    grid-template-columns: 1fr;
+  }
+}

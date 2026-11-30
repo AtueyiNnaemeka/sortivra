@@ -1,0 +1,92 @@
+algorithm,dataset_size,repetitions,median_ms,p95_ms,comparisons,records_examined,correctness_passed,note
+index_build,100,1,3.2511,3.2511,,100,,single build
+linear_scan,100,5,0.0583,0.0981,410,100,True,per query
+inverted_index,100,5,0.0022,0.0041,14,14,True,per query; comparisons = posting entries read
+heap_top_k,100,5,0.0287,0.0308,97,29,True,"M=29 scored jobs, K=10"
+bubble_sort,100,5,0.0884,0.0912,400,29,True,M=29 full sort then slice
+insertion_sort,100,5,0.0522,0.0528,264,29,True,M=29 full sort then slice
+merge_sort,100,5,0.0478,0.0503,108,29,True,M=29 full sort then slice
+quick_sort,100,5,0.0302,0.0308,109,29,True,M=29 full sort then slice
+heap_sort,100,5,0.0521,0.0531,196,29,True,M=29 full sort then slice
+binary_search_iterative,100,5,0.1648,0.1722,6,95,True,per 200 lookups; comparisons per lookup
+binary_search_recursive,100,5,0.3349,0.3352,6,95,True,per 200 lookups; O(log n) stack
+pipeline_baseline,100,5,0.1743,0.2545,,,True,linear scan + merge sort; per query
+pipeline_optimised,100,5,0.2077,0.3046,,,True,"inverted index + bounded heap; per query, semantic off"
+index_build,500,1,16.6481,16.6481,,500,,single build
+linear_scan,500,5,0.4234,1.3722,2050,500,True,per query
+inverted_index,500,5,0.0132,0.0217,81,81,True,per query; comparisons = posting entries read
+heap_top_k,500,5,0.1371,0.139,290,145,True,"M=145 scored jobs, K=10"
+bubble_sort,500,5,3.921,5.1245,10404,145,True,M=145 full sort then slice
+insertion_sort,500,5,1.7663,2.228,6119,145,True,M=145 full sort then slice
+merge_sort,500,5,0.5878,0.6324,858,145,True,M=145 full sort then slice
+quick_sort,500,5,0.4045,1.6524,990,145,True,M=145 full sort then slice
+heap_sort,500,5,0.6603,1.6663,1639,145,True,M=145 full sort then slice
+binary_search_iterative,500,5,0.3351,0.368,8,429,True,per 200 lookups; comparisons per lookup
+binary_search_recursive,500,5,0.4378,0.6243,8,429,True,per 200 lookups; O(log n) stack
+pipeline_baseline,500,5,2.2445,5.9051,,,True,linear scan + merge sort; per query
+pipeline_optimised,500,5,1.3144,5.3047,,,True,"inverted index + bounded heap; per query, semantic off"
+index_build,1000,1,50.3319,50.3319,,1000,,single build
+linear_scan,1000,5,1.3744,3.8478,4100,1000,True,per query
+inverted_index,1000,5,0.0211,0.0698,163,163,True,per query; comparisons = posting entries read
+heap_top_k,1000,5,0.1783,0.5851,481,275,True,"M=275 scored jobs, K=10"
+bubble_sort,1000,5,10.9868,16.0385,37375,275,True,M=275 full sort then slice
+insertion_sort,1000,5,6.3365,7.8587,20612,275,True,M=275 full sort then slice
+merge_sort,1000,5,1.0206,1.0974,1878,275,True,M=275 full sort then slice
+quick_sort,1000,5,0.7811,0.8085,2353,275,True,M=275 full sort then slice
+heap_sort,1000,5,1.5678,5.0261,3617,275,True,M=275 full sort then slice
+binary_search_iterative,1000,5,0.7659,0.9193,9,800,True,per 200 lookups; comparisons per lookup
+binary_search_recursive,1000,5,1.1593,2.4664,9,800,True,per 200 lookups; O(log n) stack
+pipeline_baseline,1000,5,2.3616,3.954,,,True,linear scan + merge sort; per query
+pipeline_optimised,1000,5,1.3876,2.5087,,,True,"inverted index + bounded heap; per query, semantic off"
+index_build,5000,1,139.8821,139.8821,,5000,,single build
+linear_scan,5000,5,4.834,6.6609,20500,5000,True,per query
+inverted_index,5000,5,0.1139,0.1967,814,814,True,per query; comparisons = posting entries read
+heap_top_k,5000,5,0.4611,0.4701,1653,1360,True,"M=1360 scored jobs, K=10"
+bubble_sort,5000,5,250.1941,391.5428,919464,1360,True,M=1360 full sort then slice
+insertion_sort,5000,5,116.986,204.9825,483843,1360,True,M=1360 full sort then slice
+merge_sort,5000,5,4.684,8.5968,12411,1360,True,M=1360 full sort then slice
+quick_sort,5000,5,4.5754,6.9765,16583,1360,True,M=1360 full sort then slice
+heap_sort,5000,5,7.0563,8.4879,24236,1360,True,M=1360 full sort then slice
+binary_search_iterative,5000,5,0.3911,0.5648,11,3271,True,per 200 lookups; comparisons per lookup
+binary_search_recursive,5000,5,0.6608,0.7914,11,3271,True,per 200 lookups; O(log n) stack
+pipeline_baseline,5000,5,11.1318,17.4531,,,True,linear scan + merge sort; per query
+pipeline_optimised,5000,5,5.071,9.2809,,,True,"inverted index + bounded heap; per query, semantic off"
+index_build,10000,1,213.1947,213.1947,,10000,,single build
+linear_scan,10000,5,8.54,10.8544,41000,10000,True,per query
+inverted_index,10000,5,0.171,0.3461,1642,1642,True,per query; comparisons = posting entries read
+heap_top_k,10000,5,0.7658,0.7879,3049,2755,True,"M=2755 scored jobs, K=10"
+bubble_sort,10000,0,,,,2755,,skipped: M=2755 exceeds quadratic cap 2000
+insertion_sort,10000,0,,,,2755,,skipped: M=2755 exceeds quadratic cap 2000
+merge_sort,10000,5,10.0607,11.4606,28060,2755,True,M=2755 full sort then slice
+quick_sort,10000,5,8.1592,9.1254,34743,2755,True,M=2755 full sort then slice
+heap_sort,10000,5,14.0095,15.1844,54623,2755,True,M=2755 full sort then slice
+binary_search_iterative,10000,5,0.347,0.3688,12,5890,True,per 200 lookups; comparisons per lookup
+binary_search_recursive,10000,5,0.8327,1.0275,12,5890,True,per 200 lookups; O(log n) stack
+pipeline_baseline,10000,5,23.7195,38.177,,,True,linear scan + merge sort; per query
+pipeline_optimised,10000,5,10.295,17.649,,,True,"inverted index + bounded heap; per query, semantic off"
+index_build,25000,1,619.6255,619.6255,,25000,,single build
+linear_scan,25000,5,18.6238,24.3366,102500,25000,True,per query
+inverted_index,25000,5,0.4306,0.8506,4121,4121,True,per query; comparisons = posting entries read
+heap_top_k,25000,5,2.0538,2.4036,7095,6796,True,"M=6796 scored jobs, K=10"
+bubble_sort,25000,0,,,,6796,,skipped: M=6796 exceeds quadratic cap 2000
+insertion_sort,25000,0,,,,6796,,skipped: M=6796 exceeds quadratic cap 2000
+merge_sort,25000,5,30.2638,30.6961,78010,6796,True,M=6796 full sort then slice
+quick_sort,25000,5,28.3837,29.0027,102425,6796,True,M=6796 full sort then slice
+heap_sort,25000,5,43.5778,49.1702,152457,6796,True,M=6796 full sort then slice
+binary_search_iterative,25000,5,0.3667,0.4399,13,12529,True,per 200 lookups; comparisons per lookup
+binary_search_recursive,25000,5,0.7093,0.9361,13,12529,True,per 200 lookups; O(log n) stack
+pipeline_baseline,25000,5,59.6153,92.0952,,,True,linear scan + merge sort; per query
+pipeline_optimised,25000,5,24.866,44.1563,,,True,"inverted index + bounded heap; per query, semantic off"
+index_build,35404,1,888.1197,888.1197,,35404,,single build
+linear_scan,35404,5,26.106,34.2494,145156,35404,True,per query
+inverted_index,35404,5,0.7158,1.2075,5857,5857,True,per query; comparisons = posting entries read
+heap_top_k,35404,5,2.663,2.6944,9972,9669,True,"M=9669 scored jobs, K=10"
+bubble_sort,35404,0,,,,9669,,skipped: M=9669 exceeds quadratic cap 2000
+insertion_sort,35404,0,,,,9669,,skipped: M=9669 exceeds quadratic cap 2000
+merge_sort,35404,5,109.0901,125.9783,115968,9669,True,M=9669 full sort then slice
+quick_sort,35404,5,50.1841,86.5277,144665,9669,True,M=9669 full sort then slice
+heap_sort,35404,5,83.1559,90.052,226508,9669,True,M=9669 full sort then slice
+binary_search_iterative,35404,5,0.4953,0.5448,14,16536,True,per 200 lookups; comparisons per lookup
+binary_search_recursive,35404,5,0.8828,0.9475,14,16536,True,per 200 lookups; O(log n) stack
+pipeline_baseline,35404,5,90.5958,199.9543,,,True,linear scan + merge sort; per query
+pipeline_optimised,35404,5,37.8584,111.7608,,,True,"inverted index + bounded heap; per query, semantic off"

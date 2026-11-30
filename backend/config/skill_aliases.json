@@ -1,0 +1,6 @@
+{
+  "js": "JavaScript", "javascript": "JavaScript", "ts": "TypeScript", "py": "Python",
+  "postgres": "PostgreSQL", "postgresql": "PostgreSQL", "reactjs": "React", "react.js": "React",
+  "ml": "Machine Learning", "machine learning": "Machine Learning", "k8s": "Kubernetes",
+  "excel": "Microsoft Excel", "ms excel": "Microsoft Excel", "ke toan": "Accounting"
+}

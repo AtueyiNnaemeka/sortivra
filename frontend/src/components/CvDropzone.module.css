@@ -1,0 +1,69 @@
+.wrap {
+  display: grid;
+  gap: 12px;
+  height: 100%;
+}
+.zone {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  gap: 10px;
+  min-height: 260px;
+  padding: 28px 20px;
+  border-radius: var(--radius-card);
+  border: 2px dashed var(--border-strong);
+  background: var(--surface-tint);
+  transition: border-color 0.15s, background 0.15s, transform 0.2s var(--ease-out);
+}
+.zone[data-over="true"] {
+  border-color: var(--color-forest);
+  background: var(--surface-tint-strong);
+  transform: scale(1.01);
+}
+.zone[data-state="done"] {
+  border-style: solid;
+  border-color: var(--color-sage);
+}
+.zone[data-state="error"] {
+  border-color: var(--color-amber);
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-forest);
+  color: var(--color-sage);
+}
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+}
+.sub {
+  color: var(--text-muted);
+  font-size: 14px;
+  max-width: 36ch;
+}
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.error {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: var(--radius-input);
+  background: var(--amber-tint);
+  border: 1px solid var(--color-amber);
+  font-size: 14px;
+}

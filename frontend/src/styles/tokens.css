@@ -1,0 +1,39 @@
+/* PRD 12.2: five base colours only. Every other surface is a color-mix tint of them. */
+:root {
+  --color-forest: #164a41;
+  --color-fern: #4d774e;
+  --color-sage: #9dc88d;
+  --color-amber: #f1b24a;
+  --color-white: #ffffff;
+
+  --surface-tint: color-mix(in srgb, var(--color-sage) 14%, white);
+  --surface-tint-strong: color-mix(in srgb, var(--color-sage) 28%, white);
+  --surface-forest-2: color-mix(in srgb, var(--color-forest) 86%, black);
+  --border: color-mix(in srgb, var(--color-forest) 16%, white);
+  --border-strong: color-mix(in srgb, var(--color-forest) 32%, white);
+  --text: var(--color-forest);
+  --text-muted: color-mix(in srgb, var(--color-forest) 72%, white);
+  --text-on-dark: var(--color-white);
+  --text-on-dark-muted: color-mix(in srgb, var(--color-white) 78%, var(--color-forest));
+  --glass: color-mix(in srgb, var(--color-forest) 52%, transparent);
+  --glass-border: color-mix(in srgb, var(--color-sage) 34%, transparent);
+  --amber-tint: color-mix(in srgb, var(--color-amber) 22%, white);
+  --sage-tint: color-mix(in srgb, var(--color-sage) 36%, white);
+  --shadow-card: 0 1px 2px color-mix(in srgb, var(--color-forest) 10%, transparent),
+    0 8px 24px -12px color-mix(in srgb, var(--color-forest) 28%, transparent);
+  --shadow-lift: 0 2px 4px color-mix(in srgb, var(--color-forest) 10%, transparent),
+    0 18px 40px -16px color-mix(in srgb, var(--color-forest) 40%, transparent);
+
+  --focus: 3px solid var(--color-amber);
+  --radius-card: 16px;
+  --radius-chip: 999px;
+  --radius-input: 10px;
+  --space: 4px; /* use multiples: 4 8 12 16 24 32 48 72 */
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --header-h: 64px;
+  --page-max: 1200px;
+}

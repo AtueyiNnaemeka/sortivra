@@ -1,0 +1,108 @@
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 16px;
+  padding: 20px 20px 20px 16px;
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), border-color 0.2s;
+  animation: rise 0.45s var(--ease-out) both;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--border-strong);
+}
+.card:focus-within {
+  border-color: var(--color-forest);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.rank {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--color-fern);
+  letter-spacing: -0.03em;
+  padding-top: 2px;
+}
+.body {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.link {
+  color: var(--color-forest);
+  text-decoration: none;
+}
+/* the whole card is the click target; the link stays the accessible name */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+.link:focus-visible {
+  outline: none;
+}
+.link:focus-visible::after {
+  outline: var(--focus);
+  outline-offset: 2px;
+}
+.company {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  list-style: none;
+  margin: 2px 0 6px;
+  padding: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.meta li {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.side {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 12px;
+}
+.side :global(.icon-btn) {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 560px) {
+  .card {
+    grid-template-columns: 1fr auto;
+    padding: 16px;
+  }
+  .rank {
+    position: absolute;
+    top: 14px;
+    right: 88px;
+    font-size: 15px;
+  }
+}

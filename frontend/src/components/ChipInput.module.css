@@ -1,0 +1,63 @@
+.box {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  border-radius: calc(var(--radius-input) + 2px);
+  border: 1.5px solid var(--border-strong);
+  background: var(--color-white);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.box:focus-within {
+  border-color: var(--color-forest);
+  box-shadow: 0 0 0 3px var(--color-amber);
+}
+.box[data-invalid="true"] {
+  border-color: var(--color-amber);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.inputWrap {
+  position: relative;
+}
+.input {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 6px;
+  border: 0;
+  background: transparent;
+}
+.input:focus {
+  outline: none;
+}
+.list {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  left: -10px;
+  right: -10px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--color-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-input);
+  box-shadow: var(--shadow-lift);
+  max-height: 280px;
+  overflow: auto;
+}
+.option {
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.option[aria-selected="true"] {
+  background: var(--surface-tint-strong);
+  box-shadow: inset 3px 0 0 var(--color-amber);
+}

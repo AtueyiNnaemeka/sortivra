@@ -1,0 +1,48 @@
+# docker compose up --build   (backend :8000, frontend :5173)
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: sortivra
+      POSTGRES_PASSWORD: sortivra
+      POSTGRES_DB: sortivra
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sortivra"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: {context: ., dockerfile: backend/Dockerfile, args: {INSTALL_ML: "${INSTALL_ML:-false}"}}
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://sortivra:sortivra@postgres:5432/sortivra
+    depends_on: {postgres: {condition: service_healthy}}
+    ports: ["8000:8000"]
+    volumes: [hf_cache:/root/.cache/huggingface]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 10s
+      retries: 30
+
+  # One-shot ingestion of the cleaned JSONL (build it with scripts/import_dataset.py first; see README).
+  worker:
+    build: {context: ., dockerfile: backend/Dockerfile, args: {INSTALL_ML: "${INSTALL_ML:-false}"}}
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://sortivra:sortivra@postgres:5432/sortivra
+    depends_on: {backend: {condition: service_healthy}}
+    working_dir: /app
+    volumes: [./data:/app/data, hf_cache:/root/.cache/huggingface]
+    command: ["python", "-m", "sortivra.infrastructure.ingestion.worker", "/app/data/sample/sample_dev.jsonl"]
+    restart: "no"
+
+  frontend:
+    build: ./frontend
+    environment: {VITE_API_BASE_URL: "http://localhost:8000/api/v1"}
+    depends_on: [backend]
+    ports: ["5173:5173"]
+
+volumes:
+  pgdata:
+  hf_cache:

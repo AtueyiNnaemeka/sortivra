@@ -1,0 +1,4084 @@
+{
+  "scoring_version": "v1.0",
+  "label_scale": {
+    "2": "relevant",
+    "1": "partially relevant",
+    "0": "not relevant"
+  },
+  "profiles": [
+    {
+      "profile_id": "P01",
+      "seed_job_id": "VN-19130",
+      "skills": [
+        "chịu khó",
+        "cài đặt phần mềm trên hệ điều hành windows",
+        "kiểm tra và phát hiện lỗi"
+      ],
+      "experience_years": 1.0,
+      "target_roles": [
+        "Nhân Viên Kỹ Thuật Viên"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-10582",
+          "title": "Nhân Viên Kế Toán",
+          "skills": [
+            "chịu khó"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-12095",
+          "title": "Nhân Viên Kế Toán Nội Bộ",
+          "skills": [
+            "chịu khó"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-06868",
+          "title": "Trade Marketing",
+          "skills": [
+            "chăm chỉ",
+            "chịu khó"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-44308",
+          "title": "Nhân Viên Kỹ Thuật Điện",
+          "skills": [
+            "chịu khó",
+            "siêng năng"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-44266",
+          "title": "Nhân Viên Điện",
+          "skills": [
+            "chịu khó",
+            "siêng năng"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-28579",
+          "title": "Nhân Viên Thợ Máy",
+          "skills": [
+            "chịu khó",
+            "siêng năng"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-16304",
+          "title": "Thủ Kho Phụ Tùng Ô Tô - Không Yêu Cầu Kinh Nghiệm",
+          "skills": [
+            "chăm chỉ",
+            "chịu khó"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-39204",
+          "title": "Nhân Viên Kinh Doanh Thị Trường",
+          "skills": [
+            "chịu khó",
+            "siêng năng"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-27371",
+          "title": "Nhân Viên Nghiên Cứu Và Phát Triển Sản Phẩm",
+          "skills": [
+            "chăm chỉ",
+            "chịu khó"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-00194",
+          "title": "Chuyên Viên HSE",
+          "skills": [
+            "chịu khó",
+            "siêng năng"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-08654",
+          "title": "Công văn quản trị viên",
+          "skills": [
+            "chịu khó",
+            "chịu tăng ca thường xuyên"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-19130",
+          "title": "Nhân Viên Kỹ Thuật Viên",
+          "skills": [
+            "chịu khó",
+            "cài đặt phần mềm trên hệ điều hành windows",
+            "giao tiếp vui vẻ",
+            "hòa đồng",
+            "kiểm tra và phát hiện lỗi",
+            "nhiệt tình",
+            "sửa chữa máy tính laptop",
+            "trung thực",
+            "yêu thích ngành dịch vụ khách hàng"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-29625",
+          "title": "Trưởng Nhóm Quản Lý Sản Xuất",
+          "skills": [
+            "chịu khó",
+            "chịu được áp lực cao trong công việc",
+            "nhanh nhẹn"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-30448",
+          "title": "Tổ Trưởng Sản Xuất",
+          "skills": [
+            "chịu khó",
+            "chịu được áp lực cao trong công việc",
+            "nhanh nhẹn"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-19748",
+          "title": "Nhân Viên Kỹ Thuật Tòa Nhà",
+          "skills": [
+            "chịu khó",
+            "có tinh thần học hỏi",
+            "nhanh nhẹn"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "profile_id": "P02",
+      "seed_job_id": "VN-00953",
+      "skills": [
+        "cẩn thận",
+        "kiến thức về quy trình mua, đặt hàng, nhận hàng, tính giá thành thực phẩm và hàng tồn kho",
+        "kỹ năng quản lý tốt",
+        "tinh thần trách nhiệm cao",
+        "trung thực"
+      ],
+      "experience_years": 0.0,
+      "target_roles": [
+        "Bếp Phó (Sous Chef)"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-00953",
+          "title": "Bếp Phó (Sous Chef)",
+          "skills": [
+            "cẩn thận",
+            "kiến thức về quy trình mua, đặt hàng, nhận hàng, tính giá thành thực phẩm và hàng tồn kho",
+            "kỹ năng quản lý tốt",
+            "tinh thần trách nhiệm cao",
+            "trung thực"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-21188",
+          "title": "Chỉ Huy Trưởng Công Trình",
+          "skills": [
+            "trung thực"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-09962",
+          "title": "Thực Tập Sinh Tuyển Dụng Fulltime",
+          "skills": [
+            "cẩn thận",
+            "hòa đồng",
+            "trung thực"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-13045",
+          "title": "Kế Toán - Upto 12 Triệu",
+          "skills": [
+            "cẩn thận",
+            "phối hợp tốt",
+            "trung thực"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-16292",
+          "title": "Nhân Viên Kho",
+          "skills": [
+            "cẩn thận",
+            "trung thực",
+            "tỉ mỉ"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-42454",
+          "title": "Nhân Viên Kho",
+          "skills": [
+            "cẩn thận",
+            "trung thực",
+            "tỉ mỉ"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-42997",
+          "title": "Nhân Viên Kho Bánh Kẹo, Snack",
+          "skills": [
+            "cẩn thận",
+            "siêng năng",
+            "trung thực"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-15663",
+          "title": "Tài Xế Lái Xe",
+          "skills": [
+            "bằng lái xe b2",
+            "cẩn thận",
+            "tinh thần trách nhiệm cao",
+            "trung thực"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-26747",
+          "title": "Nhân Viên Kiểm Soát Chất Lượng",
+          "skills": [
+            "cẩn thận",
+            "tinh thần trách nhiệm cao",
+            "trung thực",
+            "tư duy logic"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-08463",
+          "title": "Nhân Viên Thư Ký Nhà Máy",
+          "skills": [
+            "cẩn thận",
+            "tinh thần trách nhiệm cao",
+            "trung thực",
+            "tỉ mỉ"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-28203",
+          "title": "Nhân Viên Thư Ký Nhà Máy",
+          "skills": [
+            "cẩn thận",
+            "tinh thần trách nhiệm cao",
+            "trung thực",
+            "tỉ mỉ"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-08241",
+          "title": "Nhân Viên Lái Xe",
+          "skills": [
+            "có trách nhiệm",
+            "cẩn thận",
+            "trung thực"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-10395",
+          "title": "Lái Xe Giám Đốc - Đi Làm Ngay",
+          "skills": [
+            "bằng lái xe b2",
+            "cẩn thận",
+            "trung thực"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-10623",
+          "title": "Nhân Viên Kế Toán Tổng Hợp",
+          "skills": [
+            "cẩn thận",
+            "thành thạo excel",
+            "trung thực"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-13274",
+          "title": "Nhân Viên Kế Toán Tổng Hợp",
+          "skills": [
+            "cẩn thận",
+            "sử dụng phần mềm kế toán",
+            "trung thực"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "profile_id": "P03",
+      "seed_job_id": "VN-14501",
+      "skills": [
+        "customer-centric mindset",
+        "problem-solving",
+        "salary negotiation"
+      ],
+      "experience_years": 0.0,
+      "target_roles": [
+        "Talent Acquisition Executive"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-05283",
+          "title": "Talent Acquisition Executive",
+          "skills": [
+            "basic canva design",
+            "candidate sourcing and hunting",
+            "continuous learning",
+            "customer-centric mindset",
+            "effective communication",
+            "english reading comprehension",
+            "interviewing",
+            "microsoft office",
+            "problem-solving",
+            "salary negotiation",
+            "systematic thinking",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-14501",
+          "title": "Talent Acquisition Executive",
+          "skills": [
+            "basic canva design",
+            "candidate sourcing and hunting",
+            "continuous learning",
+            "customer-centric mindset",
+            "effective communication",
+            "english reading comprehension",
+            "interviewing",
+            "microsoft office",
+            "problem-solving",
+            "salary negotiation",
+            "systematic thinking",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-26498",
+          "title": "CTV Xếp Level Game Design",
+          "skills": [
+            "careful",
+            "communication",
+            "creativity",
+            "dynamic",
+            "enthusiastic",
+            "godot",
+            "interpersonal skills",
+            "level design",
+            "logical thinking",
+            "love for games",
+            "negotiation",
+            "problem-solving",
+            "unity",
+            "unreal engine"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-18633",
+          "title": "System Engineer (Linux / Network / Kubernetes)",
+          "skills": [
+            "automation tools",
+            "kubernetes",
+            "linux",
+            "networking",
+            "problem-solving",
+            "teamwork"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-05168",
+          "title": "Tiếp thị thực tập (sản phẩm)",
+          "skills": [
+            "challenge-oriented",
+            "customer-centric mindset",
+            "data-oriented",
+            "eager-to-learn",
+            "marketing relevant experience",
+            "professional proficiency in written english",
+            "resilient",
+            "tiếng anh"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-17660",
+          "title": "Quản lý dự án (Phần mềm cơ sở)",
+          "skills": [
+            "communication",
+            "experience with project management tools",
+            "leadership",
+            "problem-solving",
+            "project management",
+            "teamwork",
+            "tiếng anh",
+            "understanding of technology"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-18068",
+          "title": "Agile Coach",
+          "skills": [
+            "ability to manage organizational change",
+            "agile frameworks (scrum, kanban, safe)",
+            "agile transformation strategies",
+            "excellent facilitation",
+            "interpersonal communication",
+            "problem-solving",
+            "tiếng anh",
+            "tiếng việt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-18529",
+          "title": "Backend Developer (NodeJs)",
+          "skills": [
+            "analytical skills",
+            "attention to detail",
+            "communication skills",
+            "javascript",
+            "node.js",
+            "problem-solving",
+            "team player",
+            "tiếng anh"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-15120",
+          "title": "Điều hành phát triển kinh doanh",
+          "skills": [
+            "business development",
+            "customer relationship management",
+            "decision-making",
+            "excellent communication",
+            "negotiation",
+            "presentation",
+            "problem-solving",
+            "sales",
+            "tiếng anh"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-16653",
+          "title": "Trưởng nhóm vận hành chuỗi cung ứng",
+          "skills": [
+            "collaboration",
+            "communication",
+            "data analytics",
+            "data visualization",
+            "leadership",
+            "problem-solving",
+            "project management",
+            "software development",
+            "supply chain management"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-17376",
+          "title": "Nhà phân tích kinh doanh cao cấp",
+          "skills": [
+            "adaptability",
+            "analytical thinking",
+            "data analysis",
+            "e-commerce platforms (lazada, shopee, tiki)",
+            "interpersonal skills",
+            "problem-solving",
+            "software requirement analysis",
+            "strong communication",
+            "tiếng anh"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-25825",
+          "title": "Kỹ Sư Shopdrawing",
+          "skills": [
+            "autocad",
+            "bim (building information modeling)",
+            "microsoft project",
+            "planning",
+            "problem-solving",
+            "revit",
+            "sap",
+            "teamwork",
+            "technical drawing reading"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-33308",
+          "title": "Phát triển kinh doanh điều hành cao cấp",
+          "skills": [
+            "conflict resolution",
+            "good leadership",
+            "negotiation",
+            "planning and organizing skills",
+            "presentation skills",
+            "problem-solving",
+            "proficient written and verbal english",
+            "strong interpersonal and communication skills",
+            "tiếng anh"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-36715",
+          "title": "Quản lý tài khoản",
+          "skills": [
+            "active listening",
+            "it sales",
+            "negotiation",
+            "problem-solving",
+            "strong negotiation",
+            "time management",
+            "tiếng anh",
+            "tiếng hàn",
+            "tiếng trung"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-23298",
+          "title": "Hỗ trợ kỹ thuật (Nói tiếng Hàn - Mở để tươi hơn - lên đến 32m)",
+          "skills": [
+            "active listening",
+            "communication skills (written and verbal)",
+            "problem-solving",
+            "technical aptitude",
+            "tiếng anh",
+            "tiếng hàn",
+            "troubleshooting"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "profile_id": "P04",
+      "seed_job_id": "VN-34947",
+      "skills": [
+        "kỹ năng giao tiếp",
+        "kỹ năng thuyết trình",
+        "thành thạo các công cụ crm",
+        "thành thạo microsoft office suite",
+        "tiếng anh"
+      ],
+      "experience_years": 4.0,
+      "target_roles": [
+        "Nhân Viên Kinh Doanh/ Sale Logistics LCL"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-09110",
+          "title": "Nhân Viên Kinh Doanh Sales Executive (B2B)",
+          "skills": [
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-39395",
+          "title": "Giám Đốc Kinh Doanh",
+          "skills": [
+            "tiếng anh"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-02227",
+          "title": "Nhân Viên Marketing - Truyền Thông",
+          "skills": [
+            "tiếng anh"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-15928",
+          "title": "Chuyên Viên Mua Hàng",
+          "skills": [
+            "tiếng anh"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-14902",
+          "title": "Giáo viên toán cấp A",
+          "skills": [
+            "tiếng anh"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-47698",
+          "title": "Chuyên Viên Quản Lý Nghiệp Vụ Tài Sản Kỹ Thuật",
+          "skills": [
+            "tiếng anh"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-18745",
+          "title": "Chuyên Viên Vận Hành, Khai Thác Ứng Dụng Hệ Thống CNTT/ Công Nghệ Thông Tin",
+          "skills": [
+            "tiếng anh"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-21248",
+          "title": "Giám Sát Thi Công Nội Thất",
+          "skills": [
+            "tiếng anh"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-23253",
+          "title": "Customer And Procedure Coordinator (Điều Phối Công Việc)",
+          "skills": [
+            "tiếng anh"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-15867",
+          "title": "Trợ Lý Ban Tổng Giám Đốc (Mảng Thương Mại)",
+          "skills": [
+            "tiếng anh"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-31329",
+          "title": "Sale Admin / Sale Support – Hỗ Trợ Kinh Doanh",
+          "skills": [
+            "tiếng anh"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-25863",
+          "title": "Chuyên Viên Kinh Doanh B2B",
+          "skills": [
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-09754",
+          "title": "Nhân Viên Nhân Sự",
+          "skills": [
+            "tiếng anh"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-06015",
+          "title": "Marketing - Quản Lý Trường Mầm Non Quốc Tế",
+          "skills": [
+            "tiếng anh"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-17229",
+          "title": "Thực Tập Sinh Thanh Toán Và Tài Trợ Thương Mại (Xuất Nhập Khẩu)",
+          "skills": [
+            "tiếng anh"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "profile_id": "P05",
+      "seed_job_id": "VN-44361",
+      "skills": [
+        "mạch điện tử",
+        "plc",
+        "thiết bị smt/ai"
+      ],
+      "experience_years": 2.0,
+      "target_roles": [
+        "Nhân Viên Kỹ Sư Quy Trình"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-44361",
+          "title": "Nhân Viên Kỹ Sư Quy Trình",
+          "skills": [
+            "cảm biến",
+            "mạch điện tử",
+            "plc",
+            "thiết bị smt/ai"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-44385",
+          "title": "Kỹ Sư Phân Tích Sửa Chữa Lỗi Bản Mạch",
+          "skills": [
+            "cảm biến",
+            "mạch điện tử",
+            "plc",
+            "thiết bị smt/ai"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-26762",
+          "title": "PM Technician / Kỹ Thuật Viên Bảo Trì",
+          "skills": [
+            "autocad",
+            "plc"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-26939",
+          "title": "Kỹ Sư Tự Động Hóa",
+          "skills": [
+            "autocad",
+            "plc",
+            "scala",
+            "vẽ 3d"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-42587",
+          "title": "Nhân Viên Kỹ Thuật Điện",
+          "skills": [
+            "biến tần",
+            "motor",
+            "plc"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-25628",
+          "title": "Kỹ Sư Thiết Kế Điện",
+          "skills": [
+            "autocad",
+            "microsoft excel",
+            "plc",
+            "powerpoint",
+            "word"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-44496",
+          "title": "Nhân Viên Kỹ Thuật Tự Động Hóa",
+          "skills": [
+            "autocad",
+            "cnc",
+            "plc"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-29536",
+          "title": "Nhân Viên Thiết Bị (Bộ Phận Sản Xuất)",
+          "skills": [
+            "autocad",
+            "plc",
+            "tiếng anh"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-44400",
+          "title": "Nhân Viên Kỹ Thuật Điện",
+          "skills": [
+            "biến tần",
+            "hệ thống điện 3 pha",
+            "kỹ thuật điện tự động hóa",
+            "lập trình hmi",
+            "mạch liên động báo cháy",
+            "mạch điện sao tam giác",
+            "plc",
+            "quạt công nghiệp",
+            "tủ điều khiển"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-27599",
+          "title": "Nhân Viên Kỹ Sư Tự Động Hóa",
+          "skills": [
+            "autocad",
+            "biến tần",
+            "chủ động trong giao tiếp",
+            "cẩn thận",
+            "eplan",
+            "ham học hỏi",
+            "hmi",
+            "nhiệt tình",
+            "plc",
+            "động cơ"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-28933",
+          "title": "Nhân Viên Kỹ Thuật",
+          "skills": [
+            "biến tần",
+            "cơ cấu chấp hành",
+            "cảm biến",
+            "giải quyết vấn đề",
+            "kiến thức cơ bản về thiết bị hmi",
+            "làm việc nhóm",
+            "plc",
+            "thiết bị khí nén",
+            "thiết bị tích",
+            "thiết bị đo lường",
+            "van",
+            "động cơ"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-25509",
+          "title": "Nhân Viên Kỹ Thuật",
+          "skills": [
+            "biến tần",
+            "cơ cấu chấp hành",
+            "cảm biến",
+            "giải quyết vấn đề",
+            "khắc phục sự cố",
+            "kiến thức cơ bản về thiết bị hmi",
+            "làm việc nhóm",
+            "plc",
+            "thiết bị khí nén",
+            "thiết bị tích",
+            "thiết bị đo lường",
+            "van",
+            "động cơ"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-28177",
+          "title": "Nhân Viên Kỹ Thuật Sửa Xe Máy Điện",
+          "skills": [
+            "chăm chỉ",
+            "chịu được áp lực công việc",
+            "chủ động",
+            "hiểu biết về hệ thống điện",
+            "khả năng làm việc độc lập",
+            "mạch điện tử",
+            "nhanh nhẹn",
+            "nhiệt tình",
+            "sửa chữa xe máy điện",
+            "trách nhiệm trong công việc",
+            "điện lạnh"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-18198",
+          "title": "Kỹ Sư Tự Động Hóa",
+          "skills": [
+            "biến tần",
+            "chịu áp lực cao",
+            "hmi",
+            "kỹ năng giao tiếp",
+            "kỹ năng lập báo cáo",
+            "kỹ năng phân tích",
+            "lập kế hoạch",
+            "plc",
+            "robot",
+            "scada",
+            "servo",
+            "sql",
+            "tiếng anh",
+            "vision system"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-29303",
+          "title": "Kỹ Sư Tự Động Hoá",
+          "skills": [
+            "biến tần",
+            "giao tiếp tốt",
+            "hmi",
+            "lập kế hoạch",
+            "microsoft office",
+            "plc",
+            "robot",
+            "scada",
+            "servo",
+            "sql",
+            "tiếng anh",
+            "tiếng trung",
+            "vision system",
+            "đào tạo"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "profile_id": "P06",
+      "seed_job_id": "VN-16196",
+      "skills": [
+        "sử dụng thành thạo excel",
+        "sử dụng thành thạo word",
+        "tiếng trung"
+      ],
+      "experience_years": 0.0,
+      "target_roles": [
+        "Trợ Lý Theo Dõi Đơn Hàng"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-16972",
+          "title": "Chuyên Viên Mua Hàng - Nhập Khẩu",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-08294",
+          "title": "Nhân Viên Hành Chính Tổng Hợp",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-14262",
+          "title": "Phiên Dịch Viên Tiếng Trung",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-15317",
+          "title": "Giáo Viên Tiếng Trung",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-30162",
+          "title": "Kỹ Thuật Xi Mạ (Không Yêu Cầu Kinh Nghiệm)",
+          "skills": [
+            "sử dụng thành thạo excel",
+            "sử dụng thành thạo word"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-23003",
+          "title": "Hỗ Trợ Khách Hàng - Biết Tiếng Trung",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-16505",
+          "title": "Nhân Viên Mua Hàng",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-07778",
+          "title": "Nhân Viên C&B - Tiếng Trung",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-08878",
+          "title": "Trưởng Phòng Hành Chính Nhân Sự",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-09192",
+          "title": "Sales Admin (Tiếng Trung)",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-10730",
+          "title": "Nhân Viên Kế Toán Biết Tiếng Trung",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-16420",
+          "title": "Nhân Viên Thu Mua - Ưu Tiên Biết Tiếng Trung",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-27643",
+          "title": "Tổ Trưởng QC",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-28412",
+          "title": "Nhân Viên Kho",
+          "skills": [
+            "sử dụng thành thạo excel"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-31251",
+          "title": "Kế Toán Tổng Hợp",
+          "skills": [
+            "sử dụng thành thạo excel"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "profile_id": "P07",
+      "seed_job_id": "VN-02418",
+      "skills": [
+        "capcut",
+        "khả năng làm việc theo nhóm",
+        "khả năng sáng tạo",
+        "tư duy"
+      ],
+      "experience_years": 0.0,
+      "target_roles": [
+        "Designer POD"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-14891",
+          "title": "Giáo Viên Môn Sinh Học",
+          "skills": [
+            "khả năng sáng tạo",
+            "kỹ năng sư phạm"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-26279",
+          "title": "Video Editor",
+          "skills": [
+            "canva",
+            "capcut"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-02418",
+          "title": "Designer POD",
+          "skills": [
+            "canva",
+            "capcut",
+            "chịu được áp lực trong công việc",
+            "illustrator",
+            "khả năng làm việc theo nhóm",
+            "khả năng sáng tạo",
+            "photoshop",
+            "premiere",
+            "trách nhiệm",
+            "tìm tòi xu hướng mới",
+            "tư duy",
+            "đam mê thiết kế"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-26706",
+          "title": "Thực Tập Sinh Editor",
+          "skills": [
+            "capcut",
+            "ham học hỏi",
+            "nhanh nhẹn"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-01743",
+          "title": "Nhân Viên Media",
+          "skills": [
+            "capcut",
+            "có mắt thẩm mỹ",
+            "premiere",
+            "tư duy bố cục"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-02557",
+          "title": "Người tạo nội dung",
+          "skills": [
+            "canva",
+            "capcut",
+            "khả năng học hỏi nhanh",
+            "làm việc nhóm tốt"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-02856",
+          "title": "Thực Tập Sinh Media",
+          "skills": [
+            "canva",
+            "capcut",
+            "premiere",
+            "trách nhiệm"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-04617",
+          "title": "Thực Tập Sinh Marketing",
+          "skills": [
+            "canvas",
+            "capcut",
+            "powerpoint",
+            "sáng tạo"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-06437",
+          "title": "Thực Tập Sinh Video Editor",
+          "skills": [
+            "adobe photoshop",
+            "adobe premiere",
+            "capcut",
+            "khả năng sáng tạo",
+            "kỷ luật",
+            "năng động",
+            "thái độ làm việc tích cực",
+            "tư duy thẩm mỹ"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-07103",
+          "title": "Thực Tập Content Creator (Media)",
+          "skills": [
+            "canva",
+            "capcut",
+            "quản lý mạng xã hội",
+            "sáng tạo nội dung"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-07182",
+          "title": "Tech Reviewer",
+          "skills": [
+            "capcut",
+            "khả năng viết",
+            "truyền tải nội dung",
+            "tư duy sáng tạo"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-25617",
+          "title": "Nhân Viên Quay Dựng Video",
+          "skills": [
+            "adobe illustrator",
+            "after effects",
+            "capcut",
+            "premiere"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-26773",
+          "title": "Nhân Viên Telesales/ Tư Vấn Mảng HSE",
+          "skills": [
+            "chủ động công việc",
+            "khả năng làm việc theo nhóm",
+            "khả năng làm việc độc lập",
+            "kỹ năng sử dụng máy tính văn phòng"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-32651",
+          "title": "Nhân Viên Kinh Doanh Phụ Kiện Đồ Chơi Ô Tô",
+          "skills": [
+            "kỹ năng bán hàng",
+            "kỹ năng giao tiếp",
+            "kỹ năng xử lý tình huống",
+            "tư duy"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-39397",
+          "title": "Nhân Viên Phát Triển Thị Trường Y Tế",
+          "skills": [
+            "chịu khó di chuyển",
+            "tư duy"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "profile_id": "P08",
+      "seed_job_id": "VN-14265",
+      "skills": [
+        "chi tiết",
+        "cẩn thận",
+        "kỹ năng giao tiếp tốt",
+        "quen thuộc với excel",
+        "thành thạo tiếng khmer"
+      ],
+      "experience_years": 5.0,
+      "target_roles": [
+        "Nhân Viên Dịch Thuật Tiếng Khmer"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-36491",
+          "title": "Trình Dược Viên Kênh ETC",
+          "skills": [
+            "kỹ năng giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-33659",
+          "title": "Nhân Viên An Ninh",
+          "skills": [
+            "kỹ năng giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-00443",
+          "title": "Nhân Viên Lễ Tân",
+          "skills": [
+            "kỹ năng giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-02167",
+          "title": "Nhân Viên Kinh Doanh",
+          "skills": [
+            "kỹ năng giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-41756",
+          "title": "Nhân Viên Lễ Tân",
+          "skills": [
+            "kỹ năng giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-38112",
+          "title": "Chuyên Viên/Chuyên Viên Cao Cấp Khách Hàng Cá Nhân",
+          "skills": [
+            "kỹ năng giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-47328",
+          "title": "Chuyên Viên Thẩm Định Khách Hàng Cá Nhân",
+          "skills": [
+            "kỹ năng giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-39979",
+          "title": "Chuyên Viên/Chuyên Viên Cao Cấp Khách Hàng Cá Nhân - KV Miền Trung",
+          "skills": [
+            "kỹ năng giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-14755",
+          "title": "Giáo Viên Thể Dục",
+          "skills": [
+            "kỹ năng giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-46677",
+          "title": "Chuyên Viên Tài Chính",
+          "skills": [
+            "kỹ năng giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-08384",
+          "title": "Trưởng Phòng Hành Chính Nhân Sự",
+          "skills": [
+            "kỹ năng giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-03954",
+          "title": "Tư Vấn Bán Hàng Ô TÔ",
+          "skills": [
+            "kỹ năng giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-27855",
+          "title": "Nhân Viên Kỹ Thuật Cơ Điện Và Năng Lượng (FT3)",
+          "skills": [
+            "kỹ năng giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-03325",
+          "title": "Nhân Viên Pg Sampling Rượu Hàn Quốc",
+          "skills": [
+            "kỹ năng giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-13218",
+          "title": "Kế Toán Ngân Hàng",
+          "skills": [
+            "chi tiết",
+            "cẩn thận",
+            "thành thạo excel"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "profile_id": "P09",
+      "seed_job_id": "VN-09443",
+      "skills": [
+        "có trách nhiệm cao trong công việc",
+        "khả năng giao tiếp và xử lý tình huống tốt",
+        "microsoft excel",
+        "năng động",
+        "trung thực"
+      ],
+      "experience_years": 2.0,
+      "target_roles": [
+        "Sales Admin/ Thư Ký Văn Phòng"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-21188",
+          "title": "Chỉ Huy Trưởng Công Trình",
+          "skills": [
+            "trung thực"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-13731",
+          "title": "Nhân Viên Kế Toán Nội Bộ",
+          "skills": [
+            "microsoft excel"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-30512",
+          "title": "Nhân Viên - Thủ Kho (Lạnh)",
+          "skills": [
+            "microsoft excel"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-26892",
+          "title": "Kỹ Sư Thiết Kế Shop Drawing/ Cấp Thoát Nước/ Điều Hòa",
+          "skills": [
+            "nhiệt tình",
+            "năng động",
+            "trung thực"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-34357",
+          "title": "Nhân Viên Kinh Doanh Thị Trường",
+          "skills": [
+            "có trách nhiệm cao trong công việc",
+            "kiên nhẫn",
+            "năng động"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-09443",
+          "title": "Sales Admin/ Thư Ký Văn Phòng",
+          "skills": [
+            "có trách nhiệm cao trong công việc",
+            "khả năng giao tiếp và xử lý tình huống tốt",
+            "kiên trì",
+            "microsoft excel",
+            "nhanh nhẹn",
+            "năng động",
+            "tin học văn phòng",
+            "tiếng anh",
+            "trung thực",
+            "word"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-11859",
+          "title": "Nhân Viên Kế Toán Thanh Toán",
+          "skills": [
+            "microsoft excel",
+            "phần mềm kế toán"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-11993",
+          "title": "Kê Toán Thanh Toán",
+          "skills": [
+            "microsoft excel",
+            "phần mềm kế toán"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-12179",
+          "title": "Kế Toán Thanh Toán",
+          "skills": [
+            "microsoft excel",
+            "phần mềm kế toán"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-12262",
+          "title": "Kế Toán Thanh Toán",
+          "skills": [
+            "microsoft excel",
+            "phần mềm kế toán"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-28159",
+          "title": "Thủ Kho",
+          "skills": [
+            "cẩn thận",
+            "microsoft excel",
+            "sức khỏe tốt",
+            "trung thực"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-47916",
+          "title": "Chuyên Viên Kế Toán (Làm Việc T2 - T6)",
+          "skills": [
+            "giao tiếp tốt",
+            "microsoft excel",
+            "ms words",
+            "trung thực"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-48005",
+          "title": "Nhân Viên Kế Toán Hệ Thống",
+          "skills": [
+            "microsoft excel",
+            "tin học văn phòng"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-10677",
+          "title": "Kế Toán Bán Hàng",
+          "skills": [
+            "có trách nhiệm cao trong công việc",
+            "cẩn thận",
+            "microsoft excel",
+            "phần mềm kế toán misa",
+            "trung thực"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-22813",
+          "title": "Nhân Viên Tư Vấn Chăm Sóc Khách Hàng",
+          "skills": [
+            "có trách nhiệm trong công việc",
+            "kỹ năng giao tiếp",
+            "microsoft excel",
+            "nhiệt tình",
+            "năng động",
+            "trung thực",
+            "word"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "profile_id": "P10",
+      "seed_job_id": "VN-43256",
+      "skills": [
+        "giao tiếp",
+        "quản lý thời gian",
+        "tin học văn phòng (word, excel, powerpoint)"
+      ],
+      "experience_years": 3.0,
+      "target_roles": [
+        "Nhân Viên Văn Phòng Biết Tiếng Trung"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-00197",
+          "title": "Nhân Viên Dự Toán Báo Giá",
+          "skills": [
+            "tin học văn phòng (word, excel, powerpoint)"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-36366",
+          "title": "Nhân Viên Kinh Doanh GPS",
+          "skills": [
+            "tin học văn phòng (word, excel, powerpoint)"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-08132",
+          "title": "Nhân Viên Tài Xế Lái Xe Cho Giám Đốc",
+          "skills": [
+            "giao tiếp",
+            "quản lý thời gian"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-46998",
+          "title": "Chuyên Viên Cao Cấp/Chuyên Gia Quản Trị Rủi Ro Thanh Khoản",
+          "skills": [
+            "giao tiếp",
+            "quản lý thời gian"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-07864",
+          "title": "Nhân Viên Lễ Tân Hành Chính",
+          "skills": [
+            "giao tiếp"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-07954",
+          "title": "Chuyên Viên Tuyển Dụng",
+          "skills": [
+            "giao tiếp",
+            "quản lý thời gian",
+            "tìm kiếm ứng viên từ các kênh social network"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-20606",
+          "title": "Trưởng Phòng Kinh Doanh Bất Động Sản",
+          "skills": [
+            "giao tiếp",
+            "kỹ năng sắp xếp công việc",
+            "quản lý thời gian"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-35955",
+          "title": "Chuyên Viên Kinh Doanh",
+          "skills": [
+            "giao tiếp",
+            "tư vấn"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-33576",
+          "title": "Cửa Hàng Phó",
+          "skills": [
+            "giao tiếp",
+            "quản lý thời gian",
+            "đàm phán"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-40239",
+          "title": "Cửa Hàng Phó",
+          "skills": [
+            "giao tiếp",
+            "quản lý thời gian",
+            "đàm phán"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-00195",
+          "title": "Chuyên Viên Điều Phối Chương Trình Chăn Nuôi Bò",
+          "skills": [
+            "giao tiếp",
+            "kỹ năng tin học",
+            "quản lý thời gian",
+            "truyền đạt kiến thức"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-12935",
+          "title": "Kế Toán Tổng Hợp (Ưu Tiên Biết Về Thuế)",
+          "skills": [
+            "giao tiếp",
+            "phần mềm kiot",
+            "phần mềm misa",
+            "quản lý thời gian"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-12047",
+          "title": "Kế Toán Nội Bộ",
+          "skills": [
+            "giao tiếp",
+            "quản lý thời gian",
+            "sử dụng phần mềm kế toán",
+            "tiếng anh"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-32999",
+          "title": "Nhân Viên Kinh Doanh - Ngành Thời Trang",
+          "skills": [
+            "giao tiếp",
+            "lập kế hoạch",
+            "quản lý thời gian",
+            "thuyết phục",
+            "đàm phán"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-32229",
+          "title": "Nhân Viên Kho",
+          "skills": [
+            "giao tiếp",
+            "làm việc nhóm"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "profile_id": "P11",
+      "seed_job_id": "VN-00230",
+      "skills": [
+        "biết vẽ cad",
+        "khả năng làm việc nhóm",
+        "khả năng làm việc độc lập"
+      ],
+      "experience_years": 5.0,
+      "target_roles": [
+        "Nhân Viên Kỹ Thuật Môi Trường"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-00230",
+          "title": "Nhân Viên Kỹ Thuật Môi Trường",
+          "skills": [
+            "biết vẽ cad",
+            "khả năng làm việc nhóm",
+            "khả năng làm việc độc lập",
+            "kỹ năng quản lý thời gian"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-11417",
+          "title": "Nhân Viên Kế Toán Kho",
+          "skills": [
+            "khả năng làm việc nhóm",
+            "khả năng làm việc độc lập",
+            "tin học văn phòng (word, excel, powerpoint)"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-34530",
+          "title": "Nhân Viên Kinh Doanh/ Sales/ Telesales/ Tư Vấn",
+          "skills": [
+            "khả năng làm việc nhóm",
+            "khả năng làm việc độc lập",
+            "kỹ năng khai thác khách hàng qua điện thoại"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-47991",
+          "title": "Cộng tác viên sản phẩm (BA)",
+          "skills": [
+            "giao tiếp và trao đổi công việc tốt",
+            "khả năng làm việc nhóm"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-44517",
+          "title": "Chuyên Viên Thẩm Định Dự Án Công Nghệ, IT",
+          "skills": [
+            "khả năng làm việc độc lập",
+            "khả năng thuyết trình"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-27435",
+          "title": "Nhân Viên Kinh Doanh",
+          "skills": [
+            "khả năng làm việc nhóm",
+            "khả năng làm việc độc lập",
+            "khả năng thuyết phục",
+            "khả năng đàm phán",
+            "kỹ năng giao tiếp"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-39369",
+          "title": "Nhân Viên Kinh Doanh",
+          "skills": [
+            "chịu được áp lực công việc",
+            "khả năng làm việc nhóm",
+            "khả năng làm việc độc lập",
+            "kỹ năng bán hàng",
+            "sử dụng cơ bản các phần mềm văn phòng"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-44562",
+          "title": "Nhân Viên Bảo Hành",
+          "skills": [
+            "khả năng làm việc nhóm",
+            "khả năng làm việc độc lập",
+            "kiến thức trong lĩnh vực lạnh công nghiệp"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-26331",
+          "title": "Editor Video Motion",
+          "skills": [
+            "adobe premiere",
+            "after effect",
+            "khả năng làm việc nhóm",
+            "khả năng làm việc độc lập",
+            "photoshop"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-06956",
+          "title": "Nhân Viên Bán Bánh Parttime Mùa Vụ",
+          "skills": [
+            "khả năng làm việc nhóm",
+            "kỹ năng giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-05862",
+          "title": "Nhân Viên Marketing Design",
+          "skills": [
+            "illustrator",
+            "khả năng làm việc nhóm",
+            "khả năng làm việc độc lập",
+            "kỹ năng sáng tạo",
+            "photoshop",
+            "tư duy hình ảnh"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-04396",
+          "title": "Nhân Viên Quay Chụp & Editor Video",
+          "skills": [
+            "biên tập video",
+            "khả năng làm việc nhóm",
+            "khả năng làm việc độc lập",
+            "kỹ thuật quay phim",
+            "sáng tạo",
+            "sử dụng phần mềm biên tập video (premiere pro, final cut pro, davinci resolve)"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-20635",
+          "title": "Nhân Viên Thiết Kế Nội Thất",
+          "skills": [
+            "khả năng làm việc độc lập",
+            "phần mềm thiết kế 3d",
+            "xử lý tình huống tốt"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-24586",
+          "title": "Nhân Viên Dựng Phim (Video Editor)",
+          "skills": [
+            "adobe premiere pro",
+            "cẩn thận",
+            "khả năng làm việc nhóm",
+            "khả năng làm việc độc lập",
+            "tinh thần trách nhiệm cao",
+            "tỉ mỉ"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-36023",
+          "title": "Chuyên Viên Khách Hàng Doanh Nghiệp",
+          "skills": [
+            "khả năng giao tiếp",
+            "khả năng làm việc nhóm",
+            "khả năng làm việc độc lập",
+            "khả năng tiếp xúc khách hàng"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "profile_id": "P12",
+      "seed_job_id": "VN-28409",
+      "skills": [
+        "khả năng làm việc độc lập và phối hợp nhóm",
+        "khả năng phân tích và giải quyết vấn đề",
+        "kinh nghiệm quản lý chất lượng dịch vụ",
+        "kỹ năng thuyết trình",
+        "kỹ năng văn phòng thành thạo (words, excel, powerpoint, visio)"
+      ],
+      "experience_years": 5.0,
+      "target_roles": [
+        "Chuyên Viên QA/QC"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-28409",
+          "title": "Chuyên Viên QA/QC",
+          "skills": [
+            "khả năng làm việc độc lập và phối hợp nhóm",
+            "khả năng phân tích và giải quyết vấn đề",
+            "kinh nghiệm quản lý chất lượng dịch vụ",
+            "kiến thức về hệ thống quản lý chất lượng iso",
+            "kỹ năng giao tiếp",
+            "kỹ năng thuyết trình",
+            "kỹ năng văn phòng thành thạo (words, excel, powerpoint, visio)"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-08519",
+          "title": "Chuyên Viên QA/QC",
+          "skills": [
+            "khả năng làm việc độc lập và phối hợp nhóm",
+            "khả năng phân tích và giải quyết vấn đề",
+            "kiến thức về hệ thống quản lý chất lượng iso",
+            "kỹ năng giao tiếp",
+            "kỹ năng thuyết trình",
+            "qa/qc"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-36360",
+          "title": "Nhân Viên Kinh Doanh",
+          "skills": [
+            "khả năng giao tiếp tốt",
+            "kỹ năng thuyết trình"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-36714",
+          "title": "Nhân Viên Kinh Doanh Automation",
+          "skills": [
+            "kỹ năng giao tiếp",
+            "kỹ năng lập kế hoạch",
+            "kỹ năng thuyết trình"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-07604",
+          "title": "Trưởng Nhóm Kinh Doanh",
+          "skills": [
+            "kỹ năng giao tiếp",
+            "kỹ năng thuyết trình"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-40979",
+          "title": "Bác Sĩ - Trưởng Phòng Kế Hoạch Tổng Hợp",
+          "skills": [
+            "kỹ năng giao tiếp",
+            "kỹ năng thuyết trình",
+            "năng lực chủ trì nghiên cứu"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-14793",
+          "title": "Nhân Viên Kinh Doanh Chương Trình Giáo Dục",
+          "skills": [
+            "kỹ năng giao tiếp",
+            "kỹ năng thuyết trình",
+            "kỹ năng đàm phán",
+            "tiếng anh"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-35007",
+          "title": "Nhân Viên Kinh Doanh/Tư Vấn/Phát Triển Thị Trường/Sales Dịch Vụ Y Tế",
+          "skills": [
+            "kỹ năng giao tiếp",
+            "kỹ năng thuyết trình",
+            "kỹ năng đàm phán",
+            "microsoft office (word, excel, powerpoint)"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-02038",
+          "title": "Chuyên Viên Truyền Thông Sự Kiện",
+          "skills": [
+            "kỹ năng giao tiếp",
+            "kỹ năng làm việc nhóm",
+            "kỹ năng thuyết trình",
+            "kỹ năng tương tác hiệu quả",
+            "kỹ năng tổ chức sự kiện"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-22402",
+          "title": "Chuyên Viên Quan Hệ Khách Hàng",
+          "skills": [
+            "giao tiếp hiệu quả",
+            "khả năng lắng nghe tích cực",
+            "kỹ năng giao tiếp",
+            "kỹ năng thuyết trình",
+            "tiếng anh"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-47778",
+          "title": "Chuyên Viên Phân Tích Tài Chính",
+          "skills": [
+            "khả năng phân tích và giải quyết vấn đề",
+            "kỹ năng giao tiếp tốt",
+            "kỹ năng làm việc độc lập hoặc theo nhóm",
+            "microsoft excel",
+            "word"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-15153",
+          "title": "Nhân Viên Tư Vấn Khóa Học",
+          "skills": [
+            "giao tiếp",
+            "kỹ năng thuyết trình",
+            "kỹ năng tư vấn"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-00605",
+          "title": "Chuyên Viên Phát Triển Kinh Doanh – Biểu Diễn",
+          "skills": [
+            "kỹ năng giao tiếp",
+            "kỹ năng thuyết trình",
+            "kỹ năng xây dựng mối quan hệ",
+            "tiếng anh",
+            "tiếng việt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-02617",
+          "title": "Chuyên Viên Livestream",
+          "skills": [
+            "giọng nói rõ ràng, truyền cảm",
+            "khả năng tương tác với khán giả",
+            "kỹ năng giao tiếp tốt",
+            "kỹ năng sử dụng phần mềm livestream (obs, streamyard, v.v.)",
+            "kỹ năng thuyết trình",
+            "ăn nói lưu loát"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-03989",
+          "title": "Nhân Viên Trade Marketing",
+          "skills": [
+            "biết quay, chỉnh sửa video đơn giản trên điện thoại",
+            "kỹ năng làm việc nhóm",
+            "kỹ năng làm việc độc lập",
+            "kỹ năng thuyết trình",
+            "kỹ năng đàm phán"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "profile_id": "P13",
+      "seed_job_id": "VN-25333",
+      "skills": [
+        "giao tiếp",
+        "sử dụng thành thạo các phần mềm word, excel",
+        "đàm phán"
+      ],
+      "experience_years": 5.0,
+      "target_roles": [
+        "Nhân Viên Kinh Doanh Mảng Thiết Kế Nội Thất"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-03293",
+          "title": "Nhân Viên Kinh Doanh Mảng Thiết Kế Nội Thất",
+          "skills": [
+            "chăm sóc khách hàng",
+            "giao tiếp",
+            "sử dụng thành thạo các phần mềm word, excel",
+            "đàm phán"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-25333",
+          "title": "Nhân Viên Kinh Doanh Mảng Thiết Kế Nội Thất",
+          "skills": [
+            "chăm sóc khách hàng",
+            "giao tiếp",
+            "sử dụng thành thạo các phần mềm word, excel",
+            "đàm phán"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-30230",
+          "title": "Nhân Viên Kinh Doanh - Tuyển Nữ",
+          "skills": [
+            "giao tiếp",
+            "đàm phán"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-38078",
+          "title": "Nhân Viên Kinh Doanh Thị Trường",
+          "skills": [
+            "giao tiếp",
+            "đàm phán"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-07864",
+          "title": "Nhân Viên Lễ Tân Hành Chính",
+          "skills": [
+            "giao tiếp"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-19662",
+          "title": "Nhân Viên Kinh Doanh",
+          "skills": [
+            "giao tiếp",
+            "thuyết phục",
+            "đàm phán"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-48018",
+          "title": "CHUYÊN VIÊN QUAN HỆ KHÁCH HÀNG CÁ NHÂN",
+          "skills": [
+            "giao tiếp",
+            "thuyết phục khách hàng",
+            "đàm phán"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-00446",
+          "title": "Nhân Viên Kinh Doanh",
+          "skills": [
+            "bán hàng",
+            "giao tiếp",
+            "xử lý tình huống",
+            "đàm phán"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-31587",
+          "title": "Nhân Viên Kinh Doanh Thị Trường B2B",
+          "skills": [
+            "am hiểu tâm lý khách hàng",
+            "giao tiếp",
+            "thuyết phục",
+            "đàm phán"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-35955",
+          "title": "Chuyên Viên Kinh Doanh",
+          "skills": [
+            "giao tiếp",
+            "tư vấn"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-40340",
+          "title": "Trưởng Phòng Kinh Doanh",
+          "skills": [
+            "giao tiếp",
+            "kỹ năng lãnh đạo",
+            "đàm phán"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-08206",
+          "title": "Nhân Viên Admin",
+          "skills": [
+            "giao tiếp",
+            "năng động",
+            "thuyết phục",
+            "đàm phán"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-16611",
+          "title": "Nhân Viên Cung Ứng",
+          "skills": [
+            "giao tiếp",
+            "kỹ thuật thi công",
+            "phân tích giá chi tiết",
+            "đàm phán"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-19587",
+          "title": "Nhân Viên Cung Ứng",
+          "skills": [
+            "giao tiếp",
+            "kỹ thuật thi công",
+            "phân tích giá chi tiết",
+            "đàm phán"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-08226",
+          "title": "Chuyên Viên Tuyển Dụng",
+          "skills": [
+            "giao tiếp",
+            "tin học văn phòng",
+            "đàm phán"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "profile_id": "P14",
+      "seed_job_id": "VN-13691",
+      "skills": [
+        "có tinh thần cầu tiến",
+        "cẩn thận",
+        "ham học hỏi",
+        "tin học văn phòng cơ bản",
+        "trung thực"
+      ],
+      "experience_years": 2.0,
+      "target_roles": [
+        "Trợ Lý Kế Toán"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-21188",
+          "title": "Chỉ Huy Trưởng Công Trình",
+          "skills": [
+            "trung thực"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-44251",
+          "title": "Nhân Viên Vận Hành Lưới Điện 22kV",
+          "skills": [
+            "tin học văn phòng cơ bản"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-13691",
+          "title": "Trợ Lý Kế Toán",
+          "skills": [
+            "có tinh thần cầu tiến",
+            "cẩn thận",
+            "ham học hỏi",
+            "tin học văn phòng cơ bản",
+            "trung thực",
+            "tỉ mỉ"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-13274",
+          "title": "Nhân Viên Kế Toán Tổng Hợp",
+          "skills": [
+            "cẩn thận",
+            "sử dụng phần mềm kế toán",
+            "trung thực"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-08241",
+          "title": "Nhân Viên Lái Xe",
+          "skills": [
+            "có trách nhiệm",
+            "cẩn thận",
+            "trung thực"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-16035",
+          "title": "Nhân Viên Thủ Kho (Nam) Thạo Việc",
+          "skills": [
+            "cẩn thận",
+            "quản lý kho",
+            "trung thực"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-10623",
+          "title": "Nhân Viên Kế Toán Tổng Hợp",
+          "skills": [
+            "cẩn thận",
+            "thành thạo excel",
+            "trung thực"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-33248",
+          "title": "Nhân Viên Thu Ngân",
+          "skills": [
+            "cẩn thận",
+            "tin học văn phòng cơ bản",
+            "trung thực",
+            "tỉ mỉ"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-13045",
+          "title": "Kế Toán - Upto 12 Triệu",
+          "skills": [
+            "cẩn thận",
+            "phối hợp tốt",
+            "trung thực"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-16124",
+          "title": "Nhân Viên Lái Xe Tải",
+          "skills": [
+            "bằng lái hạng b2 trở lên",
+            "cẩn thận",
+            "trung thực"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-09945",
+          "title": "Trợ Lý Hành Chính",
+          "skills": [
+            "chăm chỉ",
+            "cẩn thận",
+            "trung thực"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-10511",
+          "title": "Kế Toán Trưởng",
+          "skills": [
+            "có tinh thần trách nhiệm cao trong công việc",
+            "cẩn thận",
+            "sử dụng tốt phần mềm kế toán (misa, fast, excel)",
+            "trung thực"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-09962",
+          "title": "Thực Tập Sinh Tuyển Dụng Fulltime",
+          "skills": [
+            "cẩn thận",
+            "hòa đồng",
+            "trung thực"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-11473",
+          "title": "Kế Toán Tổng Hợp",
+          "skills": [
+            "chịu khó học hỏi",
+            "cẩn thận",
+            "phần mềm kế toán (misa, fast accounting, sap)",
+            "trung thực"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-12061",
+          "title": "Kế Toán Nội Bộ",
+          "skills": [
+            "chịu khó",
+            "cẩn thận",
+            "cởi mở",
+            "trung thực"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "profile_id": "P15",
+      "seed_job_id": "VN-21269",
+      "skills": [
+        "communication",
+        "java",
+        "problem-solving",
+        "sql"
+      ],
+      "experience_years": 1.0,
+      "target_roles": [
+        "Kỹ sư phần mềm"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-21269",
+          "title": "Kỹ sư phần mềm",
+          "skills": [
+            "communication",
+            "java",
+            "problem-solving",
+            "python",
+            "sql",
+            "teamwork",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-21319",
+          "title": "Kỹ sư phần mềm",
+          "skills": [
+            "communication",
+            "java",
+            "problem-solving",
+            "python",
+            "sql",
+            "teamwork",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-21329",
+          "title": "Kỹ sư phần mềm",
+          "skills": [
+            "communication",
+            "java",
+            "problem-solving",
+            "python",
+            "sql",
+            "teamwork",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-21343",
+          "title": "Kỹ sư phần mềm",
+          "skills": [
+            "communication",
+            "java",
+            "problem-solving",
+            "python",
+            "sql",
+            "teamwork",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-25902",
+          "title": "Kỹ sư phần mềm",
+          "skills": [
+            "communication",
+            "java",
+            "problem-solving",
+            "python",
+            "sql",
+            "teamwork",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-25951",
+          "title": "Kỹ sư phần mềm",
+          "skills": [
+            "communication",
+            "java",
+            "problem-solving",
+            "python",
+            "sql",
+            "teamwork",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-26402",
+          "title": "Kỹ sư phần mềm",
+          "skills": [
+            "communication",
+            "java",
+            "problem-solving",
+            "python",
+            "sql",
+            "teamwork",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-43705",
+          "title": "Kỹ sư phần mềm",
+          "skills": [
+            "communication",
+            "java",
+            "problem-solving",
+            "python",
+            "sql",
+            "teamwork",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-43737",
+          "title": "Kỹ sư phần mềm",
+          "skills": [
+            "communication",
+            "java",
+            "problem-solving",
+            "python",
+            "sql",
+            "teamwork",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-47675",
+          "title": "Kỹ sư phần mềm",
+          "skills": [
+            "communication",
+            "java",
+            "problem-solving",
+            "python",
+            "sql",
+            "teamwork",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-47945",
+          "title": "Kỹ sư phần mềm cơ sở",
+          "skills": [
+            "communication",
+            "java",
+            "problem-solving",
+            "python",
+            "sql",
+            "teamwork",
+            "tiếng anh"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-21763",
+          "title": "Kỹ sư phần mềm",
+          "skills": [
+            "communication",
+            "git",
+            "java",
+            "problem-solving",
+            "python",
+            "sql",
+            "teamwork",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-47748",
+          "title": "Kỹ sư phần mềm",
+          "skills": [
+            "communication",
+            "java",
+            "python",
+            "sql",
+            "teamwork",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-18309",
+          "title": "Kỹ Sư Công Nghệ IT",
+          "skills": [
+            "c#",
+            "java",
+            "kỹ năng làm việc theo nhóm"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-21854",
+          "title": "Kiến Trúc Sư Khai Triển REVIT",
+          "skills": [
+            "communication",
+            "revit"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "profile_id": "P16",
+      "seed_job_id": "VN-41332",
+      "skills": [
+        "cẩn thận",
+        "giao tiếp tốt",
+        "trung thực",
+        "tận tâm"
+      ],
+      "experience_years": 1.0,
+      "target_roles": [
+        "Phụ Tá Nha Khoa"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-41186",
+          "title": "Tư Vấn Trực Tiếp Nha Khoa",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-33713",
+          "title": "Nhân Viên Kinh Doanh Phát Triển Thị Trường",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-33743",
+          "title": "Nhân Viên Kinh Doanh/Tư Vấn/Sale Thẻ Tập",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-37859",
+          "title": "Nhân Viên Kinh Doanh (Đi Làm Ngay)",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-38652",
+          "title": "Nhân Viên Kinh Doanh Nữ Chăm Sóc Khách Hàng",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-34252",
+          "title": "Cửa Hàng Trưởng/ Quản Lý Cửa Hàng",
+          "skills": [
+            "giao tiếp tốt",
+            "trung thực"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-36985",
+          "title": "Chuyên Viên Khách Hàng Doanh Nghiệp",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-39210",
+          "title": "Chuyên Viên Khách Hàng Doanh Nghiệp",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-46847",
+          "title": "Chuyên Viên Khách Hàng Doanh Nghiệp",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-47964",
+          "title": "Chuyên Viên Khách Hàng Doanh Nghiệp",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-48030",
+          "title": "Chuyên Viên Khách Hàng Doanh Nghiệp - Bình Định",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-21188",
+          "title": "Chỉ Huy Trưởng Công Trình",
+          "skills": [
+            "trung thực"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-30141",
+          "title": "Nhân Viên QC",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-32049",
+          "title": "Nhân Viên Kinh Doanh Kênh Chuỗi Nhà Thuốc",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-36986",
+          "title": "Chuyên Viên Khách Hàng Doanh Nghiệp",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "profile_id": "P17",
+      "seed_job_id": "VN-18026",
+      "skills": [
+        "canoe",
+        "lauterback",
+        "mobilgene studio",
+        "obd-ii",
+        "vector tools"
+      ],
+      "experience_years": 4.0,
+      "target_roles": [
+        "Autosar - Kỹ sư phần mềm nhúng"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-18026",
+          "title": "Autosar - Kỹ sư phần mềm nhúng",
+          "skills": [
+            "autosar classic",
+            "c/c++",
+            "can",
+            "can fd",
+            "canoe",
+            "flash bootloader",
+            "lauterback",
+            "lin",
+            "mobilgene studio",
+            "obd-ii",
+            "python",
+            "tiếng anh",
+            "uds (iso 14229)",
+            "vector tools"
+          ],
+          "label": 2
+        }
+      ]
+    },
+    {
+      "profile_id": "P18",
+      "seed_job_id": "VN-32371",
+      "skills": [
+        "kỹ năng thuyết trình",
+        "kỹ năng đàm phán",
+        "quản lý thời gian",
+        "xây dựng mối quan hệ"
+      ],
+      "experience_years": 0.0,
+      "target_roles": [
+        "Giám Đốc Kinh Doanh Khu Vực Bán Lẻ Nhượng Quyền"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-32371",
+          "title": "Giám Đốc Kinh Doanh Khu Vực Bán Lẻ Nhượng Quyền",
+          "skills": [
+            "kỹ năng bán hàng",
+            "kỹ năng thuyết trình",
+            "kỹ năng đàm phán",
+            "quản lý thời gian",
+            "xây dựng mối quan hệ"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-46567",
+          "title": "Chuyên Viên Phát Triển Đối Tác",
+          "skills": [
+            "kỹ năng giao tiếp",
+            "kỹ năng đàm phán",
+            "xây dựng mối quan hệ"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-33766",
+          "title": "Nhân Viên Kinh Doanh Thị Trường",
+          "skills": [
+            "kỹ năng giao tiếp",
+            "kỹ năng đàm phán"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-41627",
+          "title": "Nhân Viên Kinh Doanh Thiết Bị Y Tế",
+          "skills": [
+            "giao tiếp tốt",
+            "khả năng làm việc nhóm",
+            "kỹ năng thuyết trình",
+            "kỹ năng đàm phán"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-15105",
+          "title": "Chuyên Viên Kinh Doanh Khóa Học Trực Tuyến Online",
+          "skills": [
+            "giải quyết vấn đề",
+            "kỹ năng giao tiếp tốt với khách hàng",
+            "kỹ năng đàm phán",
+            "quản lý thời gian"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-23619",
+          "title": "Nhân Viên Kinh Doanh / Chăm Sóc Khách Hàng",
+          "skills": [
+            "chăm sóc khách hàng",
+            "giao tiếp",
+            "kỹ năng thuyết phục",
+            "kỹ năng đàm phán",
+            "xây dựng mối quan hệ"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-38941",
+          "title": "Nhân Viên Kinh Doanh Bán Phần Mềm / Sale B2B",
+          "skills": [
+            "kỹ năng giao tiếp",
+            "kỹ năng đàm phán"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-36360",
+          "title": "Nhân Viên Kinh Doanh",
+          "skills": [
+            "khả năng giao tiếp tốt",
+            "kỹ năng thuyết trình"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-14793",
+          "title": "Nhân Viên Kinh Doanh Chương Trình Giáo Dục",
+          "skills": [
+            "kỹ năng giao tiếp",
+            "kỹ năng thuyết trình",
+            "kỹ năng đàm phán",
+            "tiếng anh"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-35007",
+          "title": "Nhân Viên Kinh Doanh/Tư Vấn/Phát Triển Thị Trường/Sales Dịch Vụ Y Tế",
+          "skills": [
+            "kỹ năng giao tiếp",
+            "kỹ năng thuyết trình",
+            "kỹ năng đàm phán",
+            "microsoft office (word, excel, powerpoint)"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-16646",
+          "title": "Nhân Viên Mua Hàng",
+          "skills": [
+            "kỹ năng giao tiếp",
+            "kỹ năng đàm phán"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-16759",
+          "title": "Nhân Viên Mua Hàng Nội Địa",
+          "skills": [
+            "kỹ năng đàm phán",
+            "thương lượng nhà cung cấp"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-20253",
+          "title": "Nhân Viên Chăm Sóc Đại Lý/ Nhà Phân Phối (Ngành Sơn)",
+          "skills": [
+            "giao tiếp tốt",
+            "xây dựng mối quan hệ"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-29867",
+          "title": "Sales Kỹ Thuật (Sales Engineer)",
+          "skills": [
+            "kỹ năng giao tiếp",
+            "kỹ năng đàm phán"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-20929",
+          "title": "Nhân Viên Phát Triển Đối Tác Và Sàn Liên Kết",
+          "skills": [
+            "chủ động công việc",
+            "giao tiếp tốt",
+            "khả năng chịu được áp lực công việc",
+            "kỹ năng đàm phán",
+            "nhanh nhẹn",
+            "phân tích dữ liệu",
+            "quản lý thời gian",
+            "xây dựng mối quan hệ"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "profile_id": "P19",
+      "seed_job_id": "VN-15441",
+      "skills": [
+        "giao tiếp tốt",
+        "kỹ năng truyền đạt",
+        "thiết bị dạy online (máy tính, webcam, micro, đường truyền internet ổn định)"
+      ],
+      "experience_years": 5.0,
+      "target_roles": [
+        "Gia Sư Lịch Sử, Địa Lý Online"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-33713",
+          "title": "Nhân Viên Kinh Doanh Phát Triển Thị Trường",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-41186",
+          "title": "Tư Vấn Trực Tiếp Nha Khoa",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-33743",
+          "title": "Nhân Viên Kinh Doanh/Tư Vấn/Sale Thẻ Tập",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-37859",
+          "title": "Nhân Viên Kinh Doanh (Đi Làm Ngay)",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-38652",
+          "title": "Nhân Viên Kinh Doanh Nữ Chăm Sóc Khách Hàng",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-32049",
+          "title": "Nhân Viên Kinh Doanh Kênh Chuỗi Nhà Thuốc",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-36985",
+          "title": "Chuyên Viên Khách Hàng Doanh Nghiệp",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-39210",
+          "title": "Chuyên Viên Khách Hàng Doanh Nghiệp",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-46847",
+          "title": "Chuyên Viên Khách Hàng Doanh Nghiệp",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-47964",
+          "title": "Chuyên Viên Khách Hàng Doanh Nghiệp",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-48030",
+          "title": "Chuyên Viên Khách Hàng Doanh Nghiệp - Bình Định",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-30141",
+          "title": "Nhân Viên QC",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-36986",
+          "title": "Chuyên Viên Khách Hàng Doanh Nghiệp",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-46346",
+          "title": "Chuyên Viên Khách Hàng Doanh Nghiệp",
+          "skills": [
+            "giao tiếp tốt"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-15441",
+          "title": "Gia Sư Lịch Sử, Địa Lý Online",
+          "skills": [
+            "giao tiếp tốt",
+            "kiên nhẫn",
+            "kỹ năng truyền đạt",
+            "thiết bị dạy online (máy tính, webcam, micro, đường truyền internet ổn định)"
+          ],
+          "label": 2
+        }
+      ]
+    },
+    {
+      "profile_id": "P20",
+      "seed_job_id": "VN-39189",
+      "skills": [
+        "kinh nghiệm trong ngành thương mại điện tử",
+        "kỹ năng lập kế hoạch và chiến lược kinh doanh",
+        "kỹ năng phân tích dữ liệu",
+        "kỹ năng đàm phán",
+        "tiếng trung"
+      ],
+      "experience_years": 4.0,
+      "target_roles": [
+        "Quản lý dự án Trung Quốc"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-16972",
+          "title": "Chuyên Viên Mua Hàng - Nhập Khẩu",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-09192",
+          "title": "Sales Admin (Tiếng Trung)",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-07778",
+          "title": "Nhân Viên C&B - Tiếng Trung",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-10730",
+          "title": "Nhân Viên Kế Toán Biết Tiếng Trung",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-23003",
+          "title": "Hỗ Trợ Khách Hàng - Biết Tiếng Trung",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-16420",
+          "title": "Nhân Viên Thu Mua - Ưu Tiên Biết Tiếng Trung",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-16505",
+          "title": "Nhân Viên Mua Hàng",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-27643",
+          "title": "Tổ Trưởng QC",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-08878",
+          "title": "Trưởng Phòng Hành Chính Nhân Sự",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-15317",
+          "title": "Giáo Viên Tiếng Trung",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-14262",
+          "title": "Phiên Dịch Viên Tiếng Trung",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-08294",
+          "title": "Nhân Viên Hành Chính Tổng Hợp",
+          "skills": [
+            "tiếng trung"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-17223",
+          "title": "Nhân Viên Mua Hàng Tiếng Trung",
+          "skills": [
+            "kỹ năng đàm phán",
+            "tiếng trung",
+            "tiếng trung (4 kỹ năng, tối thiểu hks4)"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-39189",
+          "title": "Quản lý dự án Trung Quốc",
+          "skills": [
+            "kinh nghiệm trong mảng content và livestream e-commerce trên tiktok",
+            "kinh nghiệm trong ngành thương mại điện tử",
+            "kỹ năng lãnh đạo",
+            "kỹ năng lập kế hoạch và chiến lược kinh doanh",
+            "kỹ năng phân tích dữ liệu",
+            "kỹ năng đàm phán",
+            "tiếng trung",
+            "tiếng trung giao tiếp thành thạo"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-01328",
+          "title": "Quản Lý Nhà Hàng",
+          "skills": [
+            "tiếng anh",
+            "tiếng trung"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "profile_id": "P21",
+      "seed_job_id": "",
+      "skills": [
+        "deep learning",
+        "machine learning",
+        "nlp",
+        "python",
+        "pytorch",
+        "tensorflow"
+      ],
+      "experience_years": 2.0,
+      "target_roles": [
+        "AI Engineer"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-18943",
+          "title": "AI ENGINEER - Kỹ Sư Phát Triển AI",
+          "skills": [
+            "computer vision",
+            "java",
+            "nlp",
+            "python",
+            "pytorch",
+            "tensorflow"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-18878",
+          "title": "Nhân Viên Data Scientits",
+          "skills": [
+            "machine learning",
+            "python",
+            "scorecard"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-18573",
+          "title": "AI/NLP Engineer",
+          "skills": [
+            "deep learning",
+            "jupyter notebook",
+            "keras",
+            "kỹ năng trực quan hóa dữ liệu",
+            "kỹ năng đọc bài báo khoa học",
+            "machine learning",
+            "matplotlib",
+            "numpy",
+            "pandas",
+            "python",
+            "pytorch",
+            "scikit-learn",
+            "sql",
+            "tensorflow"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-18036",
+          "title": "Kỹ Sư Khoa Học Dữ Liệu Không Gian",
+          "skills": [
+            "deep learning",
+            "giao tiếp tiếng anh cơ bản",
+            "gis",
+            "machine learning",
+            "python",
+            "sql",
+            "tiếng anh"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-43312",
+          "title": "Thực Tập Sinh Viết Mã Phần Mềm",
+          "skills": [
+            "python",
+            "react"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-23285",
+          "title": "Thực Tập Sinh AI",
+          "skills": [
+            "computer vision",
+            "deep learning",
+            "git",
+            "machine learning",
+            "natural language processing",
+            "python"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-19239",
+          "title": "LLM Engineer",
+          "skills": [
+            "giải quyết vấn đề",
+            "huggingface",
+            "khả năng nghiên cứu",
+            "langchain",
+            "phân tích",
+            "python",
+            "pytorch",
+            "tensorflow",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-19071",
+          "title": "Fresher AI (NLP)",
+          "skills": [
+            "deep learning",
+            "ham học hỏi",
+            "machine learning",
+            "numpy",
+            "pandas",
+            "python",
+            "pytorch",
+            "sklearn",
+            "tensorflow",
+            "tiếng anh",
+            "trách nhiệm với công việc",
+            "tư duy logic tốt"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-17926",
+          "title": "Kỹ Sư Nghiên Cứu Thuật Toán",
+          "skills": [
+            "c++",
+            "matlab",
+            "python"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-18288",
+          "title": "Kỹ Sư IT- Nhúng",
+          "skills": [
+            "c++",
+            "python",
+            "tiếng nhật"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-18895",
+          "title": "Thực Tập Sinh AI",
+          "skills": [
+            "giải quyết vấn đề",
+            "làm việc nhóm",
+            "python",
+            "pytorch",
+            "scikit-learn",
+            "tensorflow",
+            "tiếng anh",
+            "tư duy logic"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-18676",
+          "title": "AI Engineer",
+          "skills": [
+            "attention",
+            "c/c++",
+            "clustering",
+            "dgl",
+            "django",
+            "docker",
+            "fastapi",
+            "flask",
+            "git",
+            "gnn",
+            "grpc",
+            "kiến thức cnn",
+            "knn",
+            "kubeflow",
+            "kubernetes",
+            "kỹ thuật knowledge distiller",
+            "mlflow",
+            "model prune",
+            "model quantization",
+            "onnx",
+            "pyg",
+            "python",
+            "pytorch",
+            "restful",
+            "rnn",
+            "svm",
+            "tensorflow",
+            "tensorflow serving",
+            "transformer",
+            "tritonserver"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-18877",
+          "title": "AI Engineer",
+          "skills": [
+            "aws",
+            "communication",
+            "corenlp",
+            "extraction techniques",
+            "gcp",
+            "gensim",
+            "hadoop eco-system",
+            "image-processing eco-system",
+            "keras",
+            "keyword extraction",
+            "knowledge graph",
+            "lemmatization",
+            "name entity recognition",
+            "nlp",
+            "nltk",
+            "numpy",
+            "opencv",
+            "pattern",
+            "pytorch",
+            "rapid",
+            "scikit-learn",
+            "scipy",
+            "sentiment analysis",
+            "stemming",
+            "teamwork",
+            "tensorflow",
+            "text representation",
+            "textbold",
+            "ttransformer",
+            "vocabulary"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-17454",
+          "title": "[Model App] - CVC Phân Tích Nghiệp Vụ",
+          "skills": [
+            "python",
+            "sas",
+            "sql",
+            "vba"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-18232",
+          "title": "Kỹ Sư Vision Machine",
+          "skills": [
+            "c#",
+            "c++",
+            "deep learning",
+            "giải quyết vấn đề",
+            "khả năng phân tích",
+            "machine learning",
+            "opencv",
+            "python",
+            "thị giác máy",
+            "tiếng anh",
+            "tư duy sáng tạo",
+            "xử lý hình ảnh số"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "profile_id": "P22",
+      "seed_job_id": "",
+      "skills": [
+        "airflow",
+        "etl",
+        "kafka",
+        "python",
+        "spark",
+        "sql"
+      ],
+      "experience_years": 3.0,
+      "target_roles": [
+        "Data Engineer"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-19163",
+          "title": "Data Engineer",
+          "skills": [
+            "datastage",
+            "dbt",
+            "emr",
+            "glue",
+            "kafka",
+            "odi",
+            "python",
+            "spark",
+            "sql"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-19251",
+          "title": "Data Engineer",
+          "skills": [
+            "aws",
+            "big data",
+            "databricks",
+            "etl",
+            "giải quyết vấn đề hiệu quả",
+            "python",
+            "spark",
+            "tư duy logic tốt"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-25976",
+          "title": "Data Engineer",
+          "skills": [
+            "airflow",
+            "cloud (aws/gcp/azure)",
+            "data pipeline",
+            "etl",
+            "giải quyết vấn đề",
+            "học hỏi công nghệ mới",
+            "kafka",
+            "làm việc nhóm",
+            "làm việc độc lập",
+            "nghiên cứu",
+            "python",
+            "spark",
+            "sql",
+            "tiếng anh",
+            "tư duy logic",
+            "tư duy lập trình",
+            "tư duy phân tích"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-17454",
+          "title": "[Model App] - CVC Phân Tích Nghiệp Vụ",
+          "skills": [
+            "python",
+            "sas",
+            "sql",
+            "vba"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-43312",
+          "title": "Thực Tập Sinh Viết Mã Phần Mềm",
+          "skills": [
+            "python",
+            "react"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-18848",
+          "title": "Data Engineer",
+          "skills": [
+            ".net",
+            "aws",
+            "databricks",
+            "ibm dwh",
+            "java",
+            "javascript",
+            "python",
+            "spark",
+            "sql"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-21655",
+          "title": "Data Engineer",
+          "skills": [
+            "aws",
+            "communication",
+            "problem-solving",
+            "python",
+            "spark",
+            "sql",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-46384",
+          "title": "Data Engineer (Có Xe Đưa Đón)",
+          "skills": [
+            "elasticsearch",
+            "etl tools (nifi, zeppelin)",
+            "mongodb",
+            "python",
+            "scala",
+            "spark"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-18878",
+          "title": "Nhân Viên Data Scientits",
+          "skills": [
+            "machine learning",
+            "python",
+            "scorecard"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-17926",
+          "title": "Kỹ Sư Nghiên Cứu Thuật Toán",
+          "skills": [
+            "c++",
+            "matlab",
+            "python"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-18288",
+          "title": "Kỹ Sư IT- Nhúng",
+          "skills": [
+            "c++",
+            "python",
+            "tiếng nhật"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-46813",
+          "title": "Chuyên Viên Kiểm Soát Tuân Thủ (FMCG)",
+          "skills": [
+            "microsoft office",
+            "power bi",
+            "sql"
+          ],
+          "label": 0
+        },
+        {
+          "job_id": "VN-18656",
+          "title": "Kỹ Sư Dữ Liệu Lớn (Big Data Engineer)",
+          "skills": [
+            "elastic search",
+            "hadoop",
+            "java",
+            "scala",
+            "spark",
+            "sql",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-04969",
+          "title": "Data Analyst",
+          "skills": [
+            "khả năng truyền đạt thông tin",
+            "phối hợp đa phòng ban",
+            "power bi",
+            "python",
+            "qlik",
+            "sql",
+            "tableau",
+            "tư duy agile"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-01849",
+          "title": "Data Analyst / BI Analyst",
+          "skills": [
+            "apache superset",
+            "bash",
+            "kỹ năng giao tiếp",
+            "phối hợp nhóm",
+            "python",
+            "sql",
+            "storytelling bằng biểu đồ",
+            "tư duy phân tích logic"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "profile_id": "P23",
+      "seed_job_id": "",
+      "skills": [
+        "data visualization",
+        "machine learning",
+        "pandas",
+        "python",
+        "scikit-learn",
+        "sql"
+      ],
+      "experience_years": 2.0,
+      "target_roles": [
+        "Data Scientist"
+      ],
+      "preferred_locations": [
+        "hà nội"
+      ],
+      "candidates": [
+        {
+          "job_id": "VN-18878",
+          "title": "Nhân Viên Data Scientits",
+          "skills": [
+            "machine learning",
+            "python",
+            "scorecard"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-21348",
+          "title": "Data Scientist",
+          "skills": [
+            "communication",
+            "data visualization",
+            "machine learning",
+            "problem-solving",
+            "python",
+            "sql",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-25926",
+          "title": "Data Scientist",
+          "skills": [
+            "communication",
+            "data visualization",
+            "machine learning",
+            "problem-solving",
+            "python",
+            "sql",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-47802",
+          "title": "Data Scientist",
+          "skills": [
+            "communication",
+            "data visualization",
+            "machine learning",
+            "problem-solving",
+            "python",
+            "sql",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-17454",
+          "title": "[Model App] - CVC Phân Tích Nghiệp Vụ",
+          "skills": [
+            "python",
+            "sas",
+            "sql",
+            "vba"
+          ],
+          "label": 1
+        },
+        {
+          "job_id": "VN-21280",
+          "title": "Data Scientist",
+          "skills": [
+            "communication",
+            "data visualization",
+            "machine learning",
+            "problem-solving",
+            "python",
+            "sql",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-21286",
+          "title": "Data Scientist",
+          "skills": [
+            "communication",
+            "data visualization",
+            "machine learning",
+            "problem-solving",
+            "python",
+            "sql",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-21740",
+          "title": "Data Scientist",
+          "skills": [
+            "communication",
+            "data visualization",
+            "machine learning",
+            "problem-solving",
+            "python",
+            "sql",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-25925",
+          "title": "Data Scientist",
+          "skills": [
+            "communication",
+            "data visualization",
+            "machine learning",
+            "problem-solving",
+            "python",
+            "sql",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-26268",
+          "title": "Data Scientist",
+          "skills": [
+            "communication",
+            "data visualization",
+            "machine learning",
+            "problem-solving",
+            "python",
+            "sql",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-43736",
+          "title": "Data Scientist",
+          "skills": [
+            "communication",
+            "data visualization",
+            "machine learning",
+            "problem-solving",
+            "python",
+            "sql",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-17895",
+          "title": "Data Scientist",
+          "skills": [
+            "khả năng giao tiếp tốt",
+            "lightgbm",
+            "python",
+            "scikit-learn",
+            "xgboost"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-18036",
+          "title": "Kỹ Sư Khoa Học Dữ Liệu Không Gian",
+          "skills": [
+            "deep learning",
+            "giao tiếp tiếng anh cơ bản",
+            "gis",
+            "machine learning",
+            "python",
+            "sql",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-21753",
+          "title": "Data Scientist",
+          "skills": [
+            "communication",
+            "data visualization",
+            "machine learning",
+            "problem-solving",
+            "python",
+            "sql",
+            "teamwork",
+            "tiếng anh"
+          ],
+          "label": 2
+        },
+        {
+          "job_id": "VN-43312",
+          "title": "Thực Tập Sinh Viết Mã Phần Mềm",
+          "skills": [
+            "python",
+            "react"
+          ],
+          "label": 0
+        }
+      ]
+    }
+  ]
+}

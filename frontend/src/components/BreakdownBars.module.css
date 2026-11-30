@@ -1,0 +1,56 @@
+.bars {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+.row dt {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+.name {
+  font-weight: 600;
+}
+.weight {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.row dd {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 86px;
+  gap: 10px;
+  align-items: center;
+}
+.track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-tint-strong);
+  overflow: hidden;
+}
+.fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-fern), var(--color-sage));
+  box-shadow: inset -3px 0 0 var(--color-amber);
+  transition: width 0.7s var(--ease-out);
+}
+.value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.value small {
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--text-muted);
+  font-size: 12px;
+}

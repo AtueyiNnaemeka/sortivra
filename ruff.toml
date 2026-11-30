@@ -1,0 +1,9 @@
+line-length = 120
+target-version = "py311"
+extend-exclude = ["frontend", "data", "backend/alembic/versions"]
+
+[lint]
+select = ["E", "F", "I", "UP"]
+
+[lint.per-file-ignores]
+"scripts/*" = ["E402", "E501", "UP031"]

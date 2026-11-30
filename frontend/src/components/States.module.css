@@ -1,0 +1,46 @@
+.state {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 56px 24px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-card);
+  background: var(--surface-tint);
+}
+.state h2 {
+  font-size: 22px;
+}
+.state p {
+  max-width: 44ch;
+  color: var(--text-muted);
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-sage);
+  color: var(--color-forest);
+}
+.iconError {
+  background: var(--color-amber);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 8px;
+}
+.skeletons {
+  display: grid;
+  gap: 12px;
+}
+.skeletonCard {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 20px;
+}
