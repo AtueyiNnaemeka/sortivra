@@ -2,12 +2,8 @@ import type { Recommendation, Timings } from "../api/types";
 
 export type StageKey = "read" | "find" | "score" | "rank";
 
-export const STAGES: { key: StageKey; label: string; detail: string }[] = [
-  { key: "read", label: "Reading your profile", detail: "embedding your skills and summary" },
-  { key: "find", label: "Finding candidate jobs", detail: "inverted index + facet filters" },
-  { key: "score", label: "Scoring", detail: "five weighted components per job" },
-  { key: "rank", label: "Ranking the best", detail: "bounded min-heap Top-K" },
-];
+/** Stage names and details are translated in results:stages.<key>. */
+export const STAGES: { key: StageKey }[] = [{ key: "read" }, { key: "find" }, { key: "score" }, { key: "rank" }];
 
 export function stageMs(t: Timings): Record<StageKey, number> {
   return { read: t.embed, find: t.retrieve, score: t.score, rank: t.topk + t.assemble };

@@ -16,7 +16,10 @@ export default tseslint.config(
           "jsx-attributes": {
             include: ["aria-label", "aria-description", "aria-placeholder", "aria-roledescription", "aria-valuetext", "placeholder", "title", "alt", "label"],
           },
-          words: { exclude: ["[0-9!-/:-@[-`{-~]+", "[A-Z_-]+"] },
+          // symbols, numbers and separators are not translatable text
+          words: { exclude: ["^[\\s0-9!-/:-@\\[-`{-~·–—…×→+]*$"] },
+          // calls whose string arguments are data keys, not UI text
+          callees: { exclude: ["i18n(ext)?", "t", "register", "format\\..*", "join", "getElementById", "require", "useTranslation", "Trans"] },
         },
       ],
     },

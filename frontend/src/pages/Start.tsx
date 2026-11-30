@@ -1,57 +1,73 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import type { TFunction } from "i18next";
 import { ArrowLeft, ArrowRight, Building2, Home, Laptop } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Controller, useForm, type Resolver } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { useFiltersMeta, useStoreProfile } from "../api/hooks";
 import { ChipInput } from "../components/ChipInput";
 import { CvDropzone } from "../components/CvDropzone";
-import { titleCase } from "../lib/format";
+import { errorMessage } from "../i18n/errors";
+import { useFormat } from "../i18n/useFormat";
 import { loadDraft, saveDraft, type Draft } from "../state/profile";
 import styles from "./Start.module.css";
 
-// Mirrors ProfileInput / RecommendationInput limits in backend/src/sortivra/api/schemas.py.
-const schema = z
-  .object({
-    skills: z.array(z.string().min(1).max(80)).max(60, "Keep it to 60 skills or fewer"),
-    experience_years: z.number({ invalid_type_error: "Enter a number of years" }).min(0, "Years cannot be negative").max(60, "Use 60 years or fewer"),
-    target_roles: z.array(z.string().min(1).max(120)).max(20, "Keep it to 20 roles or fewer"),
-    summary: z.string().max(1000, "Keep the summary under 1,000 characters"),
-    preferred_locations: z.array(z.string()).max(20, "Pick 20 cities or fewer"),
-    preferred_work_modes: z.array(z.enum(["onsite", "hybrid", "remote"])),
-    k: z.number().int().min(1, "Show at least 1 job").max(50, "Show at most 50 jobs"),
-    consent: z.boolean(),
-  })
-  .refine((d) => d.skills.length > 0 || d.target_roles.length > 0, {
-    path: ["target_roles"],
-    message: "Add at least one skill (step 1) or one target role, so there is something to search with.",
-  });
+type StartT = TFunction<["start", "common"]>;
 
-type Form = z.infer<typeof schema>;
+// Mirrors ProfileInput / RecommendationInput limits in backend/src/sortivra/api/schemas.py.
+// Built from `t` so every validation message is in the active language.
+function makeSchema(t: StartT) {
+  return z
+    .object({
+      skills: z.array(z.string().min(1).max(80)).max(60, t("validation.skillsMax", { max: 60 })),
+      experience_years: z
+        .number({ invalid_type_error: t("validation.yearsType") })
+        .min(0, t("validation.yearsMin"))
+        .max(60, t("validation.yearsMax", { max: 60 })),
+      target_roles: z.array(z.string().min(1).max(120)).max(20, t("validation.rolesMax", { max: 20 })),
+      summary: z.string().max(1000, t("validation.summaryMax", { max: 1000 })),
+      preferred_locations: z.array(z.string()).max(20, t("validation.citiesMax", { max: 20 })),
+      preferred_work_modes: z.array(z.enum(["onsite", "hybrid", "remote"])),
+      k: z.number().int().min(1, t("validation.kMin")).max(50, t("validation.kMax", { max: 50 })),
+      consent: z.boolean(),
+    })
+    .refine((d) => d.skills.length > 0 || d.target_roles.length > 0, {
+      path: ["target_roles"],
+      message: t("validation.needSomething"),
+    });
+}
+type Form = z.infer<ReturnType<typeof makeSchema>>;
 
 const STEPS = [
-  { title: "Skills", fields: ["skills"] as const },
-  { title: "Experience and roles", fields: ["experience_years", "target_roles", "summary"] as const },
-  { title: "Preferences", fields: ["preferred_locations", "preferred_work_modes", "k", "consent"] as const },
-];
+  { key: "skills", fields: ["skills"] as const },
+  { key: "experience", fields: ["experience_years", "target_roles", "summary"] as const },
+  { key: "preferences", fields: ["preferred_locations", "preferred_work_modes", "k", "consent"] as const },
+] satisfies { key: "skills" | "experience" | "preferences"; fields: readonly string[] }[];
 
 const MODES = [
-  { value: "onsite", label: "On-site", icon: Building2 },
-  { value: "hybrid", label: "Hybrid", icon: Laptop },
-  { value: "remote", label: "Remote", icon: Home },
+  { value: "onsite", icon: Building2 },
+  { value: "hybrid", icon: Laptop },
+  { value: "remote", icon: Home },
 ] as const;
 
 const K_OPTIONS = [5, 10, 20, 50];
 
 export function Start() {
+  const { t, i18n } = useTranslation(["start", "common"]);
+  const format = useFormat();
   const navigate = useNavigate();
   const draft = useMemo(loadDraft, []);
   const [step, setStep] = useState(0);
   const meta = useFiltersMeta();
   const store = useStoreProfile();
+  const schemaRef = useRef<ReturnType<typeof makeSchema>>(makeSchema(t));
+  schemaRef.current = makeSchema(t);
+  // a stable resolver that always reads the current-language schema
+  const resolver: Resolver<Form> = (values, context, options) => zodResolver(schemaRef.current)(values, context, options);
   const { control, handleSubmit, trigger, setFocus, watch, setValue, getValues, getFieldState, register, formState } = useForm<Form>({
-    resolver: zodResolver(schema),
+    resolver,
     defaultValues: {
       skills: draft.skills,
       experience_years: draft.experience_years ?? 0,
@@ -65,6 +81,12 @@ export function Start() {
     shouldFocusError: true,
   });
   const errors = formState.errors;
+
+  // switching language re-validates visible errors so their text follows the new language
+  useEffect(() => {
+    const failing = Object.keys(errors) as (keyof Form)[];
+    if (failing.length) void trigger(failing, { shouldFocus: false });
+  }, [i18n.language]);
 
   // keep the draft in sessionStorage as the user types, so Back, refresh and "Edit profile" all keep it
   useEffect(() => {
@@ -88,58 +110,61 @@ export function Start() {
     setStep((s) => Math.min(2, s + 1));
   };
 
-  const submit = handleSubmit(async (values) => {
-    const current = loadDraft();
-    const profile = {
-      skills: values.skills,
-      experience_years: values.experience_years,
-      target_roles: values.target_roles,
-      preferred_locations: values.preferred_locations,
-      preferred_work_modes: values.preferred_work_modes,
-      summary: values.summary.trim() || null,
-    };
-    try {
-      const stored = await store.mutateAsync({ ...profile, consent_stored: values.consent, candidate_id: current.candidate_id });
-      saveDraft({ ...current, ...values, candidate_id: stored.candidate_id });
-      navigate("/matching");
-    } catch {
-      /* the error is shown below the button */
-    }
-  }, (invalid) => {
-    // a refine error on target_roles lives on step 2
-    if (invalid.target_roles || invalid.experience_years || invalid.summary) setStep(1);
-    else if (invalid.skills) setStep(0);
-  });
+  const submit = handleSubmit(
+    async (values) => {
+      const current = loadDraft();
+      const profile = {
+        skills: values.skills,
+        experience_years: values.experience_years,
+        target_roles: values.target_roles,
+        preferred_locations: values.preferred_locations,
+        preferred_work_modes: values.preferred_work_modes,
+        summary: values.summary.trim() || null,
+      };
+      try {
+        const stored = await store.mutateAsync({ ...profile, consent_stored: values.consent, candidate_id: current.candidate_id });
+        saveDraft({ ...current, ...values, candidate_id: stored.candidate_id });
+        navigate("/matching");
+      } catch {
+        /* the error is shown below the button */
+      }
+    },
+    (invalid) => {
+      // a refine error on target_roles lives on step 2
+      if (invalid.target_roles || invalid.experience_years || invalid.summary) setStep(1);
+      else if (invalid.skills) setStep(0);
+    },
+  );
 
+  // cities: the VALUE sent to the API is the original dataset string; the label is translated
   const locationOptions = useMemo(
-    () => (meta.data?.locations ?? []).map((facet) => ({ value: facet.value, label: titleCase(facet.value) })),
-    [meta.data],
+    () => (meta.data?.locations ?? []).map((facet) => ({ value: facet.value, label: format.label("location", facet.value) })),
+    [meta.data, format],
   );
   const years = watch("experience_years");
+  const yearsText = years === 0 ? t("experience.yearsNone") : t("experience.yearsValue", { count: years });
 
   return (
     <div className={styles.wrap}>
       <div className={`page ${styles.layout}`}>
         <aside className={styles.intro}>
-          <p className="eyebrow">Build your profile</p>
-          <h1>Tell the index what you bring.</h1>
-          <p>Three short steps. Nothing is stored on the server unless you tick the box on step 3.</p>
-          <ol className={styles.stepper} aria-label="Progress">
+          <p className="eyebrow">{t("intro.eyebrow")}</p>
+          <h1>{t("intro.title")}</h1>
+          <p>{t("intro.text")}</p>
+          <ol className={styles.stepper} aria-label={t("intro.progress")}>
             {STEPS.map((s, i) => (
-              <li key={s.title} data-state={i < step ? "done" : i === step ? "current" : "todo"} aria-current={i === step ? "step" : undefined}>
+              <li key={s.key} data-state={i < step ? "done" : i === step ? "current" : "todo"} aria-current={i === step ? "step" : undefined}>
                 <span className={styles.stepNo}>{i + 1}</span>
-                <span>{s.title}</span>
+                <span>{t(`steps.${s.key}`)}</span>
               </li>
             ))}
           </ol>
         </aside>
 
         <form className={`card ${styles.form}`} onSubmit={submit} noValidate>
-          <p className={styles.stepCount}>
-            Step {step + 1} of 3
-          </p>
+          <p className={styles.stepCount}>{t("stepCount", { current: step + 1, total: 3 })}</p>
           <h2 id="step-heading" tabIndex={-1}>
-            {STEPS[step].title}
+            {t(`steps.${STEPS[step].key}`)}
           </h2>
 
           {step === 0 && (
@@ -153,7 +178,7 @@ export function Start() {
                 onTypeInstead={() => setFocus("skills")}
               />
               <div className={styles.or} aria-hidden="true">
-                or
+                {t("skills.or")}
               </div>
               <Controller
                 control={control}
@@ -161,9 +186,9 @@ export function Start() {
                 render={({ field }) => (
                   <ChipInput
                     ref={field.ref}
-                    label="Type your skills"
-                    hint="Start typing for suggestions. Paste a comma-separated list to add many at once."
-                    placeholder="python, sql, excel…"
+                    label={t("skills.label")}
+                    hint={t("skills.hint")}
+                    placeholder={t("skills.placeholder")}
                     values={field.value}
                     onChange={field.onChange}
                     source={{ kind: "skills" }}
@@ -179,7 +204,8 @@ export function Start() {
             <div className={styles.stack}>
               <div className="field">
                 <label className="field-label" htmlFor="years">
-                  Years of experience: <strong className={styles.years}>{years === 0 ? "none yet" : `${years} year${years === 1 ? "" : "s"}`}</strong>
+                  <span>{t("experience.years")}: </span>
+                  <strong className={styles.years}>{yearsText}</strong>
                 </label>
                 <input
                   id="years"
@@ -190,6 +216,7 @@ export function Start() {
                   className={styles.slider}
                   style={{ ["--fill" as string]: `${(Math.min(30, years) / 30) * 100}%` }}
                   aria-invalid={Boolean(errors.experience_years)}
+                  aria-valuetext={yearsText}
                   {...register("experience_years", { valueAsNumber: true })}
                 />
                 <div className={styles.sliderScale} aria-hidden="true">
@@ -206,9 +233,9 @@ export function Start() {
                 render={({ field }) => (
                   <ChipInput
                     ref={field.ref}
-                    label="Target roles"
-                    hint="Suggestions come from real job titles in the index."
-                    placeholder="Data Engineer, Kế toán…"
+                    label={t("experience.roles")}
+                    hint={t("experience.rolesHint")}
+                    placeholder={t("experience.rolesPlaceholder")}
                     values={field.value}
                     onChange={field.onChange}
                     source={{ kind: "titles" }}
@@ -219,10 +246,10 @@ export function Start() {
               />
               <div className="field">
                 <label className="field-label" htmlFor="summary">
-                  Short summary <span className="field-hint">(optional)</span>
+                  <span>{t("experience.summary")}</span> <span className="field-hint">{t("experience.optional")}</span>
                 </label>
                 <p className="field-hint" id="summary-hint">
-                  A sentence or two about what you do. It feeds the semantic part of the score.
+                  {t("experience.summaryHint")}
                 </p>
                 <textarea
                   id="summary"
@@ -230,7 +257,7 @@ export function Start() {
                   maxLength={1000}
                   aria-describedby="summary-hint"
                   aria-invalid={Boolean(errors.summary)}
-                  placeholder="I build data pipelines in Python and SQL…"
+                  placeholder={t("experience.summaryPlaceholder")}
                   {...register("summary")}
                 />
                 {errors.summary && <p className="field-error">{errors.summary.message}</p>}
@@ -246,13 +273,13 @@ export function Start() {
                 render={({ field }) => (
                   <ChipInput
                     ref={field.ref}
-                    label="Cities"
-                    hint={meta.isError ? "City list unavailable right now; you can skip this." : "Leave empty to consider every city."}
-                    placeholder="Hà Nội, Hồ Chí Minh…"
+                    label={t("prefs.cities")}
+                    hint={meta.isError ? t("prefs.citiesError") : t("prefs.citiesHint")}
+                    placeholder={t("prefs.citiesPlaceholder")}
                     values={field.value}
                     onChange={field.onChange}
                     source={{ options: locationOptions }}
-                    display={titleCase}
+                    display={(value) => format.label("location", value)}
                     allowFree={false}
                     max={20}
                     error={errors.preferred_locations?.message}
@@ -264,10 +291,10 @@ export function Start() {
                 name="preferred_work_modes"
                 render={({ field }) => (
                   <fieldset className={styles.fieldset}>
-                    <legend className="field-label">Work mode</legend>
-                    <p className="field-hint">Pick any that suit you, or none.</p>
+                    <legend className="field-label">{t("prefs.workMode")}</legend>
+                    <p className="field-hint">{t("prefs.workModeHint")}</p>
                     <div className={styles.toggles}>
-                      {MODES.map(({ value, label, icon: Icon }) => {
+                      {MODES.map(({ value, icon: Icon }) => {
                         const on = field.value.includes(value);
                         return (
                           <button
@@ -278,7 +305,7 @@ export function Start() {
                             aria-pressed={on}
                             onClick={() => field.onChange(on ? field.value.filter((v) => v !== value) : [...field.value, value])}
                           >
-                            <Icon size={18} aria-hidden="true" /> {label}
+                            <Icon size={18} aria-hidden="true" /> <span>{format.label("work_mode", value)}</span>
                           </button>
                         );
                       })}
@@ -291,12 +318,12 @@ export function Start() {
                 name="k"
                 render={({ field }) => (
                   <fieldset className={styles.fieldset}>
-                    <legend className="field-label">How many matches?</legend>
-                    <div className={styles.segmented} role="radiogroup" aria-label="Number of matches">
+                    <legend className="field-label">{t("prefs.k")}</legend>
+                    <div className={styles.segmented} role="radiogroup" aria-label={t("prefs.kGroup")}>
                       {K_OPTIONS.map((k) => (
                         <label key={k} data-on={field.value === k}>
                           <input type="radio" name="k" value={k} checked={field.value === k} onChange={() => field.onChange(k)} ref={k === 10 ? field.ref : undefined} />
-                          Top {k}
+                          <span>{t("prefs.top", { count: k })}</span>
                         </label>
                       ))}
                     </div>
@@ -307,10 +334,8 @@ export function Start() {
               <label className={styles.consent}>
                 <input type="checkbox" {...register("consent")} />
                 <span>
-                  <strong>Store my profile on the server</strong>
-                  <span className="field-hint">
-                    Off by default. When off, your profile is kept in memory for this session only and never written to the database.
-                  </span>
+                  <strong>{t("prefs.consent")}</strong>
+                  <span className="field-hint">{t("prefs.consentHint")}</span>
                 </span>
               </label>
             </div>
@@ -319,7 +344,7 @@ export function Start() {
           <div className={styles.actions}>
             {step > 0 ? (
               <button type="button" className="btn btn-secondary" onClick={() => setStep((s) => s - 1)}>
-                <ArrowLeft size={18} aria-hidden="true" /> Back
+                <ArrowLeft size={18} aria-hidden="true" /> <span>{t("common:actions.back")}</span>
               </button>
             ) : (
               <span />
@@ -327,17 +352,17 @@ export function Start() {
             {step < 2 ? (
               // distinct keys: reusing one <button> and flipping its type mid-click would submit the form early
               <button key="next" type="button" className="btn" onClick={next}>
-                Next <ArrowRight size={18} aria-hidden="true" />
+                <span>{t("common:actions.next")}</span> <ArrowRight size={18} aria-hidden="true" />
               </button>
             ) : (
               <button key="submit" type="submit" className="btn btn-accent btn-lg" disabled={store.isPending}>
-                {store.isPending ? "Saving…" : "Show my matches"} <ArrowRight size={18} aria-hidden="true" />
+                <span>{store.isPending ? t("prefs.saving") : t("prefs.submit")}</span> <ArrowRight size={18} aria-hidden="true" />
               </button>
             )}
           </div>
           {store.isError && (
             <p className="field-error" role="alert">
-              {store.error.message}. Your answers are kept; try again in a moment.
+              {t("prefs.saveError", { reason: errorMessage(store.error) })}
             </p>
           )}
         </form>

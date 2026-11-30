@@ -1,5 +1,6 @@
 import { CheckCircle2, CircleAlert, Gauge } from "lucide-react";
 import { useMemo, useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import {
   Bar,
   BarChart,
@@ -17,7 +18,8 @@ import {
 import { useBenchmarks } from "../api/hooks";
 import type { BenchmarkRow } from "../api/types";
 import { EmptyState, ErrorState } from "../components/States";
-import { formatCount, ms } from "../lib/format";
+import { errorMessage } from "../i18n/errors";
+import { useFormat } from "../i18n/useFormat";
 import styles from "./Insights.module.css";
 
 // Two series, brand colours only. Optimised = forest solid (the hero), baseline = amber dashed.
@@ -25,52 +27,53 @@ import styles from "./Insights.module.css";
 const FOREST = "#164A41";
 const AMBER = "#F1B24A";
 const FERN = "#4D774E";
+const INSIDE_BOTTOM_RIGHT = "insideBottomRight" as const;
+const sizeLabel = (n: number) => (n >= 1000 ? `${Math.round(n / 1000)}k` : String(n));
 const GRID = "color-mix(in srgb, #164A41 10%, white)";
 const AXIS = "color-mix(in srgb, #164A41 70%, white)";
 
-const SORTS: Record<string, string> = {
-  heap_top_k: "Heap Top-K (used)",
-  merge_sort: "Merge sort",
-  quick_sort: "Quick sort",
-  heap_sort: "Heap sort",
-  insertion_sort: "Insertion sort",
-  bubble_sort: "Bubble sort",
-};
+const SORT_KEYS = ["heap_top_k", "merge_sort", "quick_sort", "heap_sort", "insertion_sort", "bubble_sort"] as const;
+type SortKey = (typeof SORT_KEYS)[number];
+const isSortKey = (algorithm: string): algorithm is SortKey => (SORT_KEYS as readonly string[]).includes(algorithm);
 
 function LatencyTooltip({ active, payload, label }: TooltipProps<number, string>) {
+  const { t } = useTranslation("insights");
+  const format = useFormat();
   if (!active || !payload?.length) return null;
   const opt = payload.find((p) => p.dataKey === "optimised")?.value as number | undefined;
   const base = payload.find((p) => p.dataKey === "baseline")?.value as number | undefined;
   return (
     <div className={styles.tooltip}>
-      <p className={styles.tooltipTitle}>{formatCount(Number(label))} jobs</p>
+      <p className={styles.tooltipTitle}>{t("latency.tooltipJobs", { size: format.count(Number(label)) })}</p>
       <p>
-        <span className={styles.swatch} style={{ background: FOREST }} /> Optimised <strong>{opt != null ? ms(opt) : "–"}</strong>
+        <span className={styles.swatch} style={{ background: FOREST }} /> <span>{t("latency.optimisedShort")}</span> <strong>{opt != null ? format.ms(opt) : "–"}</strong>
       </p>
       <p>
-        <span className={styles.swatch} style={{ background: AMBER }} /> Baseline <strong>{base != null ? ms(base) : "–"}</strong>
+        <span className={styles.swatch} style={{ background: AMBER }} /> <span>{t("latency.baselineShort")}</span> <strong>{base != null ? format.ms(base) : "–"}</strong>
       </p>
-      {opt && base ? <p className={styles.tooltipNote}>{(base / opt).toFixed(1)}× faster</p> : null}
+      {opt && base ? <p className={styles.tooltipNote}>{t("latency.faster", { value: format.decimal(base / opt, 1) })}</p> : null}
     </div>
   );
 }
 
 function CountTooltip({ active, payload }: TooltipProps<number, string>) {
+  const { t } = useTranslation("insights");
+  const format = useFormat();
   if (!active || !payload?.length) return null;
   const row = payload[0].payload as { name: string; comparisons: number; median: number | null };
   return (
     <div className={styles.tooltip}>
       <p className={styles.tooltipTitle}>{row.name}</p>
-      <p>
-        <strong>{formatCount(row.comparisons)}</strong> comparisons
-      </p>
-      {row.median != null && <p className={styles.tooltipNote}>median {ms(row.median)}</p>}
+      <p>{t("counts.comparisons", { value: format.count(row.comparisons) })}</p>
+      {row.median != null && <p className={styles.tooltipNote}>{t("counts.median", { value: format.ms(row.median) })}</p>}
     </div>
   );
 }
 
 /** PRD 12.3 CorrectnessBadge: every algorithm's output was checked against a trusted full sort. */
 function CorrectnessBadge({ rows }: { rows: BenchmarkRow[] }) {
+  const { t } = useTranslation("insights");
+  const format = useFormat();
   const checked = rows.filter((r) => r.correctness_passed !== null);
   const failed = checked.filter((r) => !r.correctness_passed);
   const ok = failed.length === 0 && checked.length > 0;
@@ -78,17 +81,18 @@ function CorrectnessBadge({ rows }: { rows: BenchmarkRow[] }) {
     <div className={styles.badge} data-ok={ok}>
       {ok ? <CheckCircle2 size={22} aria-hidden="true" /> : <CircleAlert size={22} aria-hidden="true" />}
       <div>
-        <strong>{ok ? "All correctness checks passed" : `${failed.length} correctness check${failed.length === 1 ? "" : "s"} failed`}</strong>
-        <span>
-          {formatCount(checked.length - failed.length)} of {formatCount(checked.length)} runs matched the trusted full-sort result
-        </span>
+        <strong>{ok ? t("correctness.pass") : t("correctness.fail", { count: failed.length })}</strong>
+        <span>{t("correctness.detail", { ok: format.count(checked.length - failed.length), total: format.count(checked.length) })}</span>
       </div>
     </div>
   );
 }
 
 export function Insights() {
+  const { t } = useTranslation("insights");
+  const format = useFormat();
   const query = useBenchmarks();
+  const axisLabel = { value: t("latency.axis"), position: INSIDE_BOTTOM_RIGHT, offset: -4, fill: AXIS, fontSize: 12 };
   const data = query.data?.status === "done" ? query.data : null;
   const rows = data?.results ?? [];
   const sizes = useMemo(() => [...new Set(rows.map((r) => r.dataset_size))].sort((a, b) => a - b), [rows]);
@@ -107,16 +111,16 @@ export function Insights() {
   const counts = useMemo(
     () =>
       rows
-        .filter((r) => r.dataset_size === size && r.algorithm in SORTS)
+        .filter((r) => r.dataset_size === size && isSortKey(r.algorithm))
         .map((r) => ({
-          name: SORTS[r.algorithm],
+          name: t(`algorithms.${r.algorithm as SortKey}`),
           comparisons: r.comparisons ?? 0,
           median: r.median_ms,
           skipped: r.comparisons == null,
           note: r.note,
         }))
         .sort((a, b) => b.comparisons - a.comparisons),
-    [rows, size],
+    [rows, size, t],
   );
   const largest = latency[latency.length - 1];
   const speedup = largest?.baseline && largest?.optimised ? largest.baseline / largest.optimised : null;
@@ -127,27 +131,24 @@ export function Insights() {
     <div className={styles.insights}>
       <section className={styles.band}>
         <div className="page">
-          <p className={styles.kicker}>Insights</p>
-          <h1>How fast the engine is, measured.</h1>
-          <p className={styles.lede}>
-            The optimised pipeline (inverted index + bounded heap) against a baseline (linear scan + merge sort), with identical scoring,
-            on growing slices of the dataset. Median of repeated runs.
-          </p>
+          <p className={styles.kicker}>{t("kicker")}</p>
+          <h1>{t("title")}</h1>
+          <p className={styles.lede}>{t("lede")}</p>
         </div>
       </section>
 
       <div className={`page ${styles.body}`}>
         {query.isPending && <div className="skeleton" style={{ height: 420 }} aria-busy="true" />}
         {query.isError && (query.error as { status?: number }).status === 404 && (
-          <EmptyState title="No benchmark results yet">
-            Run <code>make benchmarks</code> in the repository root, then reload this page.
+          <EmptyState title={t("empty.title")}>
+            <Trans t={t} i18nKey="empty.text" components={{ code: <code /> }} />
           </EmptyState>
         )}
         {query.isError && (query.error as { status?: number }).status !== 404 && (
-          <ErrorState message={query.error.message} onRetry={() => query.refetch()} />
+          <ErrorState message={errorMessage(query.error)} onRetry={() => query.refetch()} />
         )}
         {query.data && query.data.status !== "done" && (
-          <EmptyState title="A benchmark is running">This page refreshes by itself when it finishes.</EmptyState>
+          <EmptyState title={t("empty.running")}>{t("empty.runningText")}</EmptyState>
         )}
 
         {data && (
@@ -155,43 +156,43 @@ export function Insights() {
             <div className={styles.tiles}>
               <div className={`card ${styles.tile}`}>
                 <Gauge size={20} aria-hidden="true" />
-                <span className={styles.tileLabel}>Speed-up at {formatCount(largest.size)} jobs</span>
-                <span className={styles.tileValue}>{speedup ? `${speedup.toFixed(1)}×` : "–"}</span>
+                <span className={styles.tileLabel}>{t("tiles.speedup", { size: format.count(largest.size) })}</span>
+                <span className={styles.tileValue}>{speedup ? `${format.decimal(speedup, 1)}×` : "–"}</span>
                 <span className={styles.tileSub}>
-                  {largest.optimised != null && ms(largest.optimised)} vs {largest.baseline != null && ms(largest.baseline)} per query
+                  {largest.optimised != null && largest.baseline != null ? t("tiles.perQuery", { fast: format.ms(largest.optimised), slow: format.ms(largest.baseline) }) : ""}
                 </span>
               </div>
               <div className={`card ${styles.tile}`}>
-                <span className={styles.tileLabel}>Binary search at {formatCount(size)} jobs</span>
+                <span className={styles.tileLabel}>{t("tiles.binary", { size: format.count(size) })}</span>
                 <span className={styles.tileValue}>{lookups?.comparisons ?? "–"}</span>
-                <span className={styles.tileSub}>comparisons per lookup, over {formatCount(lookups?.records_examined ?? 0)} sorted keys</span>
+                <span className={styles.tileSub}>{t("tiles.binarySub", { keys: format.count(lookups?.records_examined ?? 0) })}</span>
               </div>
               <CorrectnessBadge rows={rows} />
             </div>
 
             <figure className={`card ${styles.chart}`}>
               <figcaption>
-                <h2>Query latency vs dataset size</h2>
-                <p>Median milliseconds per query. Lower is better.</p>
+                <h2>{t("latency.title")}</h2>
+                <p>{t("latency.sub")}</p>
               </figcaption>
-              <div className={styles.plot} role="img" aria-label={`Line chart: at ${formatCount(largest.size)} jobs the optimised pipeline takes ${largest.optimised} ms and the baseline ${largest.baseline} ms. Full values in the table below.`}>
+              <div className={styles.plot} role="img" aria-label={t("latency.aria", { size: format.count(largest.size), fast: format.ms(largest.optimised ?? 0), slow: format.ms(largest.baseline ?? 0) })}>
                 <ResponsiveContainer width="100%" height={340}>
                   <LineChart data={latency} margin={{ top: 16, right: 132, bottom: 8, left: 4 }}>
                     <CartesianGrid stroke={GRID} vertical={false} />
                     <XAxis
                       dataKey="size"
-                      tickFormatter={sizeLabel}
+                      tickFormatter={(n: number) => sizeLabel(n)}
                       stroke={AXIS}
                       tickLine={false}
                       axisLine={{ stroke: GRID }}
                       fontSize={12}
-                      label={{ value: "jobs in the index", position: "insideBottomRight", offset: -4, fill: AXIS, fontSize: 12 }}
+                      label={axisLabel}
                     />
-                    <YAxis stroke={AXIS} tickLine={false} axisLine={false} fontSize={12} width={60} unit=" ms" />
+                    <YAxis stroke={AXIS} tickLine={false} axisLine={false} fontSize={12} width={60} tickFormatter={(v: number) => format.ms(v)} />
                     <Tooltip content={<LatencyTooltip />} cursor={{ stroke: AXIS, strokeDasharray: "3 3" }} />
                     <Legend verticalAlign="top" align="left" height={32} iconType="plainline" formatter={(v) => <span className={styles.legendText}>{v}</span>} />
                     <Line
-                      name="Baseline: linear scan + merge sort"
+                      name={t("latency.baseline")}
                       type="monotone"
                       dataKey="baseline"
                       stroke={AMBER}
@@ -201,10 +202,10 @@ export function Insights() {
                       activeDot={{ r: 6, stroke: "#fff", strokeWidth: 2 }}
                       isAnimationActive={false}
                     >
-                      <LabelList dataKey="baseline" content={EndLabel("Baseline", latency.length - 1)} />
+                      <LabelList dataKey="baseline" content={EndLabel(t("latency.baselineShort"), latency.length - 1, format.ms)} />
                     </Line>
                     <Line
-                      name="Optimised: inverted index + heap"
+                      name={t("latency.optimised")}
                       type="monotone"
                       dataKey="optimised"
                       stroke={FOREST}
@@ -213,7 +214,7 @@ export function Insights() {
                       activeDot={{ r: 6, stroke: "#fff", strokeWidth: 2 }}
                       isAnimationActive={false}
                     >
-                      <LabelList dataKey="optimised" content={EndLabel("Optimised", latency.length - 1)} />
+                      <LabelList dataKey="optimised" content={EndLabel(t("latency.optimisedShort"), latency.length - 1, format.ms)} />
                     </Line>
                   </LineChart>
                 </ResponsiveContainer>
@@ -223,10 +224,10 @@ export function Insights() {
             <figure className={`card ${styles.chart}`}>
               <figcaption className={styles.countHead}>
                 <div>
-                  <h2>Comparisons to pick the Top 10</h2>
-                  <p>Key comparisons each method makes on the same scored pool. Fewer is better.</p>
+                  <h2>{t("counts.title")}</h2>
+                  <p>{t("counts.sub")}</p>
                 </div>
-                <div className={styles.sizes} role="radiogroup" aria-label="Dataset size">
+                <div className={styles.sizes} role="radiogroup" aria-label={t("counts.sizes")}>
                   {sizes.map((n) => (
                     <button key={n} type="button" role="radio" aria-checked={n === size} onClick={() => setPicked(n)}>
                       {sizeLabel(n)}
@@ -234,52 +235,52 @@ export function Insights() {
                   ))}
                 </div>
               </figcaption>
-              <div className={styles.plot} role="img" aria-label={`Bar chart of comparisons at ${formatCount(size)} jobs. Full values in the table below.`}>
+              <div className={styles.plot} role="img" aria-label={t("counts.aria", { size: format.count(size) })}>
                 <ResponsiveContainer width="100%" height={Math.max(160, counts.filter((c) => !c.skipped).length * 46 + 30)}>
                   <BarChart data={counts.filter((c) => !c.skipped)} layout="vertical" margin={{ top: 4, right: 80, bottom: 4, left: 8 }} barCategoryGap={8}>
                     <CartesianGrid stroke={GRID} horizontal={false} />
-                    <XAxis type="number" stroke={AXIS} tickLine={false} axisLine={false} fontSize={12} tickFormatter={(v) => formatCount(v)} />
+                    <XAxis type="number" stroke={AXIS} tickLine={false} axisLine={false} fontSize={12} tickFormatter={(v: number) => format.count(v)} />
                     <YAxis type="category" dataKey="name" stroke={AXIS} tickLine={false} axisLine={false} width={130} fontSize={13} />
                     <Tooltip content={<CountTooltip />} cursor={{ fill: "color-mix(in srgb, #9DC88D 20%, transparent)" }} />
                     <Bar dataKey="comparisons" fill={FERN} radius={[0, 4, 4, 0]} maxBarSize={26} isAnimationActive={false}>
-                      <LabelList dataKey="comparisons" position="right" formatter={(v: number) => formatCount(v)} fill={FOREST} fontSize={12} fontWeight={600} />
+                      <LabelList dataKey="comparisons" position="right" formatter={(v: number) => format.count(v)} fill={FOREST} fontSize={12} fontWeight={600} />
                     </Bar>
                   </BarChart>
                 </ResponsiveContainer>
               </div>
               {skipped.length > 0 && (
                 <p className={styles.chartNote}>
-                  Not run at this size: {skipped.map((s) => s.name).join(", ")} (quadratic, capped at 2,000 pooled jobs).
+                  {t("counts.skipped", { names: skipped.map((s) => s.name).join(", ") })}
                 </p>
               )}
             </figure>
 
             <details className={`card ${styles.table}`}>
-              <summary>Table view: every benchmark row</summary>
+              <summary>{t("table.summary")}</summary>
               <div className={styles.tableScroll}>
                 <table>
                   <thead>
                     <tr>
-                      <th scope="col">Algorithm</th>
-                      <th scope="col">Jobs</th>
-                      <th scope="col">Median</th>
-                      <th scope="col">p95</th>
-                      <th scope="col">Comparisons</th>
-                      <th scope="col">Examined</th>
-                      <th scope="col">Correct</th>
-                      <th scope="col">Note</th>
+                      <th scope="col">{t("table.algorithm")}</th>
+                      <th scope="col">{t("table.jobs")}</th>
+                      <th scope="col">{t("table.median")}</th>
+                      <th scope="col">{t("table.p95")}</th>
+                      <th scope="col">{t("table.comparisons")}</th>
+                      <th scope="col">{t("table.examined")}</th>
+                      <th scope="col">{t("table.correct")}</th>
+                      <th scope="col">{t("table.note")}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {rows.map((r) => (
                       <tr key={`${r.algorithm}-${r.dataset_size}`}>
                         <th scope="row">{r.algorithm}</th>
-                        <td>{formatCount(r.dataset_size)}</td>
-                        <td>{r.median_ms != null ? ms(r.median_ms) : "–"}</td>
-                        <td>{r.p95_ms != null ? ms(r.p95_ms) : "–"}</td>
-                        <td>{r.comparisons != null ? formatCount(r.comparisons) : "–"}</td>
-                        <td>{r.records_examined != null ? formatCount(r.records_examined) : "–"}</td>
-                        <td>{r.correctness_passed == null ? "–" : r.correctness_passed ? "Yes" : "No"}</td>
+                        <td>{format.count(r.dataset_size)}</td>
+                        <td>{r.median_ms != null ? format.ms(r.median_ms) : "–"}</td>
+                        <td>{r.p95_ms != null ? format.ms(r.p95_ms) : "–"}</td>
+                        <td>{r.comparisons != null ? format.count(r.comparisons) : "–"}</td>
+                        <td>{r.records_examined != null ? format.count(r.records_examined) : "–"}</td>
+                        <td>{r.correctness_passed == null ? "–" : r.correctness_passed ? t("table.yes") : t("table.no")}</td>
                         <td>{r.note}</td>
                       </tr>
                     ))}
@@ -289,18 +290,18 @@ export function Insights() {
             </details>
 
             <section className={`card ${styles.env}`} aria-labelledby="env-title">
-              <h2 id="env-title">Environment</h2>
+              <h2 id="env-title">{t("env.title")}</h2>
               <dl>
                 <div>
-                  <dt>Run</dt>
-                  <dd>{new Date(data.created_at).toLocaleString("en-GB")}</dd>
+                  <dt>{t("env.run")}</dt>
+                  <dd>{format.dateTime(data.created_at)}</dd>
                 </div>
                 <div>
-                  <dt>Seed</dt>
+                  <dt>{t("env.seed")}</dt>
                   <dd>{data.seed}</dd>
                 </div>
                 <div>
-                  <dt>Repetitions</dt>
+                  <dt>{t("env.repetitions")}</dt>
                   <dd>{rows[0]?.repetitions}</dd>
                 </div>
                 {Object.entries(data.environment).map(([key, value]) => (
@@ -318,15 +319,13 @@ export function Insights() {
   );
 }
 
-const sizeLabel = (n: number) => (n >= 1000 ? `${Math.round(n / 1000)}k` : String(n));
-
 /** Direct label at the last point of a line, so identity is never colour alone. */
-function EndLabel(text: string, lastIndex: number) {
+function EndLabel(text: string, lastIndex: number, formatMs: (value: number) => string) {
   return function Label(props: { x?: number | string; y?: number | string; index?: number; value?: number | string }) {
     if (props.index !== lastIndex || props.x == null || props.y == null) return null;
     return (
       <text x={Number(props.x) + 10} y={Number(props.y) + 4} fill={FOREST} fontSize={12} fontWeight={700}>
-        {text} {props.value != null ? ms(Number(props.value)) : ""}
+        {text} {props.value != null ? formatMs(Number(props.value)) : ""}
       </text>
     );
   };

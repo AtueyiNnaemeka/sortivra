@@ -14,14 +14,16 @@
     "employmentType": "Loại hợp đồng",
     "salary": "Mức lương hằng tháng (triệu VND)"
   },
-  "search": { "label": "Tìm địa điểm", "placeholder": "Tìm thành phố…", "none": "Không có địa điểm phù hợp" },
+  "search": {
+    "label": "Tìm địa điểm",
+    "placeholder": "Tìm thành phố…",
+    "none": "Không có địa điểm phù hợp"
+  },
   "salary": {
     "min": "Mức lương tối thiểu (triệu VND)",
     "max": "Mức lương tối đa (triệu VND)",
     "minPlaceholder": "Tối thiểu",
     "maxPlaceholder": "Tối đa",
-    "hint": "Các tin đăng nằm trong khoảng {{min}}–{{max}}. Tin không nêu mức lương sẽ bị ẩn khi bạn đặt khoảng lương.",
-    "chip": "{{min}}–{{max}} VND",
-    "any": "không giới hạn"
+    "hint": "Các tin đăng nằm trong khoảng {{range}}. Tin không nêu mức lương sẽ bị ẩn khi bạn đặt khoảng lương."
   }
 }

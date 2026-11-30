@@ -1,10 +1,14 @@
 import { ArrowLeft, Briefcase, Clock, MapPin, Wallet, X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { useJob } from "../api/hooks";
-import { label, salaryText, titleCase } from "../lib/format";
+import { errorMessage, isNotFound } from "../i18n/errors";
+import { detectLang } from "../i18n/text";
+import { useFormat } from "../i18n/useFormat";
 import { BreakdownBars } from "./BreakdownBars";
 import styles from "./JobDrawer.module.css";
 import { SaveButton } from "./JobCard";
+import { OriginalTag } from "./OriginalTag";
 import { ScoreRing } from "./ScoreRing";
 import { ErrorState } from "./States";
 
@@ -46,7 +50,9 @@ function useFocusTrap(active: boolean, onEscape: () => void) {
   return ref;
 }
 
+/** Ad text is source data (usually Vietnamese): shown as written, with the right lang attribute. */
 function Paragraphs({ text }: { text: string }) {
+  const lang = detectLang(text);
   return (
     <>
       {text
@@ -54,16 +60,19 @@ function Paragraphs({ text }: { text: string }) {
         .map((line) => line.trim())
         .filter(Boolean)
         .map((line, i) => (
-          <p key={i}>{line.replace(/^[-•*]\s*/, "")}</p>
+          <p key={i} lang={lang}>
+            {line.replace(/^[-•*]\s*/, "")}
+          </p>
         ))}
     </>
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ title, tag, children }: { title: string; tag?: string | null; children: ReactNode }) {
   return (
     <section className={styles.section}>
       <h3>{title}</h3>
+      {tag !== undefined && <OriginalTag text={tag} />}
       {children}
     </section>
   );
@@ -71,6 +80,8 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 /** PRD 12.3 JobDrawer: side drawer on desktop, full page on mobile; focus trapped; closes with Escape. */
 export function JobDrawer({ jobId, runId, onClose, asPage = false }: { jobId: string; runId: string | null; onClose: () => void; asPage?: boolean }) {
+  const { t } = useTranslation(["job", "common", "errors"]);
+  const format = useFormat();
   const job = useJob(jobId, runId);
   const panel = useFocusTrap(!asPage, onClose);
   const data = job.data;
@@ -79,7 +90,7 @@ export function JobDrawer({ jobId, runId, onClose, asPage = false }: { jobId: st
     <div ref={panel} className={styles.panel} role={asPage ? undefined : "dialog"} aria-modal={asPage ? undefined : true} aria-labelledby="job-title" tabIndex={-1}>
       <div className={styles.top}>
         <button type="button" className="btn btn-secondary btn-sm" onClick={onClose}>
-          {asPage ? <ArrowLeft size={16} aria-hidden="true" /> : <X size={16} aria-hidden="true" />} {asPage ? "Back to results" : "Close"}
+          {asPage ? <ArrowLeft size={16} aria-hidden="true" /> : <X size={16} aria-hidden="true" />} <span>{asPage ? t("back") : t("close")}</span>
         </button>
         {data && <SaveButton job={data} />}
       </div>
@@ -91,78 +102,91 @@ export function JobDrawer({ jobId, runId, onClose, asPage = false }: { jobId: st
           <div className="skeleton" style={{ height: 260 }} />
         </div>
       )}
-      {job.isError && <ErrorState message={job.error.message === "Job not found" ? "This job is no longer in the index" : job.error.message} onRetry={() => job.refetch()} />}
+      {job.isError && (
+        <ErrorState message={isNotFound(job.error) ? t("notFound") : errorMessage(job.error)} onRetry={() => job.refetch()} />
+      )}
       {data && (
         <>
           <header className={styles.head}>
             <div>
-              {data.category && <p className="eyebrow">{label(data.category)}</p>}
-              <h2 id="job-title">{data.title}</h2>
-              <p className={styles.company}>{data.company ?? "Company not named in the ad"}</p>
+              {data.category && <p className="eyebrow">{format.label("category", data.category)}</p>}
+              <h2 id="job-title" lang={detectLang(data.title)}>
+                {data.title}
+              </h2>
+              <OriginalTag text={data.title} />
+              <p className={styles.company}>{data.company ?? t("common:jobCard.companyMissing")}</p>
             </div>
             {data.total_score != null && <ScoreRing score={data.total_score} size={84} />}
           </header>
           <ul className={styles.facts}>
             {data.location && (
               <li>
-                <MapPin size={16} aria-hidden="true" /> {titleCase(data.location)}
+                <MapPin size={16} aria-hidden="true" /> <span>{format.label("location", data.location)}</span>
               </li>
             )}
             <li>
-              <Wallet size={16} aria-hidden="true" /> {salaryText(data.salary)}
+              <Wallet size={16} aria-hidden="true" /> <span>{format.salary(data.salary)}</span>
             </li>
             {data.employment_type && (
               <li>
-                <Briefcase size={16} aria-hidden="true" /> {label(data.employment_type)}
-                {data.work_mode ? ` · ${label(data.work_mode)}` : ""}
+                <Briefcase size={16} aria-hidden="true" />{" "}
+                <span>{[format.label("employment_type", data.employment_type), data.work_mode ? format.label("work_mode", data.work_mode) : ""].filter(Boolean).join(" · ")}</span>
               </li>
             )}
             {data.experience_min != null && (
               <li>
-                <Clock size={16} aria-hidden="true" /> {data.experience_min}+ years asked
+                <Clock size={16} aria-hidden="true" /> <span>{t("yearsAsked", { count: data.experience_min })}</span>
               </li>
             )}
           </ul>
 
           {data.breakdown ? (
-            <Section title="Why it ranks here">
+            <Section title={t("whyRank")}>
               <BreakdownBars breakdown={data.breakdown} />
             </Section>
           ) : (
-            <p className="field-hint">Open this job from your results to see its score breakdown.</p>
+            <p className="field-hint">{t("openFromResults")}</p>
           )}
 
           {Boolean(data.matched_skills?.length || data.missing_skills?.length) && (
-            <Section title="Skills">
+            <Section title={t("skills")}>
               <div className={styles.skillCols}>
                 <div>
-                  <h4>You have</h4>
-                  <ul className={styles.chips}>
+                  <h4>{t("youHave")}</h4>
+                  <ul className={styles.chips} translate="no">
                     {(data.matched_skills ?? []).map((s) => (
                       <li key={s} className="chip chip-matched">
                         {s}
                       </li>
                     ))}
-                    {!data.matched_skills?.length && <li className="field-hint">None of the listed skills yet.</li>}
+                    {!data.matched_skills?.length && (
+                      <li className="field-hint" translate="yes">
+                        {t("noneYet")}
+                      </li>
+                    )}
                   </ul>
                 </div>
                 <div>
-                  <h4>Skills to learn</h4>
-                  <ul className={styles.chips}>
+                  <h4>{t("toLearn")}</h4>
+                  <ul className={styles.chips} translate="no">
                     {(data.missing_skills ?? []).map((s) => (
                       <li key={s} className="chip chip-missing">
                         {s}
                       </li>
                     ))}
-                    {!data.missing_skills?.length && <li className="field-hint">Nothing missing. You cover every listed skill.</li>}
+                    {!data.missing_skills?.length && (
+                      <li className="field-hint" translate="yes">
+                        {t("nothingMissing")}
+                      </li>
+                    )}
                   </ul>
                 </div>
               </div>
             </Section>
           )}
           {!data.breakdown && data.skills.length > 0 && (
-            <Section title="Skills in this ad">
-              <ul className={styles.chips}>
+            <Section title={t("skillsInAd")}>
+              <ul className={styles.chips} translate="no">
                 {data.skills.map((s) => (
                   <li key={s} className="chip">
                     {s}
@@ -172,14 +196,14 @@ export function JobDrawer({ jobId, runId, onClose, asPage = false }: { jobId: st
             </Section>
           )}
           {data.description && (
-            <Section title="Description">
+            <Section title={t("description")} tag={data.description}>
               <div className={styles.prose}>
                 <Paragraphs text={data.description} />
               </div>
             </Section>
           )}
           {data.requirements && (
-            <Section title="Requirements">
+            <Section title={t("requirements")} tag={data.requirements}>
               <div className={styles.prose}>
                 <Paragraphs text={data.requirements} />
               </div>

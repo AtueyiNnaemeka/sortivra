@@ -332,3 +332,14 @@ textarea.input {
 body:not([data-immersive="true"]) #fps-meter {
   display: none;
 }
+
+/* language switch: a 150 ms fade so the swap of text is not a hard cut */
+.lang-switch #main,
+.lang-switch header {
+  animation: lang-fade 0.15s ease both;
+}
+@keyframes lang-fade {
+  from {
+    opacity: 0.55;
+  }
+}

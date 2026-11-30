@@ -14,14 +14,16 @@
     "employmentType": "Employment type",
     "salary": "Monthly salary (million VND)"
   },
-  "search": { "label": "Search locations", "placeholder": "Search cities…", "none": "No location matches" },
+  "search": {
+    "label": "Search locations",
+    "placeholder": "Search cities…",
+    "none": "No location matches"
+  },
   "salary": {
     "min": "Minimum salary in million VND",
     "max": "Maximum salary in million VND",
     "minPlaceholder": "Min",
     "maxPlaceholder": "Max",
-    "hint": "Ads range {{min}}–{{max}}. Ads with no salary are hidden once you set a range.",
-    "chip": "{{min}}–{{max}} VND",
-    "any": "any"
+    "hint": "Ads range {{range}}. Ads with no salary are hidden once you set a range."
   }
 }

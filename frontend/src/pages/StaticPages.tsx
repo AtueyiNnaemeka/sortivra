@@ -1,32 +1,33 @@
-import { ArrowRight, Bookmark } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 import { WEIGHTS } from "../api/types";
 import { SaveButton } from "../components/JobCard";
 import { EmptyState } from "../components/States";
-import { salaryText, titleCase } from "../lib/format";
+import { detectLang } from "../i18n/text";
+import { useFormat } from "../i18n/useFormat";
 import { useSavedJobs } from "../state/profile";
 import styles from "./StaticPages.module.css";
 
 export function HowItWorks() {
+  const { t } = useTranslation(["howItWorks", "common"]);
+  const format = useFormat();
   return (
     <div className={styles.wrap}>
       <section className={styles.band}>
         <div className="page">
-          <p className={styles.kicker}>How it works</p>
-          <h1>One score, five parts, fixed weights.</h1>
-          <p className={styles.lede}>
-            Every job that shares at least one skill (or a title word, if you only gave roles) is scored the same way. The highest K
-            scores win. Nothing is learned from you and nothing is hidden.
-          </p>
+          <p className={styles.kicker}>{t("kicker")}</p>
+          <h1>{t("title")}</h1>
+          <p className={styles.lede}>{t("lede")}</p>
         </div>
       </section>
       <div className={`page ${styles.body}`}>
-        <div className={`card ${styles.formula}`} aria-label="Score formula">
-          <span className={styles.term}>score</span> =
+        <div className={`card ${styles.formula}`} aria-label={t("formula")}>
+          <span className={styles.term}>{t("scoreWord")}</span> =
           {WEIGHTS.map((w, i) => (
             <span key={w.key}>
               {i > 0 && " + "}
-              <strong>{w.weight.toFixed(2)}</strong>·<span className={styles.term}>{w.label.toLowerCase()}</span>
+              <strong>{format.decimal(w.weight, 2)}</strong>·<span className={styles.term}>{t(`common:components.${w.key}.label`).toLocaleLowerCase(format.locale)}</span>
             </span>
           ))}
         </div>
@@ -34,33 +35,29 @@ export function HowItWorks() {
           {WEIGHTS.map((w) => (
             <li key={w.key} className="card">
               <div className={styles.partHead}>
-                <h2>{w.label}</h2>
+                <h2>{t(`common:components.${w.key}.label`)}</h2>
                 <span className={styles.weight}>{Math.round(w.weight * 100)}%</span>
               </div>
               <div className={styles.weightBar} aria-hidden="true">
                 <span style={{ width: `${(w.weight / 0.45) * 100}%` }} />
               </div>
-              <p>{w.blurb}</p>
+              <p>{t(`common:components.${w.key}.blurb`)}</p>
             </li>
           ))}
         </ol>
         <section className={styles.prose}>
-          <h2>When data is missing</h2>
-          <p>
-            If an ad lists no skills, the skill weight moves to the meaning (semantic) part. If semantic scoring is switched off, its
-            weight moves to skills. When an ad gives no experience requirement, or you leave cities, work modes or roles empty, that part
-            scores a neutral 0.5. Ties are broken by job ID, so the same profile always gives the same order.
-          </p>
-          <h2>The path of one search</h2>
+          <h2>{t("missing.title")}</h2>
+          <p>{t("missing.text")}</p>
+          <h2>{t("path.title")}</h2>
           <ol>
-            <li>Your skills are normalised against an alias dictionary (for example “py” becomes “python”).</li>
-            <li>The inverted index returns only jobs that share a skill with you, and facet sets and the AVL salary tree apply filters.</li>
-            <li>Each pooled job gets its five component scores; cosine similarity runs in NumPy over the pooled embeddings.</li>
-            <li>A bounded min-heap of size K keeps the best scores in O(m log K) time.</li>
-            <li>The run is stored with its breakdown so the job detail can explain every rank.</li>
+            <li>{t("path.s1")}</li>
+            <li>{t("path.s2")}</li>
+            <li>{t("path.s3")}</li>
+            <li>{t("path.s4")}</li>
+            <li>{t("path.s5")}</li>
           </ol>
           <Link to="/start" className="btn">
-            Try it with your skills <ArrowRight size={18} aria-hidden="true" />
+            <span>{t("cta")}</span> <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </section>
       </div>
@@ -69,28 +66,30 @@ export function HowItWorks() {
 }
 
 export function Saved() {
+  const { t } = useTranslation(["states", "common"]);
+  const format = useFormat();
   const saved = useSavedJobs();
   const location = useLocation();
   return (
     <div className={styles.wrap}>
       <section className={styles.band}>
         <div className="page">
-          <p className={styles.kicker}>Saved jobs</p>
-          <h1>{saved.length ? `${saved.length} saved job${saved.length === 1 ? "" : "s"}` : "Nothing saved yet"}</h1>
-          <p className={styles.lede}>Saved jobs live in this browser only. Clearing site data removes them.</p>
+          <p className={styles.kicker}>{t("saved.kicker")}</p>
+          <h1>{t("saved.title", { count: saved.length })}</h1>
+          <p className={styles.lede}>{t("saved.lede")}</p>
         </div>
       </section>
       <div className={`page ${styles.body}`}>
         {saved.length === 0 ? (
           <EmptyState
-            title="Save jobs from your results"
+            title={t("saved.emptyTitle")}
             action={
               <Link to="/start" className="btn">
-                Start a search
+                {t("saved.cta")}
               </Link>
             }
           >
-            Use the <Bookmark size={14} aria-label="bookmark" style={{ verticalAlign: "-2px" }} /> button on any result card.
+            {t("saved.emptyText")}
           </EmptyState>
         ) : (
           <ul className={styles.savedList}>
@@ -98,12 +97,12 @@ export function Saved() {
               <li key={job.job_id} className={`card ${styles.saved}`}>
                 <div>
                   <h2>
-                    <Link to={`/jobs/${encodeURIComponent(job.job_id)}`} state={{ background: location }}>
+                    <Link to={`/jobs/${encodeURIComponent(job.job_id)}`} state={{ background: location }} lang={detectLang(job.title)}>
                       {job.title}
                     </Link>
                   </h2>
                   <p>
-                    {[job.company, titleCase(job.location), salaryText(job.salary)].filter(Boolean).join(" · ")}
+                    {[job.company, job.location ? format.label("location", job.location) : "", format.salary(job.salary)].filter(Boolean).join(" · ")}
                   </p>
                 </div>
                 <SaveButton job={job} />
@@ -117,17 +116,18 @@ export function Saved() {
 }
 
 export function NotFound() {
+  const { t } = useTranslation("states");
   return (
     <div className={`page ${styles.body}`} style={{ paddingTop: 64 }}>
       <EmptyState
-        title="This page is not in the index"
+        title={t("notFound.title")}
         action={
           <Link to="/" className="btn">
-            Back to the start
+            {t("notFound.cta")}
           </Link>
         }
       >
-        The link may be old, or mistyped.
+        {t("notFound.text")}
       </EmptyState>
     </div>
   );

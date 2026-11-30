@@ -1,5 +1,6 @@
 import { FileText, LoaderCircle, UploadCloud } from "lucide-react";
 import { useId, useRef, useState, type DragEvent } from "react";
+import { useTranslation } from "react-i18next";
 import { useParseCv } from "../api/hooks";
 import type { CvParse } from "../api/types";
 import styles from "./CvDropzone.module.css";
@@ -9,19 +10,20 @@ const MAX = 5 * 1024 * 1024;
 
 /** PRD 12.3: drag and drop plus file picker, progress, error state, "type skills instead" fallback. */
 export function CvDropzone({ onParsed, onTypeInstead }: { onParsed: (result: CvParse) => void; onTypeInstead: () => void }) {
+  const { t } = useTranslation("start");
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
-  const [localError, setLocalError] = useState<string | null>(null);
-  const [fileName, setFileName] = useState<string | null>(null);
+  const [localError, setLocalError] = useState<"format" | "size" | null>(null);
+  const [fileName, setFileName] = useState<string>("");
   const parse = useParseCv();
 
   const handle = (file: File | undefined) => {
     if (!file) return;
     setLocalError(null);
     setFileName(file.name);
-    if (!/\.(pdf|docx|txt)$/i.test(file.name)) return setLocalError("Use a PDF, DOCX or TXT file.");
-    if (file.size > MAX) return setLocalError("The CV must be 5 MB or smaller.");
+    if (!/\.(pdf|docx|txt)$/i.test(file.name)) return setLocalError("format");
+    if (file.size > MAX) return setLocalError("size");
     parse.mutate(file, { onSuccess: onParsed });
   };
 
@@ -31,7 +33,8 @@ export function CvDropzone({ onParsed, onTypeInstead }: { onParsed: (result: CvP
     handle(event.dataTransfer.files?.[0]);
   };
 
-  const error = localError ?? (parse.isError ? "We could not read that file." : null);
+  const status = (parse.error as { status?: number } | null)?.status;
+  const error = localError === "format" ? t("cv.errFormat") : localError === "size" ? t("cv.errSize") : parse.isError ? t("cv.errRead") : null;
   const result = parse.data;
 
   return (
@@ -51,17 +54,17 @@ export function CvDropzone({ onParsed, onTypeInstead }: { onParsed: (result: CvP
           {parse.isPending ? <LoaderCircle className={styles.spin} size={26} /> : result ? <FileText size={26} /> : <UploadCloud size={26} />}
         </span>
         <p className={styles.title}>
-          {parse.isPending ? `Reading ${fileName}…` : result ? `Found ${result.skills.length} skills in ${fileName}` : "Drop your CV here"}
+          {parse.isPending ? t("cv.reading", { name: fileName }) : result ? t("cv.found", { count: result.skills.length, name: fileName }) : t("cv.drop")}
         </p>
         <p className={styles.sub}>
           {result
             ? result.years_estimate != null
-              ? `About ${result.years_estimate} years of experience detected. Check the chips below.`
-              : "Check the chips below and add anything we missed."
-            : "PDF, DOCX or TXT, up to 5 MB. The file is read in memory and not stored."}
+              ? t("cv.yearsDetected", { count: result.years_estimate })
+              : t("cv.checkChips")
+            : t("cv.hint")}
         </p>
         <label htmlFor={id} className="btn btn-secondary btn-sm">
-          {result ? "Choose another file" : "Choose a file"}
+          {result ? t("cv.chooseAnother") : t("cv.choose")}
         </label>
         <input
           ref={input}
@@ -79,10 +82,10 @@ export function CvDropzone({ onParsed, onTypeInstead }: { onParsed: (result: CvP
         {error && (
           <div className={styles.error} role="alert">
             <p>
-              <strong>{error}</strong> {(parse.error as { status?: number } | null)?.status === 413 ? "It is over 5 MB. " : ""}Your profile is not lost.
+              <strong>{error}</strong> <span>{status === 413 ? t("cv.tooBig") : ""}</span> <span>{t("cv.keep")}</span>
             </p>
             <button type="button" className="btn btn-sm" onClick={onTypeInstead}>
-              Type skills instead
+              {t("cv.typeInstead")}
             </button>
           </div>
         )}

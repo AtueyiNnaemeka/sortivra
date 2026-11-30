@@ -61,7 +61,7 @@ function drawFace(card: CardSpec): THREE.CanvasTexture {
   wrap(ctx, card.title, 390, 2).forEach((line, i) => ctx.fillText(line, 26, 140 + i * 42));
   ctx.font = '600 22px "DM Sans", system-ui, sans-serif';
   ctx.fillStyle = "#9DC88D";
-  ctx.fillText(card.matched === 1 ? "1 skill matched" : `${card.matched} skills matched`, 26, 244);
+  ctx.fillText(card.matched, 26, 244);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 4;

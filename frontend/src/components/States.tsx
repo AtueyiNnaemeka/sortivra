@@ -1,5 +1,6 @@
 import { CloudOff, SearchX } from "lucide-react";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import styles from "./States.module.css";
 
 export function EmptyState({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
@@ -16,17 +17,18 @@ export function EmptyState({ title, children, action }: { title: string; childre
 }
 
 export function ErrorState({ message, onRetry, extra }: { message: string; onRetry?: () => void; extra?: ReactNode }) {
+  const { t } = useTranslation(["states", "common"]);
   return (
     <div className={styles.state} role="alert">
       <span className={`${styles.icon} ${styles.iconError}`} aria-hidden="true">
         <CloudOff size={26} />
       </span>
       <h2>{message}</h2>
-      <p>Check that the API is running, then try again. Your profile is kept.</p>
+      <p>{t("error.hint")}</p>
       <div className={styles.actions}>
         {onRetry && (
           <button type="button" className="btn" onClick={onRetry}>
-            Try again
+            {t("common:actions.tryAgain")}
           </button>
         )}
         {extra}
@@ -37,8 +39,9 @@ export function ErrorState({ message, onRetry, extra }: { message: string; onRet
 
 /** Skeleton cards shaped like the final JobCard (PRD 4.3: never a blank page). */
 export function CardSkeletons({ count = 5 }: { count?: number }) {
+  const { t } = useTranslation("states");
   return (
-    <div className={styles.skeletons} aria-busy="true" aria-label="Loading results">
+    <div className={styles.skeletons} aria-busy="true" aria-label={t("loading")}>
       {Array.from({ length: count }, (_, i) => (
         <div key={i} className={`card ${styles.skeletonCard}`}>
           <div className="skeleton" style={{ width: 34, height: 22 }} />

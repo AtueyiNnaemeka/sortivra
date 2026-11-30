@@ -1,10 +1,11 @@
 import { ArrowDown, ArrowRight, Binary, Database, GitBranch, Layers, ListOrdered, Sparkles } from "lucide-react";
 import { useEffect } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useHealth } from "../api/hooks";
 import { Footer } from "../components/AppShell";
 import { ScoreRing } from "../components/ScoreRing";
-import { formatCount } from "../lib/format";
+import { useFormat } from "../i18n/useFormat";
 import { bus } from "../three/bus";
 import styles from "./Landing.module.css";
 
@@ -32,17 +33,24 @@ function useScrollProgress() {
   }, []);
 }
 
+const STEP_KEYS = ["s1", "s2", "s3"] as const;
+
+// Illustrative sample card (brand and technical tokens are never translated)
+const SAMPLE = { title: "Data Engineer", matched: ["Python", "SQL", "ETL"], missing: "Airflow" };
+
 const ENGINE = [
-  { icon: Layers, name: "Inverted index", text: "Skill → job lists, so only jobs sharing a skill are ever scored." },
-  { icon: ListOrdered, name: "Min-heap Top-K", text: "Keeps the best K in O(m log K) instead of sorting every job." },
-  { icon: GitBranch, name: "AVL salary tree", text: "Balanced range queries for the salary filter." },
-  { icon: Binary, name: "Binary search", text: "Autocomplete over sorted skill aliases and job titles." },
-  { icon: Database, name: "SHA-256 dedupe", text: "Repeated ads collapse to one before indexing." },
-  { icon: Sparkles, name: "Multilingual embedding", text: "Vietnamese and English ads compared by meaning, not just words." },
-];
+  { icon: Layers, key: "inverted" },
+  { icon: ListOrdered, key: "heap" },
+  { icon: GitBranch, key: "avl" },
+  { icon: Binary, key: "binary" },
+  { icon: Database, key: "hash" },
+  { icon: Sparkles, key: "embedding" },
+] as const;
 
 export function Landing() {
   useScrollProgress();
+  const { t } = useTranslation(["landing", "common"]);
+  const format = useFormat();
   const health = useHealth();
   const jobs = health.data?.jobs_indexed;
   return (
@@ -51,52 +59,51 @@ export function Landing() {
         <div className={`page ${styles.heroInner}`}>
           <div className={styles.copy}>
             <p className={styles.kicker}>
-              <span className={styles.kickerDot} aria-hidden="true" /> The Living Index
+              <span className={styles.kickerDot} aria-hidden="true" /> <span translate="no">{t("kicker")}</span>
             </p>
             <h1 id="hero-title">
-              Find the jobs that fit you, <em>ranked by how well they match.</em>
+              <Trans t={t} i18nKey="headline" components={{ em: <em /> }} />
             </h1>
-            <p className={styles.lede}>
-              Every point behind this text stands for job ads in the index. Tell Sortivra your skills and watch the field narrow to
-              the few that fit, with the reason for every rank.
-            </p>
+            <p className={styles.lede}>{t("lede")}</p>
             <div className={styles.ctas}>
               <Link to="/start" className="btn btn-accent btn-lg">
-                Find my matches <ArrowRight size={18} aria-hidden="true" />
+                <span>{t("cta.primary")}</span> <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <Link to="/how-it-works" className="btn btn-ghost-dark btn-lg">
-                How the score works
+                {t("cta.secondary")}
               </Link>
             </div>
             <dl className={styles.stats}>
               <div>
-                <dt>Jobs indexed</dt>
-                <dd>{jobs != null ? formatCount(jobs) : "…"}</dd>
+                <dt>{t("stats.jobs")}</dt>
+                <dd>{jobs != null ? format.count(jobs) : "…"}</dd>
               </div>
               <div>
-                <dt>Typical search</dt>
-                <dd>&lt; 50 ms</dd>
+                <dt>{t("stats.search")}</dt>
+                <dd>{t("stats.searchValue")}</dd>
               </div>
               <div>
-                <dt>Semantic scoring</dt>
-                <dd>{health.data ? (health.data.semantic_enabled ? "On" : "Off") : "…"}</dd>
+                <dt>{t("stats.semantic")}</dt>
+                <dd>{health.data ? (health.data.semantic_enabled ? t("common:state.on") : t("common:state.off")) : "…"}</dd>
               </div>
             </dl>
           </div>
 
-          <figure className={styles.sample} aria-label="Example of a ranked result">
+          <figure className={styles.sample} aria-label={t("sample.label")}>
             <div className={styles.sampleHead}>
               <span className={styles.sampleRank}>#1</span>
               <ScoreRing score={0.87} size={72} onDark />
             </div>
-            <p className={styles.sampleTitle}>Data Engineer</p>
-            <p className={styles.sampleMeta}>Acme Vietnam · Hà Nội · Hybrid</p>
-            <ul className={styles.sampleChips}>
-              <li className="chip chip-matched">Python</li>
-              <li className="chip chip-matched">SQL</li>
-              <li className="chip chip-matched">ETL</li>
+            <p className={styles.sampleTitle} translate="no">{SAMPLE.title}</p>
+            <p className={styles.sampleMeta}>{t("sample.meta")}</p>
+            <ul className={styles.sampleChips} translate="no">
+              {SAMPLE.matched.map((skill) => (
+                <li key={skill} className="chip chip-matched">
+                  {skill}
+                </li>
+              ))}
               <li className="chip chip-missing">
-                <span className="visually-hidden">Missing: </span>Airflow
+                <span className="visually-hidden" translate="yes">{t("common:jobCard.missing")}</span> <span>{SAMPLE.missing}</span>
               </li>
             </ul>
             <div className={styles.sampleBars} aria-hidden="true">
@@ -104,68 +111,59 @@ export function Landing() {
                 <span key={i} style={{ ["--v" as string]: v }} />
               ))}
             </div>
-            <figcaption>Sample card. Your real matches come from the live index.</figcaption>
+            <figcaption>{t("sample.caption")}</figcaption>
           </figure>
         </div>
         <a href="#how" className={styles.scrollCue}>
-          <ArrowDown size={16} aria-hidden="true" /> Scroll into the index
+          <ArrowDown size={16} aria-hidden="true" /> <span>{t("cta.cue")}</span>
         </a>
       </section>
 
       <section id="how" className={styles.band} aria-labelledby="how-title">
         <div className="page">
-          <p className={styles.kicker}>Three steps</p>
+          <p className={styles.kicker}>{t("how.kicker")}</p>
           <h2 id="how-title" className={styles.bandTitle}>
-            From a list of skills to a ranked shortlist.
+            {t("how.title")}
           </h2>
           <ol className={styles.steps}>
-            <li>
-              <span className={styles.stepNo}>1</span>
-              <h3>Tell us your skills</h3>
-              <p>Drop a CV or type skills. Add years of experience, target roles and the cities you would work in.</p>
-            </li>
-            <li>
-              <span className={styles.stepNo}>2</span>
-              <h3>We search the index</h3>
-              <p>The inverted index pulls only jobs that share a skill with you. Filters cut the pool further.</p>
-            </li>
-            <li>
-              <span className={styles.stepNo}>3</span>
-              <h3>See why you rank</h3>
-              <p>Each job gets five scores, combined with fixed weights. A heap keeps the best K; every card shows its reasons.</p>
-            </li>
+            {STEP_KEYS.map((step, index) => (
+              <li key={step}>
+                <span className={styles.stepNo}>{index + 1}</span>
+                <h3>{t(`how.${step}.title`)}</h3>
+                <p>{t(`how.${step}.text`)}</p>
+              </li>
+            ))}
           </ol>
         </div>
       </section>
 
       <section className={styles.band} aria-labelledby="engine-title">
         <div className="page">
-          <p className={styles.kicker}>Under the field</p>
+          <p className={styles.kicker}>{t("engine.kicker")}</p>
           <h2 id="engine-title" className={styles.bandTitle}>
-            Hand-written data structures, one job each.
+            {t("engine.title")}
           </h2>
           <ul className={styles.engine}>
-            {ENGINE.map(({ icon: Icon, name, text }) => (
-              <li key={name}>
+            {ENGINE.map(({ icon: Icon, key }) => (
+              <li key={key}>
                 <Icon size={22} aria-hidden="true" />
-                <h3>{name}</h3>
-                <p>{text}</p>
+                <h3>{t(`engine.${key}.name`)}</h3>
+                <p>{t(`engine.${key}.text`)}</p>
               </li>
             ))}
           </ul>
           <p className={styles.engineNote}>
-            Measured, not claimed: the <Link to="/insights">Insights page</Link> plots the optimised pipeline against a linear scan and full
-            sort on the same data.
+            <Trans t={t} i18nKey="engine.note" components={{ link: <Link to="/insights" /> }} />
           </p>
         </div>
       </section>
 
-      <section className={`${styles.band} ${styles.final}`} aria-labelledby="final-title">
+<section className={`${styles.band} ${styles.final}`} aria-labelledby="final-title">
         <div className="page">
-          <h2 id="final-title">Your skills are the query.</h2>
-          <p>About a minute to fill in. No account, no sign-up.</p>
+          <h2 id="final-title">{t("final.title")}</h2>
+          <p>{t("final.text")}</p>
           <Link to="/start" className="btn btn-ghost-dark btn-lg">
-            Start a search <ArrowRight size={18} aria-hidden="true" />
+            <span>{t("final.cta")}</span> <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
       </section>

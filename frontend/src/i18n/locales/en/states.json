@@ -6,7 +6,9 @@
     "hintPlain": "Add a skill or a target role to widen the search.",
     "clearFilters": "Clear filters"
   },
-  "error": { "hint": "Check that the API is running, then try again. Your profile is kept." },
+  "error": {
+    "hint": "Check that the API is running, then try again. Your profile is kept."
+  },
   "loading": "Loading results",
   "saved": {
     "kicker": "Saved jobs",
@@ -18,6 +20,9 @@
     "emptyText": "Use the bookmark button on any result card.",
     "cta": "Start a search"
   },
-  "notFound": { "title": "This page is not in the index", "text": "The link may be old, or mistyped.", "cta": "Back to the start" },
-  "insightsLoading": "Loading Insights"
+  "notFound": {
+    "title": "This page is not in the index",
+    "text": "The link may be old, or mistyped.",
+    "cta": "Back to the start"
+  }
 }

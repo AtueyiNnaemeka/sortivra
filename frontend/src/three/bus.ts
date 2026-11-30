@@ -2,7 +2,8 @@ import type { Timeline } from "./timeline";
 
 export type SceneMode = "landing" | "matching" | "hidden";
 
-export type CardSpec = { rank: number; title: string; company: string; score: number; matched: number };
+/** `matched` is the already-translated "N skills matched" line drawn on the card face. */
+export type CardSpec = { rank: number; title: string; company: string; score: number; matched: string };
 
 /**
  * Plain mutable state shared by the HTML pages and the WebGL scene. Pages write here; the scene

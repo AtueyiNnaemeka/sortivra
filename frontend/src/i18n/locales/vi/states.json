@@ -6,7 +6,9 @@
     "hintPlain": "Hãy thêm kỹ năng hoặc vị trí mong muốn để mở rộng tìm kiếm.",
     "clearFilters": "Xóa bộ lọc"
   },
-  "error": { "hint": "Hãy kiểm tra API đã chạy chưa, rồi thử lại. Hồ sơ của bạn vẫn được giữ." },
+  "error": {
+    "hint": "Hãy kiểm tra API đã chạy chưa, rồi thử lại. Hồ sơ của bạn vẫn được giữ."
+  },
   "loading": "Đang tải kết quả",
   "saved": {
     "kicker": "Việc làm đã lưu",
@@ -17,6 +19,9 @@
     "emptyText": "Dùng nút đánh dấu trên mỗi thẻ kết quả.",
     "cta": "Bắt đầu tìm việc"
   },
-  "notFound": { "title": "Không tìm thấy trang này trong chỉ mục", "text": "Liên kết có thể đã cũ hoặc bị gõ sai.", "cta": "Về trang đầu" },
-  "insightsLoading": "Đang tải trang Phân tích"
+  "notFound": {
+    "title": "Không tìm thấy trang này trong chỉ mục",
+    "text": "Liên kết có thể đã cũ hoặc bị gõ sai.",
+    "cta": "Về trang đầu"
+  }
 }

@@ -124,10 +124,11 @@ export const EMPTY_FILTERS: Filters = {
   salary_max: null,
 };
 
-export const WEIGHTS: { key: keyof Breakdown; label: string; weight: number; blurb: string }[] = [
-  { key: "skill", label: "Skills", weight: 0.45, blurb: "Share of the job's skills you already have." },
-  { key: "semantic", label: "Meaning", weight: 0.2, blurb: "How close your profile reads to the ad, using a multilingual embedding." },
-  { key: "experience", label: "Experience", weight: 0.15, blurb: "Your years against the years the ad asks for." },
-  { key: "role", label: "Role", weight: 0.1, blurb: "Overlap between your target roles and the job title." },
-  { key: "location", label: "Location", weight: 0.1, blurb: "Whether the city and work mode suit you." },
+/** Weights from config/scoring_v1.json. Labels and descriptions live in the locale files (common:components.*). */
+export const WEIGHTS: { key: keyof Breakdown; weight: number }[] = [
+  { key: "skill", weight: 0.45 },
+  { key: "semantic", weight: 0.2 },
+  { key: "experience", weight: 0.15 },
+  { key: "role", weight: 0.1 },
+  { key: "location", weight: 0.1 },
 ];

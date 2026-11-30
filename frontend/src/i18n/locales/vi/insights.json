@@ -2,12 +2,17 @@
   "kicker": "Phân tích",
   "title": "Tốc độ của bộ máy, được đo đạc thực tế.",
   "lede": "So sánh quy trình tối ưu (chỉ mục đảo ngược + heap giới hạn) với quy trình cơ sở (quét tuần tự + merge sort), dùng cùng cách chấm điểm, trên các lát dữ liệu lớn dần. Lấy trung vị của nhiều lần chạy.",
-  "empty": { "title": "Chưa có kết quả đo hiệu năng", "text": "Hãy chạy <code>make benchmarks</code> ở thư mục gốc của repository, rồi tải lại trang này.", "running": "Đang chạy đo hiệu năng", "runningText": "Trang này sẽ tự làm mới khi hoàn tất." },
+  "empty": {
+    "title": "Chưa có kết quả đo hiệu năng",
+    "text": "Hãy chạy <code>make benchmarks</code> ở thư mục gốc của repository, rồi tải lại trang này.",
+    "running": "Đang chạy đo hiệu năng",
+    "runningText": "Trang này sẽ tự làm mới khi hoàn tất."
+  },
   "tiles": {
     "speedup": "Mức tăng tốc với {{size}} việc làm",
     "perQuery": "{{fast}} so với {{slow}} mỗi truy vấn",
     "binary": "Tìm kiếm nhị phân với {{size}} việc làm",
-    "binarySub": "lần so sánh mỗi lượt tra cứu, trên {{count}} khóa đã sắp xếp"
+    "binarySub": "lần so sánh mỗi lượt tra cứu, trên {{keys}} khóa đã sắp xếp"
   },
   "correctness": {
     "pass": "Tất cả kiểm tra tính đúng đắn đều đạt",
@@ -31,7 +36,7 @@
     "sub": "Số lần so sánh khóa của mỗi phương pháp trên cùng tập đã chấm điểm. Càng ít càng tốt.",
     "sizes": "Kích thước dữ liệu",
     "aria": "Biểu đồ cột số lần so sánh với {{size}} việc làm. Xem toàn bộ giá trị ở bảng bên dưới.",
-    "comparisons": "{{count}} lần so sánh",
+    "comparisons": "{{value}} lần so sánh",
     "median": "trung vị {{value}}",
     "skipped": "Không chạy ở kích thước này: {{names}} (bậc hai, giới hạn 2.000 việc làm trong tập)."
   },
@@ -56,5 +61,10 @@
     "yes": "Có",
     "no": "Không"
   },
-  "env": { "title": "Môi trường", "run": "Thời điểm chạy", "seed": "Seed", "repetitions": "Số lần lặp" }
+  "env": {
+    "title": "Môi trường",
+    "run": "Thời điểm chạy",
+    "seed": "Seed",
+    "repetitions": "Số lần lặp"
+  }
 }

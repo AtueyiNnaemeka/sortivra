@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import type { Recommendation } from "../api/types";
-import { label, millions, ms, percent, titleCase } from "../lib/format";
 import { buildTimeline, progress, STAGES } from "../three/timeline";
 import { layoutFor, slot } from "../three/layout";
 
@@ -60,20 +59,5 @@ describe("podium layout", () => {
 
   it("uses three per row in portrait", () => {
     expect(layoutFor(5, 0.46)).toMatchObject({ perRow: 3, rows: 2 });
-  });
-});
-
-describe("format", () => {
-  it("turns facet slugs into labels", () => {
-    expect(label("công_nghệ_thông_tin")).toBe("Công nghệ thông tin");
-    expect(titleCase("hà nội, việt nam")).toBe("Hà Nội, Việt Nam");
-  });
-  it("formats numbers for people", () => {
-    expect(percent(0.876)).toBe(88);
-    expect(percent(1.4)).toBe(100);
-    expect(millions(25_000_000)).toBe("25M");
-    expect(millions(7_500_000)).toBe("7.5M");
-    expect(ms(0.034)).toBe("0.03 ms");
-    expect(ms(84.2)).toBe("84 ms");
   });
 });

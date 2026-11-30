@@ -2,12 +2,17 @@
   "kicker": "Insights",
   "title": "How fast the engine is, measured.",
   "lede": "The optimised pipeline (inverted index + bounded heap) against a baseline (linear scan + merge sort), with identical scoring, on growing slices of the dataset. Median of repeated runs.",
-  "empty": { "title": "No benchmark results yet", "text": "Run <code>make benchmarks</code> in the repository root, then reload this page.", "running": "A benchmark is running", "runningText": "This page refreshes by itself when it finishes." },
+  "empty": {
+    "title": "No benchmark results yet",
+    "text": "Run <code>make benchmarks</code> in the repository root, then reload this page.",
+    "running": "A benchmark is running",
+    "runningText": "This page refreshes by itself when it finishes."
+  },
   "tiles": {
     "speedup": "Speed-up at {{size}} jobs",
     "perQuery": "{{fast}} vs {{slow}} per query",
     "binary": "Binary search at {{size}} jobs",
-    "binarySub": "comparisons per lookup, over {{count}} sorted keys"
+    "binarySub": "comparisons per lookup, over {{keys}} sorted keys"
   },
   "correctness": {
     "pass": "All correctness checks passed",
@@ -32,7 +37,7 @@
     "sub": "Key comparisons each method makes on the same scored pool. Fewer is better.",
     "sizes": "Dataset size",
     "aria": "Bar chart of comparisons at {{size}} jobs. Full values in the table below.",
-    "comparisons": "{{count}} comparisons",
+    "comparisons": "{{value}} comparisons",
     "median": "median {{value}}",
     "skipped": "Not run at this size: {{names}} (quadratic, capped at 2,000 pooled jobs)."
   },
@@ -57,5 +62,10 @@
     "yes": "Yes",
     "no": "No"
   },
-  "env": { "title": "Environment", "run": "Run", "seed": "Seed", "repetitions": "Repetitions" }
+  "env": {
+    "title": "Environment",
+    "run": "Run",
+    "seed": "Seed",
+    "repetitions": "Repetitions"
+  }
 }

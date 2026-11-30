@@ -1,13 +1,16 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { ArrowRight, Pause, Pencil } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { ApiError, api } from "../api/client";
 import { fetchRecommendations, recommendationKey } from "../api/hooks";
 import type { Health, Recommendation, RecommendationRequest } from "../api/types";
 import { EmptyState, ErrorState } from "../components/States";
 import { StageProgress } from "../components/StageProgress";
-import { formatCount, ms, percent } from "../lib/format";
+import { errorMessage } from "../i18n/errors";
+import { useFormat } from "../i18n/useFormat";
+import { percent } from "../lib/format";
 import { hasSearchableDraft, loadDraft, loadFilters, profileOf } from "../state/profile";
 import { setSceneCards } from "../state/scene";
 import { bus } from "../three/bus";
@@ -19,10 +22,11 @@ const HOLD_MS = 4200;
 
 /** Reduced motion / no WebGL: the same Top-K on a still, stepped HTML podium. */
 function StaticPodium({ response }: { response: Recommendation }) {
+  const { t } = useTranslation("results");
   const top = response.results.slice(0, 5);
   const order = [3, 1, 0, 2, 4].filter((i) => i < top.length);
   return (
-    <ol className={styles.staticPodium} aria-label="Top matches">
+    <ol className={styles.staticPodium} aria-label={t("matching.podiumAria")}>
       {order.map((i) => {
         const r = top[i];
         return (
@@ -41,6 +45,8 @@ function StaticPodium({ response }: { response: Recommendation }) {
 }
 
 export function Matching() {
+  const { t } = useTranslation(["results", "common", "states"]);
+  const format = useFormat();
   const navigate = useNavigate();
   const client = useQueryClient();
   const [tier] = useTier();
@@ -105,7 +111,7 @@ export function Matching() {
       title: r.title,
       company: r.company ?? r.location ?? "",
       score: r.total_score,
-      matched: r.matched_skills.length,
+      matched: t("matching.skillsMatched", { count: r.matched_skills.length }),
     }));
     if (!animated) {
       setDone(STAGES.length);
@@ -122,7 +128,7 @@ export function Matching() {
     );
     timers.push(window.setTimeout(() => setSettled(true), timeline.settled - performance.now()));
     return () => timers.forEach(window.clearTimeout);
-  }, [response, jobsIndexed, tier]);
+  }, [response, jobsIndexed, tier, t]);
 
   // after the podium settles, continue to the full results unless the presenter holds the view
   useEffect(() => {
@@ -137,67 +143,82 @@ export function Matching() {
   const total = jobsIndexed ?? null;
   const summary = response
     ? done >= 2
-      ? `${formatCount(response.pool_size)} of ${total != null ? formatCount(total) : "the"} jobs share something with you.`
-      : "Reading the index…"
+      ? total != null
+        ? t("matching.pool", { pool: format.count(response.pool_size), total: format.count(total) })
+        : t("matching.poolUnknown", { pool: format.count(response.pool_size) })
+      : t("matching.reading")
     : total != null
-      ? `Searching ${formatCount(total)} jobs…`
-      : "Searching the index…";
+      ? t("matching.searching", { total: format.count(total) })
+      : t("matching.searchingUnknown");
 
   return (
     <div className={styles.matching} data-tier={tier}>
       <section className={styles.panel} aria-labelledby="matching-title">
-        <p className={styles.kicker}>Matching</p>
-        <h1 id="matching-title">{settled && response ? `Your top ${Math.min(response.returned, 10)}` : "Narrowing the field"}</h1>
+        <p className={styles.kicker}>{t("matching.kicker")}</p>
+        <h1 id="matching-title">{settled && response ? t("matching.done", { count: Math.min(response.returned, 10) }) : t("matching.working")}</h1>
         <p className={styles.summary} aria-live="polite">
           {summary}
         </p>
         {!error && <StageProgress done={done} timings={timings} />}
         {error && (
           <div className={styles.errorBox}>
-            <ErrorState message={error.message} onRetry={() => setAttempt((n) => n + 1)} extra={<Link to="/start" className="btn btn-secondary">Edit profile</Link>} />
+            <ErrorState
+              message={errorMessage(error)}
+              onRetry={() => setAttempt((n) => n + 1)}
+              extra={
+                <Link to="/start" className="btn btn-secondary">
+                  {t("common:actions.editProfile")}
+                </Link>
+              }
+            />
           </div>
         )}
         {response && settled && response.returned === 0 && (
           <div className={styles.errorBox}>
             <EmptyState
-              title="No jobs matched your skills yet"
+              title={t("states:empty.title")}
               action={
                 <Link to="/start" className="btn">
-                  Edit profile
+                  {t("common:actions.editProfile")}
                 </Link>
               }
             >
-              Try adding a skill or a target role, or removing a filter.
+              {t("states:empty.hint")}
             </EmptyState>
           </div>
         )}
         {response && response.returned > 0 && (
           <>
             <p className={styles.server} aria-live="polite">
-              {settled
-                ? `Ranked ${formatCount(response.returned)} in ${ms(response.timings_ms.total)} on the server.${response.returned < draft.k ? ` Only ${response.returned} jobs matched.` : ""}`
-                : " "}
+              {settled ? (
+                <>
+                  <span>{t("matching.serverTime", { count: response.returned, ms: format.ms(response.timings_ms.total) })}</span>{" "}
+                  {response.returned < draft.k && <span>{t("matching.onlyMatched", { count: response.returned })}</span>}
+                </>
+              ) : (
+                "\u00a0"
+              )}
             </p>
             <div className={styles.actions}>
               <Link to="/results" className="btn btn-accent">
-                See all {response.returned} results <ArrowRight size={18} aria-hidden="true" />
+                <span>{t("matching.seeAll", { count: response.returned })}</span> <ArrowRight size={18} aria-hidden="true" />
               </Link>
               {settled && !held && (
                 <button type="button" className="btn btn-ghost-dark" onClick={() => setHeld(true)}>
-                  <Pause size={16} aria-hidden="true" /> Stay on this view
+                  <Pause size={16} aria-hidden="true" /> <span>{t("matching.stay")}</span>
                 </button>
               )}
               <Link to="/start" className="btn btn-ghost-dark">
-                <Pencil size={16} aria-hidden="true" /> Edit profile
+                <Pencil size={16} aria-hidden="true" /> <span>{t("common:actions.editProfile")}</span>
               </Link>
             </div>
-            {settled && !held && <p className={styles.auto}>Opening your results in a moment…</p>}
+            {settled && !held && <p className={styles.auto}>{t("matching.opening")}</p>}
           </>
         )}
       </section>
       {tier === "static" && response && response.returned > 0 && <StaticPodium response={response} />}
       {response && response.returned > 10 && tier !== "static" && settled && (
-        <p className={styles.note}>The podium shows the top 10; all {response.returned} are on the results page.</p>
+        <p className={styles.note}>{t("matching.podiumNote", { count: response.returned })}</p>
       )}
     </div>
   );

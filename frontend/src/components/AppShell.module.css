@@ -51,6 +51,12 @@
   font-size: 21px;
   letter-spacing: -0.03em;
 }
+.lang {
+  display: flex;
+}
+.mobileLang {
+  padding: 8px 12px 0;
+}
 .nav {
   margin-left: auto;
   display: flex;
@@ -111,7 +117,8 @@
 }
 @media (max-width: 760px) {
   .nav,
-  .bar .start {
+  .bar .start,
+  .lang {
     display: none;
   }
   .menuButton {

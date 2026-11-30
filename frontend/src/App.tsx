@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Route, Routes, useLocation, useNavigate, useParams, useSearchParams, type Location } from "react-router-dom";
 import { AppShell } from "./components/AppShell";
 import { JobDrawer } from "./components/JobDrawer";
@@ -12,15 +13,6 @@ import type { SceneMode } from "./three/bus";
 import { SceneHost } from "./three/SceneHost";
 
 const Insights = lazy(() => import("./pages/Insights").then((m) => ({ default: m.Insights })));
-
-const TITLES: Record<string, string> = {
-  "/": "Sortivra · The Living Index",
-  "/start": "Build your profile · Sortivra",
-  "/matching": "Matching · Sortivra",
-  "/insights": "Insights · Sortivra",
-  "/how-it-works": "How it works · Sortivra",
-  "/saved": "Saved jobs · Sortivra",
-};
 
 function JobRoute({ overlay }: { overlay: boolean }) {
   const { jobId } = useParams();
@@ -42,8 +34,23 @@ export function App() {
     document.body.dataset.immersive = String(mode !== "hidden");
   }, [mode]);
 
+  const { t, i18n } = useTranslation();
   useEffect(() => {
-    if (TITLES[page.pathname]) document.title = TITLES[page.pathname];
+    // /results sets its own title (it includes the count); everything else is static per route
+    const titles: Record<string, string> = {
+      "/": t("titles.home"),
+      "/start": t("titles.start"),
+      "/matching": t("titles.matching"),
+      "/insights": t("titles.insights"),
+      "/how-it-works": t("titles.howItWorks"),
+      "/saved": t("titles.saved"),
+    };
+    if (titles[page.pathname]) document.title = titles[page.pathname];
+    else if (page.pathname.startsWith("/jobs/")) document.title = t("titles.job");
+    else if (page.pathname !== "/results") document.title = t("titles.notFound");
+  }, [page.pathname, t, i18n.language]);
+
+  useEffect(() => {
     if (!background) window.scrollTo(0, 0);
   }, [page.pathname, background]);
 
@@ -51,6 +58,7 @@ export function App() {
     <>
       <SceneHost mode={mode} cards={cards} />
       <AppShell immersive={mode !== "hidden"}>
+        <Suspense fallback={<div className="page skeleton" style={{ height: 480, marginTop: 32 }} aria-busy="true" />}>
         <Routes location={page}>
           <Route path="/" element={<Landing />} />
           <Route path="/start" element={<Start />} />
@@ -60,15 +68,14 @@ export function App() {
           <Route
             path="/insights"
             element={
-              <Suspense fallback={<div className="page skeleton" style={{ height: 480, marginTop: 32 }} aria-busy="true" />}>
-                <Insights />
-              </Suspense>
+              <Insights />
             }
           />
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/saved" element={<Saved />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </AppShell>
       {background && (
         <Routes>

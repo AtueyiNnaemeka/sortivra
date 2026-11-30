@@ -1,8 +1,10 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import { percent } from "../lib/format";
 
 /** PRD 12.3: SVG ring, sage track, amber arc, number in the centre. */
 export function ScoreRing({ score, size = 64, onDark = false }: { score: number; size?: number; onDark?: boolean }) {
+  const { t } = useTranslation();
   const value = percent(score);
   const reduce = useReducedMotion();
   const stroke = Math.max(4, size * 0.1);
@@ -11,7 +13,7 @@ export function ScoreRing({ score, size = 64, onDark = false }: { score: number;
   return (
     <div
       role="img"
-      aria-label={`Match score ${value} percent`}
+      aria-label={t("score.aria", { value })}
       style={{ position: "relative", width: size, height: size, flex: "none" }}
     >
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">

@@ -1,6 +1,8 @@
 import { X } from "lucide-react";
 import { forwardRef, useId, useMemo, useState, type ClipboardEvent, type KeyboardEvent } from "react";
+import { useTranslation } from "react-i18next";
 import { useSuggest } from "../api/hooks";
+import { matchesFolded } from "../i18n/text";
 import styles from "./ChipInput.module.css";
 
 type Source = { kind: "skills" | "titles" } | { options: { value: string; label: string }[] };
@@ -24,6 +26,7 @@ export const ChipInput = forwardRef<HTMLInputElement, Props>(function ChipInput(
   { label, hint, error, placeholder, values, onChange, source, max = 60, display = (v) => v, allowFree = true },
   ref,
 ) {
+  const { t } = useTranslation(["start", "common"]);
   const id = useId();
   const [text, setText] = useState("");
   const [open, setOpen] = useState(false);
@@ -33,10 +36,9 @@ export const ChipInput = forwardRef<HTMLInputElement, Props>(function ChipInput(
   const options = useMemo(() => {
     const taken = new Set(values.map((v) => v.toLowerCase()));
     if ("options" in source) {
-      const q = text.trim().toLowerCase();
-      if (!q) return source.options.filter((o) => !taken.has(o.value.toLowerCase())).slice(0, 8);
+      // accent-insensitive: "ha noi" finds "Hà Nội" (matches the shown label or the original dataset value)
       return source.options
-        .filter((o) => !taken.has(o.value.toLowerCase()) && o.label.toLowerCase().includes(q))
+        .filter((o) => !taken.has(o.value.toLowerCase()) && (matchesFolded(o.label, text) || matchesFolded(o.value, text)))
         .slice(0, 8);
     }
     if (text.trim().length < 2) return [];
@@ -109,11 +111,11 @@ export const ChipInput = forwardRef<HTMLInputElement, Props>(function ChipInput(
       )}
       <div className={styles.box} data-invalid={Boolean(error)}>
         {values.length > 0 && (
-          <ul className={styles.chips} aria-label={`${label}: ${values.length} added`}>
+          <ul className={styles.chips} aria-label={t("chipInput.added", { label, count: values.length })} translate={"kind" in source && source.kind === "skills" ? "no" : undefined}>
             {values.map((value) => (
               <li key={value} className="chip chip-matched">
                 {display(value)}
-                <button type="button" aria-label={`Remove ${display(value)}`} onClick={() => onChange(values.filter((v) => v !== value))}>
+                <button type="button" aria-label={t("common:actions.remove", { name: display(value) })} onClick={() => onChange(values.filter((v) => v !== value))}>
                   <X size={14} aria-hidden="true" />
                 </button>
               </li>
@@ -133,7 +135,7 @@ export const ChipInput = forwardRef<HTMLInputElement, Props>(function ChipInput(
             aria-describedby={[hint ? hintId : "", error ? errorId : ""].filter(Boolean).join(" ") || undefined}
             aria-invalid={Boolean(error)}
             autoComplete="off"
-            placeholder={values.length >= max ? `Maximum of ${max} reached` : placeholder}
+            placeholder={values.length >= max ? t("chipInput.max", { max }) : placeholder}
             disabled={values.length >= max}
             value={text}
             onChange={(event) => {
@@ -147,7 +149,7 @@ export const ChipInput = forwardRef<HTMLInputElement, Props>(function ChipInput(
             onPaste={onPaste}
           />
           {showList && (
-            <ul id={listId} role="listbox" className={styles.list} aria-label={`${label} suggestions`}>
+            <ul id={listId} role="listbox" className={styles.list} aria-label={t("chipInput.suggestions", { label })}>
               {options.map((option, index) => (
                 <li
                   key={option.value}

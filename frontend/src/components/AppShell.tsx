@@ -1,14 +1,20 @@
 import { Menu, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { API_BASE } from "../api/client";
 import { useHealth } from "../api/hooks";
 import { useSavedJobs } from "../state/profile";
 import styles from "./AppShell.module.css";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
+const BRAND = "Sortivra";
+
+/** The brand is never translated: translate="no" keeps page translators from touching it. */
 export function Wordmark() {
+  const { t } = useTranslation();
   return (
-    <Link to="/" className={styles.wordmark} aria-label="Sortivra home">
+    <Link to="/" className={styles.wordmark} aria-label={t("nav.home")} translate="no">
       <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
         <circle cx="9" cy="10" r="2.6" fill="#9DC88D" />
         <circle cx="20" cy="8" r="1.8" fill="#9DC88D" />
@@ -16,22 +22,24 @@ export function Wordmark() {
         <circle cx="12" cy="22" r="2.1" fill="#9DC88D" />
         <circle cx="17" cy="15" r="1.4" fill="#FFFFFF" />
       </svg>
-      <span>Sortivra</span>
+      <span>{BRAND}</span>
     </Link>
   );
 }
 
 function Header({ overlay }: { overlay: boolean }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const saved = useSavedJobs();
   useEffect(() => setOpen(false), [location.pathname]);
   const links = (
     <>
-      <NavLink to="/how-it-works">How it works</NavLink>
-      <NavLink to="/insights">Insights</NavLink>
+      <NavLink to="/how-it-works">{t("nav.howItWorks")}</NavLink>
+      <NavLink to="/insights">{t("nav.insights")}</NavLink>
       <NavLink to="/saved">
-        Saved{saved.length > 0 && <span className={styles.count}>{saved.length}</span>}
+        <span>{t("nav.saved")}</span>
+        {saved.length > 0 && <span className={styles.count}>{saved.length}</span>}
       </NavLink>
     </>
   );
@@ -39,27 +47,33 @@ function Header({ overlay }: { overlay: boolean }) {
     <header className={styles.header} data-overlay={overlay}>
       <div className={styles.bar}>
         <Wordmark />
-        <nav className={styles.nav} aria-label="Main">
+        <nav className={styles.nav} aria-label={t("nav.main")}>
           {links}
         </nav>
+        <div className={styles.lang}>
+          <LanguageSwitcher />
+        </div>
         <Link to="/start" className={`btn btn-sm btn-ghost-dark ${styles.start}`}>
-          Start
+          {t("nav.start")}
         </Link>
         <button
           type="button"
           className={styles.menuButton}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
           onClick={() => setOpen((value) => !value)}
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
       {open && (
-        <nav id="mobile-menu" className={styles.mobileNav} aria-label="Main mobile">
+        <nav id="mobile-menu" className={styles.mobileNav} aria-label={t("nav.mainMobile")}>
           {links}
-          <Link to="/start">Start a search</Link>
+          <Link to="/start">{t("nav.startSearch")}</Link>
+          <div className={styles.mobileLang}>
+            <LanguageSwitcher align="left" />
+          </div>
         </nav>
       )}
     </header>
@@ -67,21 +81,23 @@ function Header({ overlay }: { overlay: boolean }) {
 }
 
 function HealthBanner() {
+  const { t } = useTranslation();
   const health = useHealth();
   if (!health.isError) return null;
   return (
     <div className={styles.banner} role="status">
       <span className={styles.pulse} aria-hidden="true" />
-      Search is starting up. Results will appear as soon as the API answers.
+      <span>{t("banner.startingUp")}</span>
     </div>
   );
 }
 
 export function AppShell({ children, immersive }: { children: ReactNode; immersive: boolean }) {
+  const { t } = useTranslation();
   return (
     <div className={styles.shell} data-immersive={immersive}>
       <a className="skip-link" href="#main">
-        Skip to content
+        {t("nav.skip")}
       </a>
       <Header overlay={immersive} />
       <HealthBanner />
@@ -94,18 +110,16 @@ export function AppShell({ children, immersive }: { children: ReactNode; immersi
 }
 
 export function Footer({ dark = false }: { dark?: boolean }) {
+  const { t } = useTranslation();
   return (
     <footer className={styles.footer} data-dark={dark}>
       <div className={`page ${styles.footerInner}`}>
         <Wordmark />
-        <p>
-          A COMP50065 class project. Job ads from the VietJobs dataset (MIT licence). Ranking runs on hand-written
-          data structures; nothing about you is stored unless you tick the consent box.
-        </p>
-        <nav aria-label="Footer">
-          <Link to="/how-it-works">How it works</Link>
-          <Link to="/insights">Insights</Link>
-          <a href={API_BASE.replace(/\/api\/v1\/?$/, "") + "/docs"}>API docs</a>
+        <p>{t("footer.blurb")}</p>
+        <nav aria-label={t("nav.footer")}>
+          <Link to="/how-it-works">{t("nav.howItWorks")}</Link>
+          <Link to="/insights">{t("nav.insights")}</Link>
+          <a href={API_BASE.replace(/\/api\/v1\/?$/, "") + "/docs"}>{t("footer.apiDocs")}</a>
         </nav>
       </div>
     </footer>

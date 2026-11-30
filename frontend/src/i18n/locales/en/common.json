@@ -11,7 +11,9 @@
     "notFound": "Page not found · Sortivra",
     "job": "Job details · Sortivra"
   },
-  "meta": { "description": "Sortivra ranks job ads by how well they match your skills, and shows you why." },
+  "meta": {
+    "description": "Sortivra ranks job ads by how well they match your skills, and shows you why."
+  },
   "nav": {
     "howItWorks": "How it works",
     "insights": "Insights",
@@ -27,11 +29,12 @@
     "closeMenu": "Close menu"
   },
   "language": {
-    "label": "Language",
     "menu": "Choose language",
     "current": "Language: {{name}}"
   },
-  "banner": { "startingUp": "Search is starting up. Results will appear as soon as the API answers." },
+  "banner": {
+    "startingUp": "Search is starting up. Results will appear as soon as the API answers."
+  },
   "footer": {
     "blurb": "A COMP50065 class project. Job ads from the VietJobs dataset (MIT licence). Ranking runs on hand-written data structures; nothing about you is stored unless you tick the consent box.",
     "apiDocs": "API docs"
@@ -40,7 +43,6 @@
     "tryAgain": "Try again",
     "back": "Back",
     "next": "Next",
-    "close": "Close",
     "editProfile": "Edit profile",
     "clearAll": "Clear all",
     "showAll": "Show all {{count}}",
@@ -49,8 +51,13 @@
     "save": "Save {{title}}",
     "unsave": "Remove {{title}} from saved jobs"
   },
-  "state": { "on": "On", "off": "Off" },
-  "score": { "aria": "Match score {{value}} percent" },
+  "state": {
+    "on": "On",
+    "off": "Off"
+  },
+  "score": {
+    "aria": "Match score {{value}} percent"
+  },
   "jobCard": {
     "rank": "Rank {{rank}}",
     "companyMissing": "Company not named in the ad",
@@ -61,13 +68,36 @@
     "skills": "Skills"
   },
   "originalAd": "Original ad in {{language}}",
-  "langName": { "en": "English", "vi": "Vietnamese" },
-  "units": { "msValue": "{{value}} ms" },
+  "langName": {
+    "en": "English",
+    "vi": "Vietnamese"
+  },
   "components": {
-    "skill": { "label": "Skills", "blurb": "Share of the job's skills you already have." },
-    "semantic": { "label": "Meaning", "blurb": "How close your profile reads to the ad, using a multilingual embedding." },
-    "experience": { "label": "Experience", "blurb": "Your years against the years the ad asks for." },
-    "role": { "label": "Role", "blurb": "Overlap between your target roles and the job title." },
-    "location": { "label": "Location", "blurb": "Whether the city and work mode suit you." }
+    "skill": {
+      "label": "Skills",
+      "blurb": "Share of the job's skills you already have."
+    },
+    "semantic": {
+      "label": "Meaning",
+      "blurb": "How close your profile reads to the ad, using a multilingual embedding."
+    },
+    "experience": {
+      "label": "Experience",
+      "blurb": "Your years against the years the ad asks for."
+    },
+    "role": {
+      "label": "Role",
+      "blurb": "Overlap between your target roles and the job title."
+    },
+    "location": {
+      "label": "Location",
+      "blurb": "Whether the city and work mode suit you."
+    }
+  },
+  "salary": {
+    "range": "{{min}}–{{max}}M VND",
+    "single": "{{value}}M VND",
+    "from": "From {{value}}M VND",
+    "upTo": "Up to {{value}}M VND"
   }
 }

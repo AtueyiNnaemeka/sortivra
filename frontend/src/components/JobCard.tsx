@@ -1,43 +1,48 @@
 import { Bookmark, BookmarkCheck, Briefcase, MapPin, Wallet } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 import type { Result } from "../api/types";
-import { salaryText, titleCase } from "../lib/format";
+import { useFormat } from "../i18n/useFormat";
+import { detectLang } from "../i18n/text";
 import { toggleSaved, useSavedJobs } from "../state/profile";
 import styles from "./JobCard.module.css";
 import { ScoreRing } from "./ScoreRing";
 
+/** Skill tokens come from the backend as canonical names (python, sql…). They are never translated. */
 export function SkillChips({ matched, missing, limit = 4 }: { matched: string[]; missing: string[]; limit?: number }) {
+  const { t } = useTranslation();
   // show `limit` chips in total, keeping at least one missing skill visible when there is one
   const shownMatched = matched.slice(0, missing.length ? limit - 1 : limit);
   const shownMissing = missing.slice(0, limit - shownMatched.length);
   const hidden = matched.length + missing.length - shownMatched.length - shownMissing.length;
   return (
-    <ul className={styles.chips} aria-label="Skills">
+    <ul className={styles.chips} aria-label={t("jobCard.skills")}>
       {shownMatched.map((skill) => (
-        <li key={`m-${skill}`} className="chip chip-matched">
-          <span className="visually-hidden">Matched: </span>
-          {skill}
+        <li key={`m-${skill}`} className="chip chip-matched" translate="no">
+          <span className="visually-hidden" translate="yes">{t("jobCard.matched")}</span>
+          <span>{skill}</span>
         </li>
       ))}
       {shownMissing.map((skill) => (
-        <li key={`x-${skill}`} className="chip chip-missing">
-          <span className="visually-hidden">Missing: </span>
-          {skill}
+        <li key={`x-${skill}`} className="chip chip-missing" translate="no">
+          <span className="visually-hidden" translate="yes">{t("jobCard.missing")}</span>
+          <span>{skill}</span>
         </li>
       ))}
-      {hidden > 0 && <li className="chip chip-more">+{hidden}</li>}
+      {hidden > 0 && <li className="chip chip-more">{t("jobCard.more", { count: hidden })}</li>}
     </ul>
   );
 }
 
 export function SaveButton({ job }: { job: Pick<Result, "job_id" | "title" | "company" | "location" | "salary"> }) {
+  const { t } = useTranslation();
   const saved = useSavedJobs().some((item) => item.job_id === job.job_id);
   return (
     <button
       type="button"
       className="icon-btn"
       aria-pressed={saved}
-      aria-label={saved ? `Remove ${job.title} from saved jobs` : `Save ${job.title}`}
+      aria-label={saved ? t("actions.unsave", { title: job.title }) : t("actions.save", { title: job.title })}
       onClick={(event) => {
         event.preventDefault();
         event.stopPropagation();
@@ -49,12 +54,18 @@ export function SaveButton({ job }: { job: Pick<Result, "job_id" | "title" | "co
   );
 }
 
-/** PRD 12.3 JobCard: rank, title, company, location, salary, score ring, matched/missing chips (4 then +N), save. */
+/**
+ * PRD 12.3 JobCard: rank, title, company, location, salary, score ring, matched/missing chips (4 then +N), save.
+ * The dataset has no company for any job, so the line is omitted instead of repeating "company not named" on every card;
+ * the job detail states it once.
+ */
 export function JobCard({ result, runId, index = 0 }: { result: Result; runId: string; index?: number }) {
+  const { t } = useTranslation();
+  const format = useFormat();
   const location = useLocation();
   return (
     <article className={`card ${styles.card}`} style={{ animationDelay: `${Math.min(index, 10) * 40}ms` }}>
-      <span className={styles.rank} aria-label={`Rank ${result.rank}`}>
+      <span className={styles.rank} aria-label={t("jobCard.rank", { rank: result.rank })}>
         #{result.rank}
       </span>
       <div className={styles.body}>
@@ -63,23 +74,24 @@ export function JobCard({ result, runId, index = 0 }: { result: Result; runId: s
             to={`/jobs/${encodeURIComponent(result.job_id)}?run=${runId}`}
             state={{ background: location }}
             className={styles.link}
+            lang={detectLang(result.title)}
           >
             {result.title}
           </Link>
         </h3>
-        <p className={styles.company}>{result.company ?? "Company not named in the ad"}</p>
+        {result.company && <p className={styles.company}>{result.company}</p>}
         <ul className={styles.meta}>
           {result.location && (
             <li>
-              <MapPin size={15} aria-hidden="true" /> {titleCase(result.location)}
+              <MapPin size={15} aria-hidden="true" /> <span>{format.label("location", result.location)}</span>
             </li>
           )}
           <li>
-            <Wallet size={15} aria-hidden="true" /> {salaryText(result.salary)}
+            <Wallet size={15} aria-hidden="true" /> <span>{format.salary(result.salary)}</span>
           </li>
           {result.employment_type && (
             <li>
-              <Briefcase size={15} aria-hidden="true" /> {result.employment_type}
+              <Briefcase size={15} aria-hidden="true" /> <span>{format.label("employment_type", result.employment_type)}</span>
             </li>
           )}
         </ul>
