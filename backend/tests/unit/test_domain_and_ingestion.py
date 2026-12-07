@@ -158,3 +158,19 @@ def test_prepare_schema_adds_missing_columns_to_an_old_database(tmp_path):
     assert "summary" in columns  # only nullable columns are added; NOT NULL ones need a real migration
     with engine.connect() as connection:
         assert connection.execute(text("SELECT profile_version FROM candidate_profiles")).scalar() == 3
+
+
+def test_cities_of_cleans_scraped_location_noise():
+    from sortivra.domain.locations import cities_of
+
+    assert cities_of("hà nội, Việt Nam") == ["hà nội"]
+    # the last part is not always the country
+    assert cities_of("['hà nội', 'hồ chí minh']") == ["hà nội", "hồ chí minh"]
+    assert cities_of("thủ đức - tp hcm") == ["hồ chí minh"]
+    assert cities_of("tp.hcm") == cities_of("thành phố hồ chí minh") == cities_of("Sài Gòn") == ["hồ chí minh"]
+    assert cities_of("hà nội/hồ chí minh") == cities_of("hà nội & hồ chí minh") == ["hà nội", "hồ chí minh"]
+    assert cities_of("'hoà bình']") == cities_of("hòa bình") == ["hòa bình"]
+    assert cities_of("bắc ninh: lô 5") == ["bắc ninh"]
+    assert cities_of("quận 7") == ["quận 7"]
+    assert cities_of("176/1 -176/3") == [] and cities_of("'kcn tân quang") == [] and cities_of(None) == []
+    assert cities_of("hà nội, hà nội, Việt Nam") == ["hà nội"]

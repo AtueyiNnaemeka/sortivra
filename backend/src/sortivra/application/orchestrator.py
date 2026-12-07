@@ -13,6 +13,7 @@ from sortivra.application.cache import ProfileEmbeddingCache
 from sortivra.application.explain import explain
 from sortivra.application.scoring import ScoreComponents, features_for, score, tokens
 from sortivra.domain.levels import is_entry_level
+from sortivra.domain.locations import cities_of
 from sortivra.domain.models import CandidateProfile, Filters, Job
 from sortivra.domain.skills import LearnableSkills
 from sortivra.dsa.avl_tree import AVLTree
@@ -23,12 +24,6 @@ from sortivra.dsa.inverted_index import InvertedIndex
 from sortivra.dsa.top_k_heap import TopKHeap
 
 FACETS = ("category", "location", "work_mode", "employment_type")
-
-
-def cities_of(location: str | None) -> list[str]:
-    """Split "hà nội, hồ chí minh, Việt Nam" into city facet values in O(n) time and space."""
-    parts = [part.strip() for part in (location or "").split(",") if part.strip()]
-    return parts[:-1] if len(parts) > 1 else parts
 
 
 @dataclass
