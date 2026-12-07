@@ -1,0 +1,20 @@
+ALEX TAYLOR
+Graduate Data Analyst | Manchester, UK | alex.taylor@example.com
+
+PROFILE
+Recent BSc Computer Science graduate (2026) looking for a first data analyst or junior data role.
+Comfortable turning messy spreadsheets into clear reports and dashboards.
+
+EDUCATION
+BSc (Hons) Computer Science, University of Manchester, 2023-2026, 2:1
+Final-year project: dashboard of city bike usage built with Python, pandas and Power BI.
+
+SKILLS
+Python, SQL, Excel, Power BI, pandas, Git, statistics, data visualisation
+
+EXPERIENCE
+Data intern, local council (summer 2025, 3 months): cleaned survey data in Excel and SQL, built weekly reports.
+Student ambassador (2024-2026): presented to groups of 30+ visitors.
+
+LANGUAGES
+English (native), French (basic)
