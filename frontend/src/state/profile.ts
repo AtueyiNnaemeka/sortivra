@@ -62,7 +62,8 @@ export function profileOf(draft: Draft): Profile {
 
 let memoryFilters: Filters | null = null;
 export function loadFilters(): Filters {
-  return memoryFilters ?? (memoryFilters = read(() => sessionStorage, FILTERS_KEY, EMPTY_FILTERS));
+  // spread over EMPTY_FILTERS so filters saved before a new field existed (e.g. entry_level) stay complete
+  return memoryFilters ?? (memoryFilters = { ...EMPTY_FILTERS, ...read(() => sessionStorage, FILTERS_KEY, EMPTY_FILTERS) });
 }
 export function saveFilters(filters: Filters) {
   memoryFilters = filters;

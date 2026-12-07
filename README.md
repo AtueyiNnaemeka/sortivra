@@ -159,6 +159,12 @@ Only five colours are used (`#164A41 #4D774E #9DC88D #F1B24A #FFFFFF`, tints via
   the three.js chunk (~250 KB gzip) loads lazily and never blocks the first paint.
 - The canvas is `aria-hidden`; everything it shows is also in the HTML (stage list, live summary, results).
 
+## For fresh graduates
+
+- **Open to graduates only** (first filter): internships, fresher/junior roles and ads asking for at most one year. Matching cards carry a badge.
+- **What to learn next** (above the results): the skills you lack, ranked by how many of your matching jobs ask for them, and how many
+  ads each one would turn into a full skill match. Personality traits listed as "skills" in the ads are left out (`backend/config/not_learnable.json`).
+
 ## Language: English and Vietnamese
 
 A language switcher ("EN ▾" / "VI ▾") sits in the header (and the mobile menu). The choice is stored in the browser and can be forced

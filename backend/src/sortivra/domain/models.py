@@ -47,3 +47,4 @@ class Filters:
     employment_type: frozenset[str] = field(default_factory=frozenset)
     salary_min: float | None = None
     salary_max: float | None = None
+    entry_level: bool = False

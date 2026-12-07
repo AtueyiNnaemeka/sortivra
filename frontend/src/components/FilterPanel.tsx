@@ -116,15 +116,19 @@ export function FilterPanel({ filters, onChange }: { filters: Filters; onChange:
     filters.salary_min != null && filters.salary_max != null
       ? t("common:salary.range", { min: format.millions(filters.salary_min), max: format.millions(filters.salary_max) })
       : (format.bound(filters.salary_min, "min") ?? format.bound(filters.salary_max, "max"));
-  const active: { key: ListKey | "salary"; value: string; text: string }[] = [
+  const active: { key: ListKey | "salary" | "entry_level"; value: string; text: string }[] = [
+    ...(filters.entry_level ? [{ key: "entry_level" as const, value: "entry", text: t("graduate.chip") }] : []),
     ...filters.category.map((value) => ({ key: "category" as const, value, text: format.label("category", value) })),
     ...filters.location.map((value) => ({ key: "location" as const, value, text: format.label("location", value) })),
     ...filters.work_mode.map((value) => ({ key: "work_mode" as const, value, text: format.label("work_mode", value) })),
     ...filters.employment_type.map((value) => ({ key: "employment_type" as const, value, text: format.label("employment_type", value) })),
     ...(salaryChip ? [{ key: "salary" as const, value: "salary", text: salaryChip }] : []),
   ];
-  const remove = (item: (typeof active)[number]) =>
-    item.key === "salary" ? onChange({ ...filters, salary_min: null, salary_max: null }) : toggle(item.key, item.value);
+  const remove = (item: (typeof active)[number]) => {
+    if (item.key === "salary") onChange({ ...filters, salary_min: null, salary_max: null });
+    else if (item.key === "entry_level") onChange({ ...filters, entry_level: false });
+    else toggle(item.key, item.value);
+  };
 
   const data = meta.data;
   const workModes = WORK_MODES.map((mode) => ({
@@ -169,6 +173,14 @@ export function FilterPanel({ filters, onChange }: { filters: Filters; onChange:
         {meta.isError && <p className="field-hint">{t("loadError")}</p>}
         {data && (
           <>
+            <label className={styles.graduate}>
+              <input type="checkbox" checked={filters.entry_level} onChange={(event) => onChange({ ...filters, entry_level: event.target.checked })} />
+              <span>
+                <span className={styles.graduateLabel}>{t("graduate.label")}</span>
+                {data.entry_level_jobs != null && <span className={styles.optionCount}> {format.count(data.entry_level_jobs)}</span>}
+                <span className={`field-hint ${styles.graduateHint}`}>{t("graduate.hint")}</span>
+              </span>
+            </label>
             <FacetGroup title={t("groups.category")} facets={data.categories} selected={filters.category} onToggle={(v) => toggle("category", v)} kind="category" />
             <FacetGroup title={t("groups.location")} facets={data.locations} selected={filters.location} onToggle={(v) => toggle("location", v)} kind="location" searchable />
             <FacetGroup title={t("groups.workMode")} facets={workModes} selected={filters.work_mode} onToggle={(v) => toggle("work_mode", v)} kind="work_mode" />

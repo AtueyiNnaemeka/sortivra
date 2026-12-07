@@ -106,3 +106,16 @@
     font-size: 15px;
   }
 }
+
+.graduate {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--amber-tint);
+  color: var(--color-forest);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.4;
+}

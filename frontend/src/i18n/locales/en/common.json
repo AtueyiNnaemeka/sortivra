@@ -65,7 +65,8 @@
     "matched": "Matched:",
     "missing": "Missing:",
     "more": "+{{count}}",
-    "skills": "Skills"
+    "skills": "Skills",
+    "graduate": "Open to graduates"
   },
   "originalAd": "Original ad in {{language}}",
   "langName": {

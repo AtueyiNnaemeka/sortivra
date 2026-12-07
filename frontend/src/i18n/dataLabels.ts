@@ -5,7 +5,7 @@ import type { Lang } from "./index";
  * Display labels for dataset values. The API keeps receiving the ORIGINAL value; only what is shown changes.
  * Keys are normalised (NFC, trimmed, lowercase, quotes/brackets stripped, underscores to spaces).
  */
-export type LabelKind = "employment_type" | "work_mode" | "category" | "location";
+export type LabelKind = "employment_type" | "work_mode" | "category" | "location" | "skill";
 type Pair = { en: string; vi: string };
 
 export function normalise(raw: string): string {
@@ -82,11 +82,75 @@ const LOCATION: Record<string, Pair> = {
   "berlin": same("Berlin"),
 };
 
+/** Frequent Vietnamese skill names in the dataset. Unlisted skills (mostly tool names: python, autocad) show as written. */
+const SKILL: Record<string, Pair> = {
+  "tiếng anh": { en: "English", vi: "tiếng anh" },
+  "tiếng trung": { en: "Chinese", vi: "tiếng trung" },
+  "tiếng nhật": { en: "Japanese", vi: "tiếng nhật" },
+  "tiếng hàn": { en: "Korean", vi: "tiếng hàn" },
+  "tiếng pháp": { en: "French", vi: "tiếng pháp" },
+  "tiếng đức": { en: "German", vi: "tiếng đức" },
+  "tư duy logic": { en: "logical thinking", vi: "tư duy logic" },
+  "tin học văn phòng": { en: "office software (Word, Excel)", vi: "tin học văn phòng" },
+  "thành thạo tin học văn phòng": { en: "office software (Word, Excel)", vi: "thành thạo tin học văn phòng" },
+  "vi tính văn phòng": { en: "office software (Word, Excel)", vi: "vi tính văn phòng" },
+  "kỹ năng tin học văn phòng": { en: "office software (Word, Excel)", vi: "kỹ năng tin học văn phòng" },
+  "tin học văn phòng (word, excel, powerpoint)": { en: "office software (Word, Excel, PowerPoint)", vi: "tin học văn phòng (word, excel, powerpoint)" },
+  "phần mềm kế toán": { en: "accounting software", vi: "phần mềm kế toán" },
+  "phần mềm kế toán misa": { en: "MISA accounting software", vi: "phần mềm kế toán misa" },
+  "sử dụng phần mềm kế toán": { en: "accounting software", vi: "sử dụng phần mềm kế toán" },
+  "kế toán tổng hợp": { en: "general accounting", vi: "kế toán tổng hợp" },
+  "kỹ năng đàm phán": { en: "negotiation", vi: "kỹ năng đàm phán" },
+  "đàm phán": { en: "negotiation", vi: "đàm phán" },
+  "thương lượng": { en: "negotiation", vi: "thương lượng" },
+  "kỹ năng thuyết phục": { en: "persuasion", vi: "kỹ năng thuyết phục" },
+  "thuyết phục": { en: "persuasion", vi: "thuyết phục" },
+  "thuyết phục khách hàng": { en: "persuading customers", vi: "thuyết phục khách hàng" },
+  "kỹ năng thuyết trình": { en: "presentation skills", vi: "kỹ năng thuyết trình" },
+  "thuyết trình": { en: "presentation skills", vi: "thuyết trình" },
+  "kỹ năng trình bày": { en: "presentation skills", vi: "kỹ năng trình bày" },
+  "kỹ năng lập kế hoạch": { en: "planning", vi: "kỹ năng lập kế hoạch" },
+  "lập kế hoạch": { en: "planning", vi: "lập kế hoạch" },
+  "quản lý thời gian": { en: "time management", vi: "quản lý thời gian" },
+  "kỹ năng quản lý thời gian": { en: "time management", vi: "kỹ năng quản lý thời gian" },
+  "quản lý thời gian hiệu quả": { en: "time management", vi: "quản lý thời gian hiệu quả" },
+  "phân tích dữ liệu": { en: "data analysis", vi: "phân tích dữ liệu" },
+  "kỹ năng phân tích số liệu": { en: "data analysis", vi: "kỹ năng phân tích số liệu" },
+  "kỹ năng phân tích": { en: "analytical skills", vi: "kỹ năng phân tích" },
+  "khả năng phân tích": { en: "analytical skills", vi: "khả năng phân tích" },
+  "phân tích thị trường": { en: "market analysis", vi: "phân tích thị trường" },
+  "kỹ năng bán hàng": { en: "sales skills", vi: "kỹ năng bán hàng" },
+  "kỹ năng lãnh đạo": { en: "leadership", vi: "kỹ năng lãnh đạo" },
+  "kỹ năng tổ chức": { en: "organisation skills", vi: "kỹ năng tổ chức" },
+  "tổ chức công việc": { en: "organising work", vi: "tổ chức công việc" },
+  "sắp xếp công việc": { en: "organising work", vi: "sắp xếp công việc" },
+  "quản lý dự án": { en: "project management", vi: "quản lý dự án" },
+  "quản lý đội nhóm": { en: "team management", vi: "quản lý đội nhóm" },
+  "quản lý nhân sự": { en: "HR management", vi: "quản lý nhân sự" },
+  "kỹ năng quản lý": { en: "management skills", vi: "kỹ năng quản lý" },
+  "quản lý công việc": { en: "work management", vi: "quản lý công việc" },
+  "tư duy chiến lược": { en: "strategic thinking", vi: "tư duy chiến lược" },
+  "tư duy hệ thống": { en: "systems thinking", vi: "tư duy hệ thống" },
+  "chăm sóc khách hàng": { en: "customer care", vi: "chăm sóc khách hàng" },
+  "kỹ năng chăm sóc khách hàng": { en: "customer care", vi: "kỹ năng chăm sóc khách hàng" },
+  "kỹ năng tư vấn": { en: "consulting skills", vi: "kỹ năng tư vấn" },
+  "sáng tạo nội dung": { en: "content creation", vi: "sáng tạo nội dung" },
+  "kiểm soát chất lượng": { en: "quality control", vi: "kiểm soát chất lượng" },
+  "đọc hiểu bản vẽ kỹ thuật": { en: "reading technical drawings", vi: "đọc hiểu bản vẽ kỹ thuật" },
+  "đọc và hiểu bản vẽ kỹ thuật": { en: "reading technical drawings", vi: "đọc và hiểu bản vẽ kỹ thuật" },
+  "kỹ năng tổng hợp": { en: "synthesis skills", vi: "kỹ năng tổng hợp" },
+  "thành thạo excel": { en: "Excel", vi: "thành thạo excel" },
+  "sử dụng thành thạo excel": { en: "Excel", vi: "sử dụng thành thạo excel" },
+  "sử dụng thành thạo tin học văn phòng": { en: "office software (Word, Excel)", vi: "sử dụng thành thạo tin học văn phòng" },
+  "thành thạo vi tính văn phòng": { en: "office software (Word, Excel)", vi: "thành thạo vi tính văn phòng" },
+};
+
 const TABLES: Record<LabelKind, Record<string, Pair>> = {
   employment_type: EMPLOYMENT,
   work_mode: WORK_MODE,
   category: CATEGORY,
   location: LOCATION,
+  skill: SKILL,
 };
 
 const warned = new Set<string>();
@@ -104,6 +168,7 @@ function labelOne(kind: LabelKind, raw: string, lang: Lang): string {
   const key = normalise(raw);
   const hit = TABLES[kind][key];
   if (hit) return hit[lang];
+  if (kind === "skill") return raw.trim(); // thousands of tool names: showing them as written is correct, no warning
   if (kind === "location") {
     const district = /^quận (\d+)$/.exec(key);
     if (district) return lang === "en" ? `District ${district[1]}` : `Quận ${district[1]}`;

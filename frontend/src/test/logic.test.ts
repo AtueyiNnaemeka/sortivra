@@ -8,6 +8,7 @@ const response = (timings: Partial<Recommendation["timings_ms"]>, pool = 240): R
   scoring_version: "v1.0",
   index_version: "jobs-4990",
   pool_size: pool,
+  learn_next: [],
   returned: 10,
   timings_ms: { embed: 20, retrieve: 0.1, score: 10, topk: 0.03, assemble: 0.2, total: 30.3, ...timings },
   results: [],

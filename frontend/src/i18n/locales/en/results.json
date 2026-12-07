@@ -53,5 +53,15 @@
       "label": "Ranking the best",
       "detail": "bounded min-heap Top-K"
     }
+  },
+  "learn": {
+    "title": "What to learn next",
+    "lede": "The skills you don't have yet, ranked by how many of your {{pool}} matching jobs ask for them.",
+    "jobs_one": "Asked for in {{formatted}} job",
+    "jobs_other": "Asked for in {{formatted}} jobs",
+    "unlocks_one": "{{count}} job needs only this skill from you",
+    "unlocks_other": "{{count}} jobs need only this skill from you",
+    "aria": "Skills to learn, ranked",
+    "none": "You already have every skill these jobs ask for."
   }
 }

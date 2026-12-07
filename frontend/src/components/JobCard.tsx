@@ -1,4 +1,4 @@
-import { Bookmark, BookmarkCheck, Briefcase, MapPin, Wallet } from "lucide-react";
+import { GraduationCap, Bookmark, BookmarkCheck, Briefcase, MapPin, Wallet } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 import type { Result } from "../api/types";
@@ -92,6 +92,13 @@ export function JobCard({ result, runId, index = 0 }: { result: Result; runId: s
           {result.employment_type && (
             <li>
               <Briefcase size={15} aria-hidden="true" /> <span>{format.label("employment_type", result.employment_type)}</span>
+            </li>
+          )}
+          {result.entry_level && (
+            <li>
+              <span className={styles.graduate}>
+                <GraduationCap size={15} aria-hidden="true" /> {t("jobCard.graduate")}
+              </span>
             </li>
           )}
         </ul>

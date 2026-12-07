@@ -1,4 +1,4 @@
-import { ArrowLeft, Briefcase, Clock, MapPin, Wallet, X } from "lucide-react";
+import { ArrowLeft, Briefcase, Clock, GraduationCap, MapPin, Wallet, X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useJob } from "../api/hooks";
@@ -113,6 +113,11 @@ export function JobDrawer({ jobId, runId, onClose, asPage = false }: { jobId: st
               <li>
                 <Briefcase size={16} aria-hidden="true" />{" "}
                 <span>{[format.label("employment_type", data.employment_type), data.work_mode ? format.label("work_mode", data.work_mode) : ""].filter(Boolean).join(" · ")}</span>
+              </li>
+            )}
+            {data.entry_level && (
+              <li>
+                <GraduationCap size={16} aria-hidden="true" /> <span>{t("common:jobCard.graduate")}</span>
               </li>
             )}
             {data.experience_min != null && (

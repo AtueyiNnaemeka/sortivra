@@ -25,5 +25,10 @@
     "minPlaceholder": "Tối thiểu",
     "maxPlaceholder": "Tối đa",
     "hint": "Các tin đăng nằm trong khoảng {{range}}. Tin không nêu mức lương sẽ bị ẩn khi bạn đặt khoảng lương."
+  },
+  "graduate": {
+    "label": "Chỉ việc làm cho người mới tốt nghiệp",
+    "hint": "Thực tập, vị trí fresher hoặc junior, và tin yêu cầu tối đa 1 năm kinh nghiệm. Tin không nêu yêu cầu sẽ không được tính.",
+    "chip": "Cho người mới tốt nghiệp"
   }
 }

@@ -12,6 +12,7 @@ export type Result = {
   location: string | null;
   salary: string;
   employment_type: string | null;
+  entry_level: boolean;
   total_score: number;
   breakdown: Breakdown;
   matched_skills: string[];
@@ -19,7 +20,7 @@ export type Result = {
   skills_missing: boolean;
 };
 
-export type Timings = { embed: number; retrieve: number; score: number; topk: number; assemble: number; total: number };
+export type Timings = { embed: number; retrieve: number; score: number; topk: number; assemble: number; learn?: number; total: number };
 
 export type Recommendation = {
   run_id: string;
@@ -29,7 +30,11 @@ export type Recommendation = {
   returned: number;
   timings_ms: Timings;
   results: Result[];
+  learn_next: LearnNext[];
 };
+
+/** A skill the candidate lacks: `jobs` pooled ads list it; for `unlocks` of them it is the only missing skill. */
+export type LearnNext = { skill: string; jobs: number; unlocks: number; pool_size: number };
 
 export type Profile = {
   skills: string[];
@@ -47,6 +52,7 @@ export type Filters = {
   employment_type: string[];
   salary_min: number | null;
   salary_max: number | null;
+  entry_level: boolean;
 };
 
 export type RecommendationRequest = { profile: Profile; k: number; filters: Filters };
@@ -66,6 +72,7 @@ export type FiltersMeta = {
   locations: Facet[];
   employment_types: Facet[];
   work_modes: Facet[];
+  entry_level_jobs?: number;
   salary_min: number | null;
   salary_max: number | null;
 };
@@ -85,6 +92,7 @@ export type JobDetail = {
   salary_min: number | null;
   salary_max: number | null;
   experience_min: number | null;
+  entry_level?: boolean;
   total_score?: number;
   matched_skills?: string[];
   missing_skills?: string[];
@@ -123,6 +131,7 @@ export const EMPTY_FILTERS: Filters = {
   employment_type: [],
   salary_min: null,
   salary_max: null,
+  entry_level: false,
 };
 
 /** Weights from config/scoring_v1.json. Labels and descriptions live in the locale files (common:components.*). */

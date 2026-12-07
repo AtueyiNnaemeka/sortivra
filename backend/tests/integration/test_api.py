@@ -50,7 +50,9 @@ def test_recommendations_contract_and_ordering(client):
     ids = [item["job_id"] for item in body["results"]]
     assert len(set(ids)) == len(ids)
     assert [item["rank"] for item in body["results"]] == list(range(1, len(ids) + 1))
-    assert set(body["timings_ms"]) == {"embed", "retrieve", "score", "topk", "assemble", "total"}
+    assert all(isinstance(item["entry_level"], bool) for item in body["results"])
+    assert all(row["jobs"] >= row["unlocks"] >= 0 for row in body["learn_next"]) and len(body["learn_next"]) <= 5
+    assert set(body["timings_ms"]) == {"embed", "retrieve", "score", "topk", "assemble", "learn", "total"}
     top = body["results"][0]
     assert set(top["breakdown"]) == {"skill", "semantic", "experience", "role", "location"}
     assert set(top["matched_skills"]) <= {"python", "sql", "etl"} and top["matched_skills"]

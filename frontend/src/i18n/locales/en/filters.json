@@ -25,5 +25,10 @@
     "minPlaceholder": "Min",
     "maxPlaceholder": "Max",
     "hint": "Ads range {{range}}. Ads with no salary are hidden once you set a range."
+  },
+  "graduate": {
+    "label": "Open to graduates only",
+    "hint": "Internships, fresher or junior roles, and ads asking for at most 1 year. Ads that state no requirement are left out.",
+    "chip": "Open to graduates"
   }
 }

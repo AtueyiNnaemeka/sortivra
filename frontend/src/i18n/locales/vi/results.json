@@ -51,5 +51,13 @@
       "label": "Xếp hạng việc tốt nhất",
       "detail": "min-heap giới hạn Top-K"
     }
+  },
+  "learn": {
+    "title": "Nên học gì tiếp theo",
+    "lede": "Những kỹ năng bạn chưa có, xếp theo số việc làm phù hợp (trên {{pool}}) yêu cầu chúng.",
+    "jobs_other": "Được yêu cầu trong {{formatted}} việc làm",
+    "unlocks_other": "{{count}} việc làm chỉ còn thiếu kỹ năng này",
+    "aria": "Kỹ năng nên học, đã xếp hạng",
+    "none": "Bạn đã có mọi kỹ năng mà các việc làm này yêu cầu."
   }
 }

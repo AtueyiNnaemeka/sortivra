@@ -113,3 +113,19 @@ How it is built:
 - Known weaknesses of the small model: some skill names are mistranslated ("Javascript" came out as "Spats"/"Sprague" in tests), grammar can
   be stilted. It is a gist tool; the original remains the source of truth and is one click away.
 - The scoring and ranking code is untouched; only a new endpoint, a health field and a settings pair were added to the backend.
+
+## Graduate mode and "What to learn next" (story: fresh graduates)
+
+- **Entry level** (`domain/levels.py`): an ad counts as open to graduates when it asks for at most 1 year, is an internship, or its
+  title says intern / fresher / junior / graduate / thực tập / mới tốt nghiệp. Ads with no stated requirement are *not* counted:
+  unknown is not the same as open. 12,785 of 35,404 ads qualify. Built once into the F9 facet index as `level=entry`, so the
+  filter is a hash-set intersection like every other facet. Cards and the job detail show an "Open to graduates" badge.
+- **What to learn next** (`MatchingOrchestrator.learn_next`): over the same filtered pool as the ranking, count for each missing
+  skill the jobs that list it (demand) and the jobs where it is the only missing learnable skill (unlocks); a bounded Top-K heap
+  (F5) returns the top 5. About 5 ms on the full index; reported as `timings_ms.learn`. Scoring and ranking are unchanged.
+- **Traits are not skills.** About half the dataset's "skills" are personality traits or vague soft-skill phrases
+  (trung thực = honest, cẩn thận = careful, "chịu được áp lực" = handles pressure, a dozen spellings of "good communication").
+  They are excluded from suggestions via `backend/config/not_learnable.json` (substring markers + exact phrases, hand-checked
+  against the 200 most frequent skills). Review it: it is a judgement call, kept in config so it can be changed without code.
+- In the English UI, the most frequent Vietnamese skill names get English labels (`SKILL` in `frontend/src/i18n/dataLabels.ts`,
+  e.g. tiếng anh → English); tool names show as written.

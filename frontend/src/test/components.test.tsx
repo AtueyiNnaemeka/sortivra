@@ -3,6 +3,7 @@ import i18n from "i18next";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { JobCard, SkillChips } from "../components/JobCard";
+import { LearnNext } from "../components/LearnNext";
 import { ScoreRing } from "../components/ScoreRing";
 
 const result = {
@@ -13,6 +14,7 @@ const result = {
   location: "hà nội",
   salary: "30.0 - 40.0 triệu",
   employment_type: "Toàn thời gian",
+  entry_level: true,
   total_score: 0.61,
   breakdown: { skill: 0.3, semantic: 0.8, experience: 1, role: 1, location: 0.5 },
   matched_skills: ["python"],
@@ -81,5 +83,34 @@ describe("JobCard", () => {
   it("does not repeat 'company not named' on every card", () => {
     card();
     expect(screen.queryByText(/company not named/i)).not.toBeInTheDocument();
+  });
+});
+
+describe("Graduate badge and LearnNext", () => {
+  it("shows the graduate badge on entry-level cards", async () => {
+    await i18n.changeLanguage("en");
+    card();
+    expect(screen.getByText("Open to graduates")).toBeInTheDocument();
+  });
+
+  it("ranks missing skills with plural-aware counts in both languages", async () => {
+    await i18n.changeLanguage("en");
+    const rows = [
+      { skill: "airflow", jobs: 412, unlocks: 37, pool_size: 1203 },
+      { skill: "docker", jobs: 1, unlocks: 0, pool_size: 1203 },
+    ];
+    const { rerender } = render(<LearnNext rows={rows} pool={1203} />);
+    expect(screen.getByRole("heading", { name: "What to learn next" })).toBeInTheDocument();
+    expect(screen.getByText("Asked for in 412 jobs")).toBeInTheDocument();
+    expect(screen.getByText("37 jobs need only this skill from you")).toBeInTheDocument();
+    expect(screen.getByText("Asked for in 1 job")).toBeInTheDocument();
+    rerender(<LearnNext rows={[{ skill: "tiếng anh", jobs: 5, unlocks: 0, pool_size: 9 }]} pool={9} />);
+    expect(screen.getByText("English")).toBeInTheDocument(); // Vietnamese skill names get an English label
+    rerender(<LearnNext rows={rows} pool={1203} />);
+    await i18n.changeLanguage("vi");
+    rerender(<LearnNext rows={rows} pool={1203} />);
+    expect(screen.getByRole("heading", { name: "Nên học gì tiếp theo" })).toBeInTheDocument();
+    expect(screen.getByText("37 việc làm chỉ còn thiếu kỹ năng này")).toBeInTheDocument();
+    await i18n.changeLanguage("en");
   });
 });

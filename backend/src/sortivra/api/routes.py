@@ -9,12 +9,13 @@ from time import perf_counter
 from uuid import uuid4
 
 from fastapi import APIRouter, BackgroundTasks, Depends, File, Header, Query, Request, UploadFile
-from sortivra.ai.translator import Translator, TranslatorUnavailable
 from sortivra.ai.cv_parser import CvReadError, estimate_years, extract_skills, extract_text
+from sortivra.ai.translator import Translator, TranslatorUnavailable
 from sortivra.api.deps import RateLimiter
 from sortivra.api.errors import ApiError
 from sortivra.api.schemas import RecommendationInput, StoredProfileInput, TranslateInput
 from sortivra.application.orchestrator import MatchingOrchestrator
+from sortivra.domain.levels import is_entry_level
 from sortivra.domain.models import CandidateProfile, Filters
 from sortivra.domain.skills import SkillNormaliser
 from sortivra.infrastructure.repositories.runs import RunRepository
@@ -118,6 +119,7 @@ def create_router() -> APIRouter:
             "locations": counted("location"),
             "employment_types": counted("employment_type"),
             "work_modes": counted("work_mode"),
+            "entry_level_jobs": len(facets.match("level", frozenset({"entry"}))),
             "salary_min": min(salaries) if salaries else None,
             "salary_max": max(salaries) if salaries else None,
         }
@@ -175,6 +177,7 @@ def create_router() -> APIRouter:
             frozenset(f.employment_type),
             f.salary_min,
             f.salary_max,
+            f.entry_level,
         )
         response = orchestrator.recommend(profile, payload.k, filters)
         try:
@@ -209,6 +212,7 @@ def create_router() -> APIRouter:
             "salary_min": job.salary_min,
             "salary_max": job.salary_max,
             "experience_min": job.experience_min,
+            "entry_level": is_entry_level(job),
         }
         if run_id:
             with services.sessions() as session:  # type: ignore[operator]
@@ -243,7 +247,8 @@ def create_router() -> APIRouter:
         source = (job.description if payload.field == "description" else job.requirements) or ""
         started = perf_counter()
         try:
-            text, cached = translator.translate_cached((job.job_id, payload.field), source) if source.strip() else ("", True)
+            key = (job.job_id, payload.field)
+            text, cached = translator.translate_cached(key, source) if source.strip() else ("", True)
         except TranslatorUnavailable as exc:
             logger.warning("translation unavailable: %s", exc)
             raise ApiError(503, "TRANSLATION_UNAVAILABLE", "Translation is not available") from exc

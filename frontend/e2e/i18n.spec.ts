@@ -214,3 +214,24 @@ test("(i) translate this ad: on demand, labelled, reversible, and only offered i
   await expect(page.locator("html")).toHaveAttribute("lang", "vi");
   await expect(page.getByRole("button", { name: /Dịch sang tiếng Anh/ })).toHaveCount(0);
 });
+
+test("(j) graduate mode filters to entry-level ads, and 'What to learn next' follows the filtered pool", async ({ page }) => {
+  await open(page, "/results", "en");
+  await page.waitForSelector("article");
+  await expect(page.getByRole("heading", { name: "What to learn next" })).toBeVisible();
+  const requests: Record<string, unknown>[] = [];
+  page.on("request", (r) => {
+    if (r.url().endsWith("/recommendations") && r.method() === "POST") requests.push(r.postDataJSON());
+  });
+  await page.getByRole("checkbox", { name: /Open to graduates only/ }).check();
+  await expect.poll(() => requests.at(-1)).toMatchObject({ filters: { entry_level: true } });
+  await expect(page.locator("article").first()).toContainText("Open to graduates");
+  const cards = await page.locator("article").count();
+  await expect(page.locator("article", { hasText: "Open to graduates" })).toHaveCount(cards); // every result is entry-level
+  await expect(page.getByRole("list", { name: "Active filters" })).toContainText("Open to graduates");
+  // traits such as "trung thực" (honest) are never suggested as something to learn
+  await expect(page.getByRole("list", { name: "Skills to learn, ranked" })).not.toContainText("trung thực");
+  await page.getByRole("button", { name: "Remove filter Open to graduates" }).click();
+  // the unfiltered results are already cached from page load, so no new request is needed
+  await expect(page.getByRole("checkbox", { name: /Open to graduates only/ })).not.toBeChecked();
+});

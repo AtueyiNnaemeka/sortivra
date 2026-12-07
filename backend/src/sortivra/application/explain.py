@@ -1,6 +1,7 @@
 """Explanation assembly from stored scoring features only (no generative text)."""
 
 from sortivra.application.scoring import ScoreComponents
+from sortivra.domain.levels import is_entry_level
 from sortivra.domain.models import CandidateProfile, Job
 from sortivra.dsa.hash_index import skill_overlap
 
@@ -16,6 +17,7 @@ def explain(rank: int, profile: CandidateProfile, job: Job, scores: ScoreCompone
         "location": job.location,
         "salary": job.salary_text or "Not stated",
         "employment_type": job.employment_type,
+        "entry_level": is_entry_level(job),
         "total_score": round(scores.total, 6),
         "breakdown": {
             "skill": round(scores.skill, 6),

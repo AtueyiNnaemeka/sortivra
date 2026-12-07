@@ -59,7 +59,7 @@ def split_segments(text: str) -> list[tuple[str, str, bool]]:
                     segments.append((lead if lead else " ", part, True))
                     lead = " "
                     continue
-                if not any(ch.isalnum() for ch in part):  # stray punctuation after a parenthetical: attach, don't translate
+                if not any(ch.isalnum() for ch in part):  # stray punctuation after a parenthetical: keep as is
                     segments.append(("", part, True))
                     continue
                 while len(part) > MAX_SEGMENT_CHARS:

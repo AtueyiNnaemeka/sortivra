@@ -12,7 +12,9 @@ from sortivra.ai.similarity import cosine_similarity, normalise_rows
 from sortivra.application.cache import ProfileEmbeddingCache
 from sortivra.application.explain import explain
 from sortivra.application.scoring import ScoreComponents, features_for, score, tokens
+from sortivra.domain.levels import is_entry_level
 from sortivra.domain.models import CandidateProfile, Filters, Job
+from sortivra.domain.skills import LearnableSkills
 from sortivra.dsa.avl_tree import AVLTree
 from sortivra.dsa.binary_search import prefix_suggest
 from sortivra.dsa.facet_index import FacetIndex
@@ -70,6 +72,8 @@ class RuntimeIndexes:
             facets.add("employment_type", job.employment_type, ordinal)
             for city in cities_of(job.location):
                 facets.add("location", city, ordinal)
+            if is_entry_level(job):
+                facets.add("level", "entry", ordinal)
             if job.salary_min is not None:
                 salaries.insert((job.salary_min, ordinal), ordinal)
         titles = {job.title.casefold(): job.title for job in jobs}
@@ -105,9 +109,13 @@ class MatchingOrchestrator:
         scoring_version: str,
         adapter: EmbeddingAdapter | None = None,
         cache: ProfileEmbeddingCache | None = None,
+        learnable: LearnableSkills | None = None,
     ) -> None:
         self.indexes, self.weights, self.scoring_version = indexes, weights, scoring_version
         self.adapter, self.cache = adapter, cache or ProfileEmbeddingCache()
+        self.learnable = learnable or LearnableSkills()
+        # per job, only the skills worth studying: computed once so learn_next never re-checks traits per request
+        self.learnable_skills = [frozenset(filter(self.learnable, job.skills)) for job in indexes.jobs]
 
     @property
     def semantic_enabled(self) -> bool:
@@ -151,6 +159,9 @@ class MatchingOrchestrator:
         mark = perf_counter()
         results = [explain(rank, profile, job, comps) for rank, (job, comps) in enumerate(ranked, 1)]
         assemble_ms = (perf_counter() - mark) * 1000
+        mark = perf_counter()
+        learn_next = self.learn_next(profile, pool) if profile.skills else []
+        learn_ms = (perf_counter() - mark) * 1000
         return {
             "run_id": str(uuid4()),
             "scoring_version": self.scoring_version,
@@ -163,10 +174,40 @@ class MatchingOrchestrator:
                 "score": round(score_ms, 3),
                 "topk": round(topk_ms, 3),
                 "assemble": round(assemble_ms, 3),
+                "learn": round(learn_ms, 3),
                 "total": round((perf_counter() - started) * 1000, 3),
             },
             "results": results,
+            "learn_next": learn_next,
         }
+
+    def learn_next(self, profile: CandidateProfile, pool: set[int], limit: int = 5) -> list[dict[str, object]]:
+        """Rank the skills the candidate lacks by how many pooled jobs ask for them (PRD 'skill gap' insight).
+
+        Personality traits and vague soft-skill phrases ("honest", "good communication") are skipped: they appear in
+        the data as skills but are not something to study. One pass over the pool counts, per missing skill, the
+        jobs that list it ("demand") and the jobs where it is the ONLY missing learnable skill ("unlocks": learning
+        it makes that ad a full skill match). A bounded Top-K heap picks the best `limit`.
+        O(m*s + u log limit) time, O(u) space (m pooled jobs, s skills per job, u distinct skills).
+        """
+        demand: dict[str, int] = {}
+        unlocks: dict[str, int] = {}
+        have, learnable_skills = profile.skills, self.learnable_skills
+        for ordinal in pool:
+            gaps = learnable_skills[ordinal] - have  # traits are not gaps
+            for skill in gaps:
+                demand[skill] = demand.get(skill, 0) + 1
+            if len(gaps) == 1:
+                (only,) = gaps
+                unlocks[only] = unlocks.get(only, 0) + 1
+        alphabetical = {skill: position for position, skill in enumerate(sorted(demand))}
+        heap: TopKHeap[str] = TopKHeap(limit)
+        for skill, count in demand.items():  # ties: more unlocks first, then alphabetical (deterministic)
+            heap.offer((count, unlocks.get(skill, 0), -alphabetical[skill]), skill)
+        return [
+            {"skill": skill, "jobs": demand[skill], "unlocks": unlocks.get(skill, 0), "pool_size": len(pool)}
+            for skill in heap.extract_descending()
+        ]
 
     def _embed(self, profile: CandidateProfile) -> tuple[float, tuple[float, ...] | None]:
         if not self.semantic_enabled or not profile_text(profile):
@@ -189,6 +230,8 @@ class MatchingOrchestrator:
                 pool.intersection_update(self.indexes.facets.match(facet, requested))
         if filters.salary_min is not None or filters.salary_max is not None:
             pool.intersection_update(self.indexes.salaries.range(filters.salary_min, filters.salary_max))
+        if filters.entry_level:
+            pool.intersection_update(self.indexes.facets.match("level", frozenset({"entry"})))
         return pool
 
     def skill_suggestions(self, query: str, limit: int) -> list[tuple[str, str]]:

@@ -1,0 +1,17 @@
+{
+  "_comment": "Skill strings excluded from 'What to learn next': personality traits and vague soft-skill phrases, which the ads list as skills but a graduate cannot act on by studying. Substring markers match anywhere (casefolded); exact entries must equal the whole skill. Hard skills, tools, languages and methods are never listed here. Reviewed by hand against the 200 most frequent skills.",
+  "markers": [
+    "trung thực", "thật thà", "trung thành", "cẩn thận", "cẩn trọng", "tỉ mỉ", "tỷ mỉ", "nhanh nhẹn", "chăm chỉ", "siêng năng",
+    "chịu khó", "nhiệt tình", "nhiệt huyết", "chủ động", "năng động", "cầu tiến", "học hỏi", "trách nhiệm", "áp lực",
+    "linh hoạt", "hòa đồng", "hoà đồng", "tự tin", "kiên trì", "kiên nhẫn", "hoạt bát", "nhạy bén", "thân thiện", "vui vẻ",
+    "sức khỏe", "sức khoẻ", "kỷ luật", "thái độ", "quyết đoán", "khéo léo", "tích cực", "tác phong", "độc lập", "ngoại hình",
+    "giao tiếp", "làm việc nhóm", "làm việc theo nhóm", "lắng nghe", "xử lý tình huống", "giải quyết vấn đề",
+    "honest", "careful", "hard-working", "hardworking", "proactive", "dynamic", "responsib", "eager", "under pressure",
+    "teamwork", "team work", "team player", "communication", "problem-solving", "problem solving", "positive attitude",
+    "detail-oriented", "independent"
+  ],
+  "exact": [
+    "unk", "sáng tạo", "tư duy sáng tạo", "khả năng sáng tạo", "chính xác", "chi tiết", "tổng hợp", "tổ chức", "phân tích",
+    "báo cáo", "quản lý", "lãnh đạo", "tư vấn", "creative", "creativity", "leadership", "tiếng việt", "vietnamese"
+  ]
+}

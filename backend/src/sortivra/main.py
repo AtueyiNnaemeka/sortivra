@@ -30,7 +30,7 @@ from sortivra.api.routes import MIN_CV_VOCABULARY_DF, Services, create_router
 from sortivra.application.orchestrator import MatchingOrchestrator, RuntimeIndexes
 from sortivra.application.scoring import load_weights
 from sortivra.domain.models import Job
-from sortivra.domain.skills import SkillNormaliser
+from sortivra.domain.skills import LearnableSkills, SkillNormaliser
 from sortivra.infrastructure.repositories.database import prepare_schema, session_factory
 from sortivra.infrastructure.repositories.jobs import JobRepository
 
@@ -65,7 +65,9 @@ def build_orchestrator(
             logger.warning("semantic scoring disabled: job embeddings missing or no backend installed; see README")
     indexes = RuntimeIndexes.build(loaded, matrix, aliases, version=f"jobs-{len(loaded)}")
     services.vocabulary = frozenset(skill for skill, df in indexes.skill_counts.items() if df >= MIN_CV_VOCABULARY_DF)
-    services.orchestrator = MatchingOrchestrator(indexes, weights, version, adapter)
+    config = json.loads((ROOT / "backend" / "config" / "not_learnable.json").read_text())
+    learnable = LearnableSkills.from_config(config)
+    services.orchestrator = MatchingOrchestrator(indexes, weights, version, adapter, learnable=learnable)
     logger.info("indexes ready: %d jobs", len(loaded))
 
 

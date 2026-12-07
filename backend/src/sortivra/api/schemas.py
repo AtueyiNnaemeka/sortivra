@@ -27,6 +27,7 @@ class FilterInput(BaseModel):
     employment_type: list[str] = Field(default_factory=list)
     salary_min: float | None = Field(default=None, ge=0)
     salary_max: float | None = Field(default=None, ge=0)
+    entry_level: bool = False
 
     @model_validator(mode="after")
     def ordered_range(self) -> "FilterInput":

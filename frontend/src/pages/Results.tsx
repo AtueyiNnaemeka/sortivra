@@ -7,6 +7,7 @@ import type { Filters } from "../api/types";
 import { EMPTY_FILTERS } from "../api/types";
 import { FilterPanel } from "../components/FilterPanel";
 import { JobCard } from "../components/JobCard";
+import { LearnNext } from "../components/LearnNext";
 import { CardSkeletons, EmptyState, ErrorState } from "../components/States";
 import { errorMessage } from "../i18n/errors";
 import { useFormat } from "../i18n/useFormat";
@@ -129,6 +130,7 @@ export function Results() {
                   {t("list.only", { count: data.returned })}
                 </p>
               )}
+              {data.learn_next && <LearnNext rows={data.learn_next} pool={data.pool_size} />}
               <ol className={styles.cards} data-updating={updating}>
                 {data.results.map((result, index) => (
                   <li key={result.job_id}>

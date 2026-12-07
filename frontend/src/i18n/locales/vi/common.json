@@ -65,7 +65,8 @@
     "matched": "Phù hợp:",
     "missing": "Còn thiếu:",
     "more": "+{{count}}",
-    "skills": "Kỹ năng"
+    "skills": "Kỹ năng",
+    "graduate": "Phù hợp người mới tốt nghiệp"
   },
   "originalAd": "Tin gốc bằng {{language}}",
   "langName": {
