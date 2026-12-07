@@ -235,3 +235,17 @@ test("(j) graduate mode filters to entry-level ads, and 'What to learn next' fol
   // the unfiltered results are already cached from page load, so no new request is needed
   await expect(page.getByRole("checkbox", { name: /Open to graduates only/ })).not.toBeChecked();
 });
+
+test("(k) Vietnamese skill names and titles show in English in the English UI, originals in Vietnamese", async ({ page }) => {
+  await open(page, "/jobs/VN-19251", "en", false);
+  await page.waitForSelector("h2#job-title");
+  const chips = page.locator("li.chip");
+  await expect(chips.filter({ hasText: "good logic" })).toHaveCount(1);
+  await expect(chips.filter({ hasText: "good logic" }).locator("span")).toHaveAttribute("title", /tư duy logic tốt/);
+  await expect(chips.filter({ hasText: "tư duy logic tốt" })).toHaveCount(0);
+  await expect(chips.filter({ hasText: "python" })).toHaveCount(1); // tool names stay as written
+  await page.getByRole("button", { name: /^Language/ }).click();
+  await page.getByRole("option", { name: "Tiếng Việt" }).click();
+  await expect(chips.filter({ hasText: "tư duy logic tốt" })).toHaveCount(1);
+  await expect(chips.filter({ hasText: "good logic" })).toHaveCount(0);
+});

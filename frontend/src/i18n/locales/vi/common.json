@@ -16,7 +16,7 @@
   },
   "nav": {
     "howItWorks": "Cách hoạt động",
-    "insights": "Phân tích",
+    "insights": "Tốc độ & thuật toán",
     "saved": "Đã lưu",
     "start": "Bắt đầu",
     "startSearch": "Bắt đầu tìm việc",
@@ -100,5 +100,6 @@
     "single": "{{value}} triệu VND",
     "from": "Từ {{value}} triệu VND",
     "upTo": "Tối đa {{value}} triệu VND"
-  }
+  },
+  "machineLabel": "Dịch máy. Bản gốc: {{original}}"
 }

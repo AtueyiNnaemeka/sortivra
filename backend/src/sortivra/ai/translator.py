@@ -48,7 +48,7 @@ def split_segments(text: str) -> list[tuple[str, str, bool]]:
             continue
         bullet = _BULLET.match(line)
         prefix = (line[: bullet.end()].rstrip() + " ") if bullet else ""
-        body = (line[bullet.end():] if bullet else line).strip()
+        body = (line[bullet.end() :] if bullet else line).strip()
         lead = "\n" + prefix
         for sentence in _SENTENCE_END.split(body):
             for part in _ASCII_PAREN.split(sentence):
@@ -82,8 +82,9 @@ def join_segments(prefixes: list[str], translated: list[str]) -> str:
 class Translator:
     """Lazy, thread-safe vi->en translator with an LRU result cache."""
 
-    def __init__(self, model_dir: Path, cache_size: int = 512) -> None:
+    def __init__(self, model_dir: Path, cache_size: int = 512, compute_type: str = "default") -> None:
         self.model_dir = model_dir
+        self.compute_type = compute_type
         self._translator = None
         self._sp_source = None
         self._sp_target = None
@@ -120,7 +121,9 @@ class Translator:
                 snapshot_download(MODEL_REPO, local_dir=str(self.model_dir))
             except Exception as exc:  # noqa: BLE001 - offline, disk full, hub error: all mean "unavailable"
                 raise TranslatorUnavailable(f"model not available: {exc}") from exc
-        self._translator = ctranslate2.Translator(str(self.model_dir), device="cpu", inter_threads=1, intra_threads=4)
+        self._translator = ctranslate2.Translator(
+            str(self.model_dir), device="cpu", inter_threads=1, intra_threads=4, compute_type=self.compute_type
+        )
         self._sp_source = sentencepiece.SentencePieceProcessor(str(self.model_dir / "source.spm"))
         self._sp_target = sentencepiece.SentencePieceProcessor(str(self.model_dir / "target.spm"))
 
@@ -147,6 +150,17 @@ class Translator:
                     continue
                 translated[i] += closing
         return join_segments([p for p, _, _ in segments], translated)
+
+    def translate_phrases(self, phrases: list[str], beam_size: int = 2) -> list[str]:
+        """Translate many short phrases (labels, not ads) in one batched call: O(total tokens) on CPU."""
+        with self._lock:
+            self._ensure_loaded()
+            assert self._translator and self._sp_source and self._sp_target
+            tokens = [[*self._sp_source.encode(p, out_type=str), "</s>"] for p in phrases]
+            results = self._translator.translate_batch(
+                tokens, beam_size=beam_size, max_decoding_length=64, max_batch_size=128, batch_type="examples"
+            )
+            return [self._sp_target.decode(r.hypotheses[0]) for r in results]
 
     def translate_cached(self, key: tuple[str, str], text: str) -> tuple[str, bool]:
         """Return (translation, was_cached); LRU eviction keeps memory bounded, O(1) per lookup."""

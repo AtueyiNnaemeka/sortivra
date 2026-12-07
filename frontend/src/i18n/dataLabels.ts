@@ -5,7 +5,7 @@ import type { Lang } from "./index";
  * Display labels for dataset values. The API keeps receiving the ORIGINAL value; only what is shown changes.
  * Keys are normalised (NFC, trimmed, lowercase, quotes/brackets stripped, underscores to spaces).
  */
-export type LabelKind = "employment_type" | "work_mode" | "category" | "location" | "skill";
+export type LabelKind = "employment_type" | "work_mode" | "category" | "location" | "skill" | "title";
 type Pair = { en: string; vi: string };
 
 export function normalise(raw: string): string {
@@ -151,7 +151,29 @@ const TABLES: Record<LabelKind, Record<string, Pair>> = {
   category: CATEGORY,
   location: LOCATION,
   skill: SKILL,
+  title: {},
 };
+
+/**
+ * English labels for Vietnamese job titles and skill names, machine-translated once offline
+ * (scripts/build_display_labels.py) and sent by the API with each response that shows them (`labels_en`).
+ * The curated SKILL table above always wins; these fill the long tail (~38k skills, ~16k titles).
+ */
+export type MachineLabels = { titles: Record<string, string>; skills: Record<string, string> };
+const machine = { title: new Map<string, string>(), skill: new Map<string, string>() };
+const machineKey = (kind: "title" | "skill", raw: string) => (kind === "skill" ? raw.trim().toLowerCase() : raw);
+
+export function registerMachineLabels(labels: MachineLabels | null | undefined) {
+  if (!labels) return;
+  for (const [raw, en] of Object.entries(labels.titles ?? {})) machine.title.set(raw, en);
+  for (const [raw, en] of Object.entries(labels.skills ?? {})) machine.skill.set(machineKey("skill", raw), en);
+}
+
+/** The machine English label, if one is known and no curated label exists. */
+export function machineLabel(kind: "title" | "skill", raw: string): string | undefined {
+  if (kind === "skill" && SKILL[normalise(raw)]) return undefined;
+  return machine[kind].get(machineKey(kind, raw));
+}
 
 const warned = new Set<string>();
 function warnOnce(kind: LabelKind, value: string) {
@@ -165,10 +187,12 @@ function warnOnce(kind: LabelKind, value: string) {
 const strip = (text: string) => titleCase(fold(text));
 
 function labelOne(kind: LabelKind, raw: string, lang: Lang): string {
+  if (kind === "title") return (lang === "en" && machineLabel("title", raw)) || raw.trim();
   const key = normalise(raw);
   const hit = TABLES[kind][key];
   if (hit) return hit[lang];
-  if (kind === "skill") return raw.trim(); // thousands of tool names: showing them as written is correct, no warning
+  // thousands of tool names (python, autocad) show as written; Vietnamese skill names get their machine English label
+  if (kind === "skill") return (lang === "en" && machineLabel("skill", raw)) || raw.trim();
   if (kind === "location") {
     const district = /^quận (\d+)$/.exec(key);
     if (district) return lang === "en" ? `District ${district[1]}` : `Quận ${district[1]}`;

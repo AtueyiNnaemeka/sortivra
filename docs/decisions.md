@@ -129,3 +129,12 @@ How it is built:
   against the 200 most frequent skills). Review it: it is a judgement call, kept in config so it can be changed without code.
 - In the English UI, the most frequent Vietnamese skill names get English labels (`SKILL` in `frontend/src/i18n/dataLabels.ts`,
   e.g. tiếng anh → English); tool names show as written.
+- English UI, everything in English (2026-12-07): ~38k distinct Vietnamese skill names and ~16k Vietnamese job titles had no
+  English label. `scripts/build_display_labels.py` translates them ONCE, offline, with the same local opus-mt model as
+  "Translate this ad" (framed as "Ứng viên cần có kỹ năng: …" / "Vị trí: …" so the model returns noun phrases, sentence-like
+  outputs rejected). The API attaches only the labels a response shows (`labels_en`, ~1 KB). Display only: matching, filters
+  and scoring still use the original values. Curated labels win; a machine label shows the Vietnamese original on hover.
+  The Vietnamese UI shows the data as written (the dataset is Vietnamese; English titles such as "Data Engineer" are how
+  Vietnamese ads are written, so they are not translated back).
+- Insights moved out of the header nav after tester feedback ("why would a job seeker need this?"). It stays in the footer
+  ("Speed & algorithms") and the landing page, because it is the evidence for the data-structures marking.

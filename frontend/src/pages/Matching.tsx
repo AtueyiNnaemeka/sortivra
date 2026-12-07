@@ -1,4 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
+import { DataText } from "../components/DataText";
 import { ArrowRight, Pause, Pencil } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -34,7 +35,9 @@ function StaticPodium({ response }: { response: Recommendation }) {
             <div className={styles.staticCard}>
               <span className={styles.staticRank}>#{r.rank}</span>
               <span className={styles.staticScore}>{percent(r.total_score)}%</span>
-              <span className={styles.staticTitle}>{r.title}</span>
+              <span className={styles.staticTitle}>
+                <DataText kind="title" value={r.title} />
+              </span>
             </div>
             <span className={styles.staticStep} aria-hidden="true" />
           </li>

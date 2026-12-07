@@ -10,6 +10,7 @@ from uuid import uuid4
 
 from fastapi import APIRouter, BackgroundTasks, Depends, File, Header, Query, Request, UploadFile
 from sortivra.ai.cv_parser import CvReadError, estimate_years, extract_skills, extract_text
+from sortivra.ai.display_labels import DisplayLabels
 from sortivra.ai.translator import Translator, TranslatorUnavailable
 from sortivra.api.deps import RateLimiter
 from sortivra.api.errors import ApiError
@@ -39,6 +40,7 @@ class Services:
     memory_profiles: dict[str, tuple[CandidateProfile, int]] = field(default_factory=dict)
     running_benchmarks: set[str] = field(default_factory=set)
     translator: Translator | None = None
+    labels: DisplayLabels = field(default_factory=DisplayLabels)
 
 
 def _ready(request: Request) -> Services:
@@ -187,6 +189,12 @@ def create_router() -> APIRouter:
                 )
         except Exception:  # a persistence failure must not hide results the user already earned
             logger.exception("could not persist recommendation run %s", response["run_id"])
+        results: list[dict] = response["results"]  # type: ignore[assignment]
+        learn: list[dict] = response["learn_next"]  # type: ignore[assignment]
+        response["labels_en"] = services.labels.for_values(
+            (r["title"] for r in results),
+            [s for r in results for s in (*r["matched_skills"], *r["missing_skills"])] + [r["skill"] for r in learn],
+        )
         return response
 
     @router.get("/jobs/{job_id}")
@@ -230,6 +238,8 @@ def create_router() -> APIRouter:
                         "location": item.location_score,
                     },
                 )
+        skills = [*job.skills, *(detail.get("matched_skills") or []), *(detail.get("missing_skills") or [])]  # type: ignore[misc]
+        detail["labels_en"] = services.labels.for_values([job.title], skills)
         return detail
 
     @router.post("/translate", dependencies=[Depends(_throttle)])

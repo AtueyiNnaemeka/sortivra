@@ -16,7 +16,7 @@
   },
   "nav": {
     "howItWorks": "How it works",
-    "insights": "Insights",
+    "insights": "Speed & algorithms",
     "saved": "Saved",
     "start": "Start",
     "startSearch": "Start a search",
@@ -100,5 +100,6 @@
     "single": "{{value}}M VND",
     "from": "From {{value}}M VND",
     "upTo": "Up to {{value}}M VND"
-  }
+  },
+  "machineLabel": "Machine-translated. Original: {{original}}"
 }

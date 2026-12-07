@@ -3,12 +3,13 @@ import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 import type { Result } from "../api/types";
 import { useFormat } from "../i18n/useFormat";
-import { detectLang } from "../i18n/text";
 import { toggleSaved, useSavedJobs } from "../state/profile";
 import styles from "./JobCard.module.css";
 import { ScoreRing } from "./ScoreRing";
+import { DataText } from "./DataText";
+import { machineLabel } from "../i18n/dataLabels";
 
-/** Skill tokens come from the backend as canonical names (python, sql…). They are never translated. */
+/** Skill names come from the backend as canonical names. Tool names (python, sql) are never translated; Vietnamese skill names get an English label. */
 export function SkillChips({ matched, missing, limit = 4 }: { matched: string[]; missing: string[]; limit?: number }) {
   const { t } = useTranslation();
   // show `limit` chips in total, keeping at least one missing skill visible when there is one
@@ -20,13 +21,13 @@ export function SkillChips({ matched, missing, limit = 4 }: { matched: string[];
       {shownMatched.map((skill) => (
         <li key={`m-${skill}`} className="chip chip-matched" translate="no">
           <span className="visually-hidden" translate="yes">{t("jobCard.matched")}</span>
-          <span>{skill}</span>
+          <DataText kind="skill" value={skill} />
         </li>
       ))}
       {shownMissing.map((skill) => (
         <li key={`x-${skill}`} className="chip chip-missing" translate="no">
           <span className="visually-hidden" translate="yes">{t("jobCard.missing")}</span>
-          <span>{skill}</span>
+          <DataText kind="skill" value={skill} />
         </li>
       ))}
       {hidden > 0 && <li className="chip chip-more">{t("jobCard.more", { count: hidden })}</li>}
@@ -34,7 +35,7 @@ export function SkillChips({ matched, missing, limit = 4 }: { matched: string[];
   );
 }
 
-export function SaveButton({ job }: { job: Pick<Result, "job_id" | "title" | "company" | "location" | "salary"> }) {
+export function SaveButton({ job }: { job: Pick<Result, "job_id" | "title" | "company" | "location" | "salary"> & { title_en?: string } }) {
   const { t } = useTranslation();
   const saved = useSavedJobs().some((item) => item.job_id === job.job_id);
   return (
@@ -46,7 +47,14 @@ export function SaveButton({ job }: { job: Pick<Result, "job_id" | "title" | "co
       onClick={(event) => {
         event.preventDefault();
         event.stopPropagation();
-        toggleSaved({ job_id: job.job_id, title: job.title, company: job.company, location: job.location, salary: job.salary });
+        toggleSaved({
+          job_id: job.job_id,
+          title: job.title,
+          title_en: job.title_en ?? machineLabel("title", job.title),
+          company: job.company,
+          location: job.location,
+          salary: job.salary,
+        });
       }}
     >
       {saved ? <BookmarkCheck size={18} /> : <Bookmark size={18} />}
@@ -74,9 +82,8 @@ export function JobCard({ result, runId, index = 0 }: { result: Result; runId: s
             to={`/jobs/${encodeURIComponent(result.job_id)}?run=${runId}`}
             state={{ background: location }}
             className={styles.link}
-            lang={detectLang(result.title)}
           >
-            {result.title}
+            <DataText kind="title" value={result.title} />
           </Link>
         </h3>
         {result.company && <p className={styles.company}>{result.company}</p>}

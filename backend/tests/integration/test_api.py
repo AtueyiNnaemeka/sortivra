@@ -313,3 +313,28 @@ def test_translate_rejects_free_text_unknown_jobs_and_missing_model(client):
     client.app.state.services.translator = None
     off = client.post("/api/v1/translate", json={"job_id": "T-001", "field": "description"})
     assert off.status_code == 503 and off.json()["error"]["code"] == "TRANSLATION_UNAVAILABLE"
+
+
+def test_english_display_labels_cover_only_what_the_response_shows(client):
+    from sortivra.ai.display_labels import DisplayLabels
+
+    run = client.post("/api/v1/recommendations", json={"profile": PROFILE, "k": 3}).json()
+    top = run["results"][0]
+    assert set(run["labels_en"]) == {"titles", "skills"}
+    services = client.app.state.services
+    services.labels = DisplayLabels({top["title"]: "Translated title", "unrelated": "x"}, {"python": "Python!"})
+    run = client.post("/api/v1/recommendations", json={"profile": PROFILE, "k": 3}).json()
+    titles = run["labels_en"]["titles"]
+    assert titles[top["title"]] == "Translated title" and "unrelated" not in titles
+    assert run["labels_en"]["skills"] == {"python": "Python!"}
+    detail = client.get(f"/api/v1/jobs/{top['job_id']}").json()
+    assert detail["labels_en"]["titles"] == {top["title"]: "Translated title"}
+
+
+def test_display_labels_missing_file_is_empty(tmp_path):
+    from sortivra.ai.display_labels import DisplayLabels
+
+    labels = DisplayLabels.from_file(tmp_path / "nope.json")
+    assert labels.for_values(["a"], ["b"]) == {"titles": {}, "skills": {}}
+    (tmp_path / "bad.json").write_text("{not json")
+    assert DisplayLabels.from_file(tmp_path / "bad.json").titles == {}

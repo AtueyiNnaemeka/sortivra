@@ -93,6 +93,7 @@ huggingface-cli download dinhieufam/VietJobs --repo-type dataset --local-dir ./h
 mkdir -p data/raw && cp hf/VietJobs.csv data/raw/          # adjust the file name if the download differs
 python scripts/import_dataset.py data/raw/VietJobs.csv      # -> data/processed/vietjobs.jsonl (clean + dedupe)
 python scripts/bootstrap.py --full --force                  # load into the database (~2 minutes)
+python scripts/build_display_labels.py                      # optional: English labels for Vietnamese titles/skills (~30 min, needs the translate extra)
 ```
 
 `data/raw/` and `data/processed/` are git-ignored; never commit the full dataset.

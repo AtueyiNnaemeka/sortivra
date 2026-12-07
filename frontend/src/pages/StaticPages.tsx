@@ -1,10 +1,10 @@
 import { ArrowRight } from "lucide-react";
+import { DataText } from "../components/DataText";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 import { WEIGHTS } from "../api/types";
 import { SaveButton } from "../components/JobCard";
 import { EmptyState } from "../components/States";
-import { detectLang } from "../i18n/text";
 import { useFormat } from "../i18n/useFormat";
 import { useSavedJobs } from "../state/profile";
 import styles from "./StaticPages.module.css";
@@ -97,8 +97,8 @@ export function Saved() {
               <li key={job.job_id} className={`card ${styles.saved}`}>
                 <div>
                   <h2>
-                    <Link to={`/jobs/${encodeURIComponent(job.job_id)}`} state={{ background: location }} lang={detectLang(job.title)}>
-                      {job.title}
+                    <Link to={`/jobs/${encodeURIComponent(job.job_id)}`} state={{ background: location }}>
+                      <DataText kind="title" value={job.title} fallbackEn={job.title_en} />
                     </Link>
                   </h2>
                   <p>

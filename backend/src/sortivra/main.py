@@ -16,6 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from sortivra.ai.display_labels import DisplayLabels
 from sortivra.ai.embeddings import create_adapter
 from sortivra.ai.translator import Translator
 from sortivra.api.deps import RateLimiter, Settings
@@ -89,6 +90,7 @@ def create_app(
         settings.embedding_model,
         RateLimiter(settings.rate_limit_per_minute),
     )
+    services.labels = DisplayLabels.from_file(ROOT / "data" / "processed" / "display_en.json")
     if settings.translation_enabled:
         services.translator = Translator(ROOT / settings.translation_model_dir)
 

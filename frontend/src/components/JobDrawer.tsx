@@ -3,10 +3,10 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useJob } from "../api/hooks";
 import { errorMessage, isNotFound } from "../i18n/errors";
-import { detectLang } from "../i18n/text";
 import { useFormat } from "../i18n/useFormat";
 import { AdText } from "./AdText";
 import { BreakdownBars } from "./BreakdownBars";
+import { DataText } from "./DataText";
 import styles from "./JobDrawer.module.css";
 import { SaveButton } from "./JobCard";
 import { OriginalTag } from "./OriginalTag";
@@ -92,8 +92,8 @@ export function JobDrawer({ jobId, runId, onClose, asPage = false }: { jobId: st
           <header className={styles.head}>
             <div>
               {data.category && <p className="eyebrow">{format.label("category", data.category)}</p>}
-              <h2 id="job-title" lang={detectLang(data.title)}>
-                {data.title}
+              <h2 id="job-title">
+                <DataText kind="title" value={data.title} />
               </h2>
               <OriginalTag text={data.title} />
               <p className={styles.company}>{data.company ?? t("common:jobCard.companyMissing")}</p>
@@ -143,7 +143,7 @@ export function JobDrawer({ jobId, runId, onClose, asPage = false }: { jobId: st
                   <ul className={styles.chips} translate="no">
                     {(data.matched_skills ?? []).map((s) => (
                       <li key={s} className="chip chip-matched">
-                        {s}
+                        <DataText kind="skill" value={s} />
                       </li>
                     ))}
                     {!data.matched_skills?.length && (
@@ -158,7 +158,7 @@ export function JobDrawer({ jobId, runId, onClose, asPage = false }: { jobId: st
                   <ul className={styles.chips} translate="no">
                     {(data.missing_skills ?? []).map((s) => (
                       <li key={s} className="chip chip-missing">
-                        {s}
+                        <DataText kind="skill" value={s} />
                       </li>
                     ))}
                     {!data.missing_skills?.length && (
@@ -176,7 +176,7 @@ export function JobDrawer({ jobId, runId, onClose, asPage = false }: { jobId: st
               <ul className={styles.chips} translate="no">
                 {data.skills.map((s) => (
                   <li key={s} className="chip">
-                    {s}
+                    <DataText kind="skill" value={s} />
                   </li>
                 ))}
               </ul>

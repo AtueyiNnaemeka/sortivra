@@ -10,14 +10,39 @@ import unicodedata
 
 COUNTRY = frozenset({"việt nam", "vietnam", "viet nam", "vn"})
 ALIASES = {
-    "hcm": "hồ chí minh", "tphcm": "hồ chí minh", "tp hcm": "hồ chí minh", "tp.hcm": "hồ chí minh",
+    "hcm": "hồ chí minh",
+    "tphcm": "hồ chí minh",
+    "tp hcm": "hồ chí minh",
+    "tp.hcm": "hồ chí minh",
     "tp. hcm": "hồ chí minh",
-    "sài gòn": "hồ chí minh", "saigon": "hồ chí minh", "ho chi minh": "hồ chí minh", "hồ chí minh city": "hồ chí minh",
-    "hn": "hà nội", "ha noi": "hà nội", "hanoi": "hà nội", "da nang": "đà nẵng", "danang": "đà nẵng",
+    "sài gòn": "hồ chí minh",
+    "saigon": "hồ chí minh",
+    "ho chi minh": "hồ chí minh",
+    "hồ chí minh city": "hồ chí minh",
+    "hn": "hà nội",
+    "ha noi": "hà nội",
+    "hanoi": "hà nội",
+    "da nang": "đà nẵng",
+    "danang": "đà nẵng",
 }
 # old-style tone placement on "oa/oe/uy" (hoà, thanh hoá, thuỷ) -> the modern style used by most of the dataset
-_TONE = {"oà": "òa", "oá": "óa", "oả": "ỏa", "oã": "õa", "oạ": "ọa", "oè": "òe", "oé": "óe", "oẻ": "ỏe", "oẽ": "õe",
-         "oẹ": "ọe", "uỳ": "ùy", "uý": "úy", "uỷ": "ủy", "uỹ": "ũy", "uỵ": "ụy"}
+_TONE = {
+    "oà": "òa",
+    "oá": "óa",
+    "oả": "ỏa",
+    "oã": "õa",
+    "oạ": "ọa",
+    "oè": "òe",
+    "oé": "óe",
+    "oẻ": "ỏe",
+    "oẽ": "õe",
+    "oẹ": "ọe",
+    "uỳ": "ùy",
+    "uý": "úy",
+    "uỷ": "ủy",
+    "uỹ": "ũy",
+    "uỵ": "ụy",
+}
 _PREFIX = re.compile(r"^(?:tp\.?|thành phố|tỉnh)\s+")
 _SPLIT = re.compile(r"[,;/&|]|\s+và\s+")
 _JUNK = re.compile(r"[\[\]'\"()“”]")

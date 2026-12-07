@@ -71,7 +71,7 @@ export function saveFilters(filters: Filters) {
 }
 
 // Saved jobs: a tiny external store so every Save button stays in sync.
-type SavedJob = { job_id: string; title: string; company: string | null; location: string | null; salary: string };
+type SavedJob = { job_id: string; title: string; title_en?: string; company: string | null; location: string | null; salary: string };
 let saved: SavedJob[] = (() => {
   try {
     const raw = JSON.parse(localStorage.getItem(SAVED_KEY) ?? "[]");

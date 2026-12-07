@@ -59,7 +59,7 @@ describe("JobCard", () => {
     card();
     const link = screen.getByRole("link", { name: "Kỹ sư phần mềm" });
     expect(link).toHaveAttribute("href", "/jobs/VN-1?run=run-1");
-    expect(link).toHaveAttribute("lang", "vi");
+    expect(screen.getByText("Kỹ sư phần mềm")).toHaveAttribute("lang", "vi"); // no English label known: shown as written, tagged vi
     expect(screen.getByLabelText("Rank 2")).toBeInTheDocument();
     expect(screen.getByText("Hanoi")).toBeInTheDocument();
     expect(screen.getByText("Full-time")).toBeInTheDocument();

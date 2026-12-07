@@ -60,14 +60,17 @@ def ablation_section(on: MatchingOrchestrator | None, off: MatchingOrchestrator)
     if on is None:
         return [
             "Not run: job embeddings are missing or no embedding backend is installed "
-            "(`pip install -e \"backend[ml]\"`, then `python scripts/bootstrap.py --full --embed`). "
+            '(`pip install -e "backend[ml]"`, then `python scripts/bootstrap.py --full --embed`). '
             "No claim is made that the AI module improves ranking quality.",
             "",
         ]
     if not RELEVANCE.exists():
         return ["Not run: no relevance labels.", ""]
     profiles, labels, _ = labelled_profiles()
-    runs = {"semantic off (skill weight 0.65)": rank_all(off, profiles), "semantic on (weights as configured)": rank_all(on, profiles)}
+    runs = {
+        "semantic off (skill weight 0.65)": rank_all(off, profiles),
+        "semantic on (weights as configured)": rank_all(on, profiles),
+    }
     lines = [
         "Same labelled profiles, same index; only the semantic component changes. Jobs a human never labelled count as",
         "not relevant, which favours the variant the labels were collected for (semantic off); `labelled` shows how much",
@@ -99,8 +102,12 @@ def quality_section(orchestrator: MatchingOrchestrator) -> list[str]:
             "No Precision/Recall/F1 is reported until a human completes the labels with `docs/relevance-rubric.md`.",
             "",
         ]
-    lines = ["Semantic off (the configuration the labels were collected for).", "",
-             "| Variant | Profiles | Precision@10 | Recall@10 | F1@10 |", "| --- | ---: | ---: | ---: | ---: |"]
+    lines = [
+        "Semantic off (the configuration the labels were collected for).",
+        "",
+        "| Variant | Profiles | Precision@10 | Recall@10 | F1@10 |",
+        "| --- | ---: | ---: | ---: | ---: |",
+    ]
     for name, minimum in (("skill-only, strict (label 2)", 2), ("skill-only, lenient (labels 1-2)", 1)):
         m = evaluate(rankings, labels, K, minimum)
         lines.append(f"| {name} | {m['profiles']} | {m['precision']:.3f} | {m['recall']:.3f} | {m['f1']:.3f} |")

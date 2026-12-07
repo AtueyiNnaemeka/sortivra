@@ -1,8 +1,7 @@
 import { GraduationCap } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { LearnNext as LearnNextRow } from "../api/types";
-import { isMapped } from "../i18n/dataLabels";
-import { detectLang } from "../i18n/text";
+import { DataText } from "./DataText";
 import { useFormat } from "../i18n/useFormat";
 import styles from "./LearnNext.module.css";
 
@@ -27,8 +26,8 @@ export function LearnNext({ rows, pool }: { rows: LearnNextRow[]; pool: number }
         <ol className={styles.rows} aria-label={t("learn.aria")}>
           {rows.map((row) => (
             <li key={row.skill} className={styles.row}>
-              <span className={`chip chip-missing ${styles.skill}`} translate="no" lang={isMapped("skill", row.skill) ? undefined : detectLang(row.skill)}>
-                {format.label("skill", row.skill)}
+              <span className={`chip chip-missing ${styles.skill}`} translate="no">
+                <DataText kind="skill" value={row.skill} />
               </span>
               <span className={styles.bar} aria-hidden="true">
                 <span style={{ width: `${Math.max(4, (row.jobs / top) * 100)}%` }} />

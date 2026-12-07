@@ -36,7 +36,7 @@ function Header({ overlay }: { overlay: boolean }) {
   const links = (
     <>
       <NavLink to="/how-it-works">{t("nav.howItWorks")}</NavLink>
-      <NavLink to="/insights">{t("nav.insights")}</NavLink>
+      {/* Insights (benchmarks) is for markers and the curious, not for job seekers: footer + landing link only */}
       <NavLink to="/saved">
         <span>{t("nav.saved")}</span>
         {saved.length > 0 && <span className={styles.count}>{saved.length}</span>}

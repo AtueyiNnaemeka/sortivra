@@ -1,6 +1,7 @@
 import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { api } from "./client";
+import { registerMachineLabels } from "../i18n/dataLabels";
 import type {
   Benchmarks,
   CvParse,
@@ -14,8 +15,9 @@ import type {
 
 export const recommendationKey = (request: RecommendationRequest) => ["recommendations", request] as const;
 
+// Labels are registered before the data reaches any component, so the first render already shows them.
 export const fetchRecommendations = (request: RecommendationRequest) =>
-  api<Recommendation>("/recommendations", { method: "POST", json: request });
+  api<Recommendation>("/recommendations", { method: "POST", json: request }).then((r) => (registerMachineLabels(r.labels_en), r));
 
 export function useHealth() {
   return useQuery({
@@ -45,7 +47,10 @@ export function useRecommendations(request: RecommendationRequest | null) {
 export function useJob(jobId: string | undefined, runId: string | null) {
   return useQuery({
     queryKey: ["job", jobId, runId],
-    queryFn: () => api<JobDetail>(`/jobs/${encodeURIComponent(jobId!)}${runId ? `?run_id=${encodeURIComponent(runId)}` : ""}`),
+    queryFn: () =>
+      api<JobDetail>(`/jobs/${encodeURIComponent(jobId!)}${runId ? `?run_id=${encodeURIComponent(runId)}` : ""}`).then(
+        (d) => (registerMachineLabels(d.labels_en), d),
+      ),
     enabled: Boolean(jobId),
     staleTime: 5 * 60_000,
   });

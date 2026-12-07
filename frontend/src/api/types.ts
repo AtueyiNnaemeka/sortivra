@@ -1,4 +1,5 @@
 // Mirrors backend/src/sortivra/api/schemas.py and docs/openapi.json.
+import type { MachineLabels } from "../i18n/dataLabels";
 
 export type WorkMode = "onsite" | "hybrid" | "remote";
 
@@ -31,6 +32,7 @@ export type Recommendation = {
   timings_ms: Timings;
   results: Result[];
   learn_next: LearnNext[];
+  labels_en?: MachineLabels;
 };
 
 /** A skill the candidate lacks: `jobs` pooled ads list it; for `unlocks` of them it is the only missing skill. */
@@ -97,6 +99,7 @@ export type JobDetail = {
   matched_skills?: string[];
   missing_skills?: string[];
   breakdown?: Breakdown;
+  labels_en?: MachineLabels;
 };
 
 export type CvParse = { skills: string[]; years_estimate: number | null; text_chars: number };
