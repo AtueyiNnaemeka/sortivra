@@ -15,7 +15,21 @@ Semantic on vs off: see Ablation.
 
 ## Ablation: semantic on vs off (PRD 13.4)
 
-Not run: job embeddings are missing or no embedding backend is installed (`pip install -e "backend[ml]"`, then `python scripts/bootstrap.py --full --embed`). No claim is made that the AI module improves ranking quality.
+Same labelled profiles, same index; only the semantic component changes. Jobs a human never labelled count as
+not relevant, which favours the variant the labels were collected for (semantic off); `labelled` shows how much
+of each Top-10 was judged.
+
+| Variant | Precision@10 strict | Precision@10 lenient | Recall@10 lenient | F1@10 lenient | labelled |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| semantic off (skill weight 0.65) | 0.268 | 0.461 | 0.682 | 0.477 | 100% |
+| semantic on (weights as configured) | 0.289 | 0.465 | 0.735 | 0.488 | 93% |
+
+Mean Top-10 overlap between the two variants: 0.75.
+
+Reading: semantic scoring improves every metric slightly even though 7% of its Top-10 was never labelled and counts
+against it, so the true gain is at least this large. The sample is small (19-23 labelled profiles), so treat the size of
+the gain as indicative, not statistically established. Semantic scoring re-scores the pool the lexical indexes retrieve;
+it does not by itself retrieve ads that share no skill or title word with the profile.
 
 ## Weight sensitivity
 
