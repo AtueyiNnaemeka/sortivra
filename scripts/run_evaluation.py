@@ -6,11 +6,13 @@ Quality numbers are reported only when the manual labels exist; nothing is estim
 
 import json
 import sys
+from os import getenv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend" / "src"))
 
+from sortivra.ai.embeddings import create_adapter  # noqa: E402
 from sortivra.application.orchestrator import MatchingOrchestrator, RuntimeIndexes  # noqa: E402
 from sortivra.application.scoring import load_weights  # noqa: E402
 from sortivra.domain.models import CandidateProfile, Filters  # noqa: E402
@@ -25,32 +27,84 @@ REPORT = ROOT / "docs" / "evaluation-report.md"
 K = 10
 
 
-def quality_section(orchestrator: MatchingOrchestrator) -> list[str]:
-    if not RELEVANCE.exists():
-        return ["Not run: `scripts/build_relevance_set.py` has not been executed.", ""]
+def labelled_profiles() -> tuple[dict, dict, int]:
+    """Return ({profile_id: CandidateProfile}, {profile_id: {job_id: label}}, unlabelled count) from the relevance set."""
     data = json.loads(RELEVANCE.read_text())
-    labels, rankings, unlabelled = {}, {}, 0
+    profiles, labels, unlabelled = {}, {}, 0
     for entry in data["profiles"]:
         labels[entry["profile_id"]] = {c["job_id"]: c["label"] for c in entry["candidates"] if c["label"] is not None}
         unlabelled += sum(c["label"] is None for c in entry["candidates"])
-        profile = CandidateProfile(
+        profiles[entry["profile_id"]] = CandidateProfile(
             frozenset(entry["skills"]),
             entry["experience_years"],
             tuple(entry["target_roles"]),
             tuple(entry["preferred_locations"]),
         )
-        rankings[entry["profile_id"]] = [r["job_id"] for r in orchestrator.recommend(profile, K, Filters())["results"]]  # type: ignore[index, union-attr]
+    return profiles, labels, unlabelled
+
+
+def rank_all(orchestrator: MatchingOrchestrator, profiles: dict) -> dict[str, list[str]]:
+    return {
+        pid: [r["job_id"] for r in orchestrator.recommend(p, K, Filters())["results"]]  # type: ignore[index, union-attr]
+        for pid, p in profiles.items()
+    }
+
+
+def coverage(rankings: dict[str, list[str]], labels: dict) -> float:
+    """Share of returned Top-K jobs that a human labelled (unlabelled jobs count as not relevant)."""
+    shown = [(pid, job) for pid, jobs in rankings.items() for job in jobs]
+    return sum(job in labels[pid] for pid, job in shown) / len(shown) if shown else 0.0
+
+
+def ablation_section(on: MatchingOrchestrator | None, off: MatchingOrchestrator) -> list[str]:
+    if on is None:
+        return [
+            "Not run: job embeddings are missing or no embedding backend is installed "
+            "(`pip install -e \"backend[ml]\"`, then `python scripts/bootstrap.py --full --embed`). "
+            "No claim is made that the AI module improves ranking quality.",
+            "",
+        ]
+    if not RELEVANCE.exists():
+        return ["Not run: no relevance labels.", ""]
+    profiles, labels, _ = labelled_profiles()
+    runs = {"semantic off (skill weight 0.65)": rank_all(off, profiles), "semantic on (weights as configured)": rank_all(on, profiles)}
+    lines = [
+        "Same labelled profiles, same index; only the semantic component changes. Jobs a human never labelled count as",
+        "not relevant, which favours the variant the labels were collected for (semantic off); `labelled` shows how much",
+        "of each Top-10 was judged.",
+        "",
+        "| Variant | Precision@10 strict | Precision@10 lenient | Recall@10 lenient | F1@10 lenient | labelled |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for name, rankings in runs.items():
+        strict, lenient = evaluate(rankings, labels, K, 2), evaluate(rankings, labels, K, 1)
+        lines.append(
+            f"| {name} | {strict['precision']:.3f} | {lenient['precision']:.3f} | {lenient['recall']:.3f} | "
+            f"{lenient['f1']:.3f} | {coverage(rankings, labels):.0%} |"
+        )
+    a, b = runs.values()
+    overlap = sum(len(set(a[p]) & set(b[p])) for p in a) / (K * len(a))
+    lines += ["", f"Mean Top-{K} overlap between the two variants: {overlap:.2f}.", ""]
+    return lines
+
+
+def quality_section(orchestrator: MatchingOrchestrator) -> list[str]:
+    if not RELEVANCE.exists():
+        return ["Not run: `scripts/build_relevance_set.py` has not been executed.", ""]
+    profiles, labels, unlabelled = labelled_profiles()
+    rankings = rank_all(orchestrator, profiles)
     if unlabelled:
         return [
             f"Pending: {unlabelled} candidate jobs are still unlabelled in `{RELEVANCE.relative_to(ROOT)}`. "
             "No Precision/Recall/F1 is reported until a human completes the labels with `docs/relevance-rubric.md`.",
             "",
         ]
-    lines = ["| Variant | Profiles | Precision@10 | Recall@10 | F1@10 |", "| --- | ---: | ---: | ---: | ---: |"]
+    lines = ["Semantic off (the configuration the labels were collected for).", "",
+             "| Variant | Profiles | Precision@10 | Recall@10 | F1@10 |", "| --- | ---: | ---: | ---: | ---: |"]
     for name, minimum in (("skill-only, strict (label 2)", 2), ("skill-only, lenient (labels 1-2)", 1)):
         m = evaluate(rankings, labels, K, minimum)
         lines.append(f"| {name} | {m['profiles']} | {m['precision']:.3f} | {m['recall']:.3f} | {m['f1']:.3f} |")
-    return lines + ["", "Skill+semantic is compared only once job embeddings exist (see Ablation).", ""]
+    return lines + ["", "Semantic on vs off: see Ablation.", ""]
 
 
 def performance_section() -> list[str]:
@@ -81,11 +135,17 @@ def main() -> None:
     with sessions() as session:
         jobs = JobRepository(session).load_jobs()
     version, weights = load_weights(ROOT / "backend" / "config" / "scoring_v1.json")
+    model = getenv("EMBEDDING_MODEL", "paraphrase-multilingual-MiniLM-L12-v2")
+    with sessions() as session:
+        matrix = JobRepository(session).load_embedding_matrix(sorted(job.job_id for job in jobs), model)
     indexes = RuntimeIndexes.build(jobs)
     orchestrator = MatchingOrchestrator(indexes, weights, version)
+    semantic_on = None
+    adapter = create_adapter(model) if matrix is not None else None
+    if adapter is not None:
+        semantic_on = MatchingOrchestrator(RuntimeIndexes.build(jobs, matrix), weights, version, adapter)
     profiles = [profile for _, profile, _ in build_profiles(jobs)]
     sens = sensitivity(indexes, weights, profiles, K)
-    semantic = indexes.embeddings is not None
     out = [
         "# Evaluation report",
         "",
@@ -96,11 +156,7 @@ def main() -> None:
         *quality_section(orchestrator),
         "## Ablation: semantic on vs off (PRD 13.4)",
         "",
-        "Not run: no job embeddings are stored in this database (the sentence-transformers model has not been downloaded). "
-        "No claim is made that the AI module improves ranking quality."
-        if not semantic
-        else "Embeddings present: rerun with SEMANTIC_ENABLED toggled.",
-        "",
+        *ablation_section(semantic_on, orchestrator),
         "## Weight sensitivity",
         "",
         f"Mean Top-{K} overlap with the default ranking when one weight moves by ±0.05 (others renormalised), over {len(profiles)} profiles. "

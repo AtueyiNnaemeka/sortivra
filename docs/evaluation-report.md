@@ -4,16 +4,18 @@ Scoring `v1.0`, weights {'skill': 0.45, 'semantic': 0.2, 'experience': 0.15, 'ro
 
 ## Recommendation quality (PRD 13.3)
 
+Semantic off (the configuration the labels were collected for).
+
 | Variant | Profiles | Precision@10 | Recall@10 | F1@10 |
 | --- | ---: | ---: | ---: | ---: |
 | skill-only, strict (label 2) | 19 | 0.268 | 0.762 | 0.332 |
 | skill-only, lenient (labels 1-2) | 23 | 0.461 | 0.682 | 0.477 |
 
-Skill+semantic is compared only once job embeddings exist (see Ablation).
+Semantic on vs off: see Ablation.
 
 ## Ablation: semantic on vs off (PRD 13.4)
 
-Not run: no job embeddings are stored in this database (the sentence-transformers model has not been downloaded). No claim is made that the AI module improves ranking quality.
+Not run: job embeddings are missing or no embedding backend is installed (`pip install -e "backend[ml]"`, then `python scripts/bootstrap.py --full --embed`). No claim is made that the AI module improves ranking quality.
 
 ## Weight sensitivity
 
