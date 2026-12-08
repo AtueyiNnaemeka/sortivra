@@ -1,14 +1,120 @@
 # Sortivra
 
-**AI-powered job discovery with transparent Top-K ranking.**
-Describe yourself (skills, experience, target roles, city) or upload a CV, and Sortivra returns the best-matching jobs
-from ~35,000 Vietnamese job ads, with a score you can audit: matched skills, missing skills and a five-component breakdown.
+**Job matching for new graduates in Vietnam and the UK, with a ranking you can check.**
 
-Built for COMP50065 Data Structures & Algorithms. The assessed core is a hand-written DSA engine
-(inverted index, bounded min-heap, AVL tree, binary search, hash maps/sets, FIFO queue); the AI module supports it and never replaces it.
+[![ci](https://github.com/AtueyiNnaemeka/sortivra/actions/workflows/ci.yml/badge.svg)](https://github.com/AtueyiNnaemeka/sortivra/actions/workflows/ci.yml)
+[![licence: MIT](https://img.shields.io/badge/licence-MIT-164A41)](LICENSE)
 
-> **Status:** complete and tested end to end: React frontend ("The Living Index", a 3D landing and matching view),
-> REST API, DSA engine, ingestion, benchmarks and evaluation.
+Upload a CV or list your skills, and Sortivra ranks real job ads by how well they fit. Every match shows the skills you
+have, the ones you lack and a five-part score breakdown. The interface is in English and Vietnamese. The job data is
+about 35,000 Vietnamese ads; a 5,000-job sample is included in this repository.
+
+Built for COMP50065 Data Structures & Algorithms. The assessed core is a hand-written engine (inverted index, bounded
+min-heap, AVL tree, binary search, hash maps and sets, FIFO queue); the AI parts support it and never replace it.
+
+![Sortivra landing page](docs/i18n-screenshots/en-landing.png)
+
+## Contents
+
+[Try it online](#try-it-online) · [Run it locally](#run-it-locally) · [Tests](#tests) ·
+[Deploy your own copy](#deploy-your-own-copy) · [Features](#features) · [How it works](#how-it-works) ·
+[API](#api) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
+
+## Try it online
+
+- Site: <https://kind-hill-09b8d0600.5.azurestaticapps.net>
+- API health: <https://sortivra-api.azurewebsites.net/api/v1/health> · API docs:
+  <https://sortivra-api.azurewebsites.net/docs>
+
+It runs on student cloud credit, so it may be switched off after the course. The local setup below needs no account.
+
+To try it: choose **Find my matches**, add a few skills (for example `python, sql, excel`) or upload one of the sample
+CVs in [docs/testing/test-data](docs/testing/test-data), add a role and a city, then open a result to see why it ranks
+there. [docs/testing/test-cases.md](docs/testing/test-cases.md) is a step-by-step acceptance test script.
+
+## Run it locally
+
+You need **Python 3.11 or 3.12**, **Node 18 or newer** and **git**. No database server, Docker or dataset download.
+
+**Terminal 1: API**
+
+```bash
+git clone https://github.com/AtueyiNnaemeka/sortivra.git
+cd sortivra
+
+python3 -m venv .venv
+source .venv/bin/activate            # Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install -e "backend[test,ml,translate]" ruff
+
+python scripts/bootstrap.py          # creates sortivra.db with the 5,000-job sample and its vectors
+cd backend
+uvicorn sortivra.main:create_app --factory --port 8000
+```
+
+**Terminal 2: website**
+
+```bash
+cd sortivra/frontend
+npm install
+npm run dev
+```
+
+Open **<http://localhost:5173>**. API documentation is at <http://localhost:8000/docs>.
+
+- The first start downloads the multilingual embedding model (about 220 MB, once). Until the indexes are ready the API
+  answers `503` and the site shows "Search is starting up".
+- The translation model (about 140 MB) downloads the first time you press **Translate to English** on an ad.
+- To skip the models, install `backend[test]` only; matching then uses skills, experience, role and location.
+- For the Insights page, run `python scripts/run_benchmarks.py` once (about a minute).
+- On macOS or Linux, `make setup`, `make run` and `make web` are shortcuts for the steps above.
+
+### Full dataset (optional)
+
+About 35,000 jobs from [VietJobs](https://github.com/VinNLP/VietJobs) (MIT licence, see
+[docs/data-licence.md](docs/data-licence.md)). Put the CSV at `data/raw/VietJobs.csv`, then:
+
+```bash
+python scripts/import_dataset.py data/raw/VietJobs.csv    # clean and de-duplicate
+python scripts/bootstrap.py --full --force                # load
+python scripts/bootstrap.py --full --embed                # vectors: CPU only, about 2-3 hours
+python scripts/build_display_labels.py                    # optional English titles and skills, about 30 minutes
+```
+
+`data/raw/`, `data/processed/` and `data/models/` are git-ignored.
+
+## Tests
+
+With the virtualenv active, from the repository root:
+
+```bash
+cd backend && python -m pytest tests -q && cd ..    # 104 tests: engine, scoring, ingestion, API, latency
+ruff check backend scripts && ruff format --check backend scripts
+
+cd frontend
+npm test                 # 42 unit and component tests
+npm run lint             # no hardcoded interface text
+npm run i18n:check       # English and Vietnamese stay complete and consistent
+npm run build            # type check and production build
+npm run test:e2e         # 25 browser tests; needs the API on :8000 and Google Chrome
+```
+
+The browser tests cover both languages, accessibility (axe) and the acceptance journeys. Run
+`python scripts/run_benchmarks.py` first (one test reads the Insights page). With the bundled sample, 23 of the 25
+pass: the other two check English job titles and skill names, which exist only after the
+[full dataset](#full-dataset-optional) import and `build_display_labels.py`. Continuous integration runs everything
+above except the browser tests.
+
+To run the browser tests against a deployed copy instead:
+
+```bash
+E2E_BASE_URL=https://kind-hill-09b8d0600.5.azurestaticapps.net \
+E2E_API_URL=https://sortivra-api.azurewebsites.net/api/v1 npm run test:e2e
+```
+
+## Deploy your own copy
+
+[docs/deployment.md](docs/deployment.md) takes a fresh clone to Azure App Service and Static Web Apps, including cost,
+testing the deployed site and removing it again.
 
 ## Features
 - Ranked Top-K recommendations with explanations (`total = 0.45·skill + 0.20·semantic + 0.15·experience + 0.10·role + 0.10·location`)
@@ -20,127 +126,30 @@ Built for COMP50065 Data Structures & Algorithms. The assessed core is a hand-wr
 - "Useful match?" votes on every result, anonymous and one per run and job; `GET /api/v1/feedback/summary` gives the
   share rated useful, overall and by rank band (for the evaluation report)
 - Benchmark suite comparing every DSA choice with its classic baseline, with correctness checks
-- Optional multilingual semantic similarity (Sentence-Transformers)
+- Multilingual semantic similarity (fastembed, ONNX, on CPU) and on-demand Vietnamese to English ad translation
+- For graduates: an **Open to graduates only** filter (internships, fresher and junior roles, up to one year)
 - No accounts, no tracking: a profile is stored only if the user ticks consent; match votes carry no profile or identity
 
-## Live deployment
+## How it works
 
-The API runs on Google Cloud Run and the site on Cloudflare Pages; [docs/deployment.md](docs/deployment.md) has the
-exact commands, the free-tier limits it relies on and the trade-offs (cold start, temporary visitor data).
+| Layer | Technology |
+| --- | --- |
+| Website | React 18, TypeScript, Vite, TanStack Query, three.js (`@react-three/fiber`) |
+| API | FastAPI, SQLAlchemy, SQLite by default (PostgreSQL supported) |
+| Engine | Hand-written data structures in `backend/src/sortivra/dsa/` |
+| Models | Multilingual MiniLM embeddings; opus-mt-vi-en translation; both run locally, no API keys |
 
-## Quick start (5 minutes, any laptop)
-
-Requirements: **Python 3.11 or 3.12**, **Node 18+** and `git`. No database server, no Docker, no dataset download.
-
-```bash
-git clone https://github.com/AtueyiNnaemeka/sortivra.git
-cd sortivra
-
-python3 -m venv .venv
-source .venv/bin/activate            # Windows PowerShell: .venv\Scripts\Activate.ps1
-pip install -e "backend[test]"
-
-python scripts/bootstrap.py          # creates sortivra.db and loads the bundled 5,000-job sample (~20 s)
-cd backend
-uvicorn sortivra.main:create_app --factory --port 8000
-```
-
-In a second terminal, start the frontend:
-
-```bash
-cd frontend
-npm install
-npm run dev                          # http://localhost:5173
-```
-
-Open **http://localhost:5173**. The API docs are at **http://localhost:8000/docs**. Start-up takes a few seconds while the
-indexes build (routes answer `503 INDEX_NOT_READY` until then, and the site shows "Search is starting up").
-For the Insights page, run `python scripts/run_benchmarks.py` once (about a minute) to fill the benchmark tables.
-
-`make install`, `make setup` and `make run` do the same on macOS/Linux.
-
-### Demo script (3 minutes, in the browser)
-
-1. **Landing** (`/`): the product page (who it is for, the gap it closes, how it works, live job counts, FAQ) over the 3D field of about 35,000 points.
-2. **Find my matches**: drop a CV or type skills (autocomplete after two letters, comma-separated paste works), add a role
-   such as "Data Engineer", pick cities, then **Show my matches**.
-3. **Matching** (`/matching`): the field narrows to the jobs that share a skill with you, the survivors gather, and the
-   Top-K glass cards rise onto a stepped podium in score order. Each of the four stages shows its real server time
-   from `timings_ms`. Press **Stay on this view** to hold it while presenting.
-4. **Results**: filters re-rank live; open a job to see the five score bars, matched skills and "Skills to learn".
-   Show **What to learn next** (with course links), **Copy list** / **Save as PDF**, and a **Useful match?** vote.
-5. **Insights**: optimised vs baseline latency, comparison counts, correctness badge.
-
-Add `?fps` to any URL for a frame-rate meter, `?tier=static|lite|full` to force a rendering tier.
-
-### API demo (2 minutes)
-
-In the `/docs` page:
-1. `GET /api/v1/skills/suggest?q=py` -> `python` (alias `py` resolved by the hash map + binary search).
-2. `POST /api/v1/cv/parse` -> upload any `.txt`/`.pdf`/`.docx` CV; skills are extracted.
-3. `POST /api/v1/recommendations` with:
-   ```json
-   {"profile": {"skills": ["python", "sql", "excel"], "experience_years": 3,
-                "target_roles": ["Data Analyst"], "preferred_locations": ["hà nội"]},
-    "k": 5, "filters": {"salary_min": 10000000}}
-   ```
-   -> ranked jobs with `breakdown`, `matched_skills`, `missing_skills` and `timings_ms` per stage.
-4. `GET /api/v1/jobs/{job_id}?run_id=...` -> job detail plus the stored score breakdown of that run.
-5. Prove the algorithms: `python scripts/run_benchmarks.py` (about 1 minute on the sample), then read `data/benchmarks/latest.csv`.
-
-Or with curl:
-```bash
-curl -s -X POST localhost:8000/api/v1/recommendations -H 'content-type: application/json' \
-  -d '{"profile":{"skills":["python","sql"]},"k":3}'
-```
-
-## The full dataset (optional, ~35,000 jobs)
-
-The bundled sample is enough for a demo. For the full VietJobs set (MIT licence, see `docs/data-licence.md`):
-
-```bash
-pip install huggingface_hub
-huggingface-cli download dinhieufam/VietJobs --repo-type dataset --local-dir ./hf     # or git clone https://github.com/VinNLP/VietJobs
-mkdir -p data/raw && cp hf/VietJobs.csv data/raw/          # adjust the file name if the download differs
-python scripts/import_dataset.py data/raw/VietJobs.csv      # -> data/processed/vietjobs.jsonl (clean + dedupe)
-python scripts/bootstrap.py --full --force                  # load into the database (~2 minutes)
-python scripts/build_display_labels.py                      # optional: English labels for Vietnamese titles/skills (~30 min, needs the translate extra)
-```
-
-`data/raw/` and `data/processed/` are git-ignored; never commit the full dataset.
-
-## Semantic scoring (optional, recommended for the demo)
-
-Without it Sortivra scores with skills, experience, role and location (the 0.20 semantic weight moves to the skill component, as the PRD specifies).
-The repository ships pre-computed vectors for the sample jobs, so enabling it takes two commands:
-
-```bash
-pip install -e "backend[ml]"        # fastembed (ONNX): no PyTorch, works on Intel/Apple Mac, Windows, Linux
-python scripts/bootstrap.py         # loads the shipped vectors into the database (already-loaded DBs: add --force)
-```
-
-Restart the API. On first start it downloads the multilingual model (~220 MB, once) and warms it up, so `/health` answers
-`503` for up to a minute, then reports `"semantic_enabled": true`. Set `SEMANTIC_ENABLED=false` to switch it off.
-For the full dataset (or any new jobs) generate vectors with `python scripts/bootstrap.py --full --embed`; this is CPU-bound
-(about 250 jobs per minute on a laptop), so run it once ahead of time.
-
-## Tests, lint, benchmarks
-
-```bash
-cd backend && python -m pytest tests -q      # 85 tests: DSA property tests, scoring rules, ingestion, API, latency
-cd frontend && npm test && npm run build     # 12 Vitest tests; type check + production build
-ruff check backend scripts                   # lint (pip install ruff)
-python scripts/run_benchmarks.py             # latency/comparison tables, JSON + CSV in data/benchmarks/
-python scripts/label_relevance.py            # label the relevance set by hand (about 20 min) for Precision@K
-python scripts/run_evaluation.py             # regenerates docs/evaluation-report.md
-python scripts/export_openapi.py             # writes the API contract to docs/openapi.json
-```
+The inverted index finds jobs that share a skill, filters narrow them (AVL tree for salary ranges), each is scored, and
+a bounded min-heap keeps the best K. [System architecture](docs/system-architecture.md) and
+[design decisions](docs/decisions.md) explain the choices.
 
 Measured on the full 35,404-job dataset: end-to-end recommendation **median 38 ms, p95 112 ms** (target < 300 ms);
 inverted index vs linear scan retrieval **0.7 ms vs 26 ms**; bounded heap vs merge sort Top-10 **2.7 ms vs 109 ms**, outputs identical.
-Details: `docs/algorithm-analysis.md`, `docs/evaluation-report.md`.
+Details: [algorithm analysis](docs/algorithm-analysis.md) and [evaluation report](docs/evaluation-report.md).
 
-## API overview (`/api/v1`)
+## API
+
+All paths start with `/api/v1`.
 
 | Method and path | Purpose |
 | --- | --- |
@@ -151,9 +160,18 @@ Details: `docs/algorithm-analysis.md`, `docs/evaluation-report.md`.
 | `POST /candidates/profile` | create/update a profile (persisted only with `consent_stored: true`) |
 | `POST /recommendations` | Top-K ranked jobs with explanations |
 | `GET /jobs/{id}?run_id=` | job detail (+ stored breakdown) |
+| `POST /translate` | translate a stored job ad field from Vietnamese to English |
+| `POST /feedback` · `GET /feedback/summary` | rate a shown result · share rated useful |
 | `POST /benchmarks` (header `X-Admin-Token`) · `GET /benchmarks/latest` | run / read benchmarks |
 
 Errors share one envelope: `{"error": {"code", "message", "fields"?}, "request_id"}`. Limits: K 1-50, 60 skills, CV 5 MB, 60 requests/min/IP.
+
+```bash
+curl -s -X POST localhost:8000/api/v1/recommendations -H 'content-type: application/json' \
+  -d '{"profile":{"skills":["python","sql"]},"k":3}'
+```
+
+The contract is in [docs/openapi.json](docs/openapi.json) (`python scripts/export_openapi.py` regenerates it).
 
 ## Frontend: The Living Index
 
@@ -171,67 +189,61 @@ Only five colours are used (`#164A41 #4D774E #9DC88D #F1B24A #FFFFFF`, tints via
   the three.js chunk (~250 KB gzip) loads lazily and never blocks the first paint.
 - The canvas is `aria-hidden`; everything it shows is also in the HTML (stage list, live summary, results).
 
-## For fresh graduates
+Add `?fps` to any URL for a frame-rate meter, or `?tier=static|lite|full` to force a rendering tier.
 
-- **Open to graduates only** (first filter): internships, fresher/junior roles and ads asking for at most one year. Matching cards carry a badge.
-- **What to learn next** (above the results): the skills you lack, ranked by how many of your matching jobs ask for them, and how many
-  ads each one would turn into a full skill match. Personality traits listed as "skills" in the ads are left out (`backend/config/not_learnable.json`).
+## Languages
 
-## Language: English and Vietnamese
-
-A language switcher ("EN ▾" / "VI ▾") sits in the header (and the mobile menu). The choice is stored in the browser and can be forced
-with `?lang=vi` or `?lang=en`; the first visit follows the browser language. All interface text, dataset labels (employment type,
-work mode, categories, cities), numbers, salaries and error messages change without a reload. Job ad text is shown as written
-(it is source data) with a small "Original ad in Vietnamese" tag when it differs from the interface language.
-
-### Translate this ad (English interface, optional)
-
-With the interface in English, each Vietnamese ad section has a **Translate to English** button. It calls `POST /api/v1/translate`
-(a stored `job_id` and a field, never free text), which runs the self-hosted
-[opus-mt-vi-en](https://huggingface.co/Helsinki-NLP/opus-mt-vi-en) model through CTranslate2 on the CPU: free, no API key, the text never
-leaves your machine. The translation is labelled "Machine-translated to English", can be flipped back to the original, and is cached per ad.
-
-```bash
-pip install -e "backend[translate]"   # ctranslate2 + sentencepiece (no PyTorch)
-# the ~140 MB model downloads to data/models/ on the first translation (or: huggingface-cli download gaudi/opus-mt-vi-en-ctranslate2 --local-dir data/models/opus-mt-vi-en-ct2)
-```
-
-Without the extra, the button simply does not appear (`/health` reports `translation_available`). Set `TRANSLATION_ENABLED=false` to turn it off.
-The first translation after a restart takes about 5-10 s (model load); after that about 1 s per ad section. Quality is that of a small
-open model: fine for the gist, weaker on slang, product names and unusual skill spellings (e.g. "Javascript" can come out wrong).
-
-```bash
-cd frontend
-npm run i18n:check     # en/vi have the same keys, placeholders and markup; no empty or unused strings
-npm run lint           # no hardcoded text in JSX (eslint-plugin-i18next)
-npm run i18n:values    # regenerate docs/i18n-data-values.md from the running API
-npm run test:e2e       # Playwright: 25 browser tests (i18n + axe in both languages, and the UAT journeys TC-01..TC-32); needs the API on :8000 and Chrome
-```
-
-In development `?lang=pseudo` turns every translated string into accented, longer text in brackets: anything still in plain
-English is hardcoded. The Vietnamese was written by an AI and **needs native-speaker review** (`docs/i18n-glossary.md`).
+The header switcher, or `?lang=en` / `?lang=vi`, changes all interface text, dataset labels, numbers, salaries and
+errors without a reload. Job ads are shown as written, with an optional machine translation in the English interface
+that is labelled, reversible and never sends text to an outside service. In development, `?lang=pseudo` exposes any
+hardcoded string. The Vietnamese copy was written with AI and still needs native-speaker review
+([glossary](docs/i18n-glossary.md)).
 
 ## Configuration
 
-Copy `.env.example` to `.env` (optional). Key variables: `DATABASE_URL` (default SQLite file; PostgreSQL supported),
-`FRONTEND_ORIGIN` (CORS), `ADMIN_TOKEN` (enables `POST /benchmarks`), `SEMANTIC_ENABLED`, `RATE_LIMIT_PER_MIN`.
+Everything has a default. The API reads these environment variables ([.env.example](.env.example) lists them for
+Docker Compose; the local server does not load a `.env` file by itself):
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `DATABASE_URL` | `sqlite:///sortivra.db` in the repository root | database |
+| `FRONTEND_ORIGIN` | local Vite addresses | allowed web origins, comma-separated |
+| `SEMANTIC_ENABLED`, `TRANSLATION_ENABLED` | `true` | switch the models off |
+| `ADMIN_TOKEN` | empty | enables `POST /benchmarks` |
+| `RATE_LIMIT_PER_MIN` | `60` | requests per minute per IP on write routes |
+
+The website reads `VITE_API_BASE_URL` at build time (default `http://localhost:8000/api/v1`).
 
 ## Project layout
 
 ```
 backend/src/sortivra/   api/ application/ ai/ dsa/ domain/ infrastructure/ evaluation/
-backend/config/         scoring_v1.json (frozen weights), skill_aliases.json
+backend/config/         scoring weights, skill aliases, title glossary
 backend/tests/          unit/ integration/ performance/
-scripts/                bootstrap, import_dataset, run_benchmarks, build_relevance_set, run_evaluation
-data/sample/            5,000-job demo sample (seed 42; up to 800 tech jobs: AI, data, software, DevOps; rest stratified by category)
-docs/                   system-architecture, algorithm-analysis, decisions, evaluation-report, dataset audit, licence
-frontend/src/            api/ components/ pages/ state/ styles/ three/ (lazy-loaded WebGL scene) test/
+frontend/src/           api/ components/ pages/ state/ i18n/ styles/ three/ test/
+frontend/e2e/           browser tests
+scripts/                data setup, benchmarks, evaluation, test pack, deployment package
+deploy/                 start script and pinned requirements for Azure
+data/sample/            5,000-job demo sample (seed 42) and its vectors
+data/benchmarks/        latest benchmark results
+data/evaluation/        relevance labelling set
+docs/                   architecture, analysis, decisions, deployment, testing
 ```
+
+| Script | What it does |
+| --- | --- |
+| `bootstrap.py` | create the database and load jobs and vectors |
+| `import_dataset.py` · `audit_dataset.py` | clean the raw dataset · report its quality |
+| `build_display_labels.py` · `export_sample_embeddings.py` | English labels · regenerate the sample vectors |
+| `run_benchmarks.py` · `run_evaluation.py` | speed tables · evaluation report |
+| `build_relevance_set.py` · `label_relevance.py` | prepare and label the relevance set |
+| `make_test_pack.py` · `export_openapi.py` | acceptance test pack · API contract |
+| `make_deploy_db.py` · `make_azure_package.py` | deployment package (`make deploy-package`) |
 
 ## Docker (optional)
 
-`cp .env.example .env && docker compose up --build` starts PostgreSQL, the API (runs Alembic migrations) and a one-shot ingestion of the sample.
-This path has not been exercised in CI; the SQLite quick start above is the supported route.
+`cp .env.example .env && docker compose up --build` starts PostgreSQL, the API (with Alembic migrations) and a one-off
+load of the sample. This path is not exercised in CI; the local setup above is the supported route.
 
 ## Troubleshooting
 
@@ -240,13 +252,15 @@ This path has not been exercised in CI; the SQLite quick start above is the supp
 | `503 INDEX_NOT_READY` | indexes are still building; wait and retry `/health` |
 | `jobs_indexed: 0` | run `python scripts/bootstrap.py` from the repository root |
 | `semantic_enabled: false` | install `backend[ml]`, then `python scripts/bootstrap.py --force`; check the API log for "embedding model failed to load" |
+| Site shows a connection error | check the API is running on :8000 and that you opened the site on `localhost:5173` |
 | `sortivra.db` locked or stale | stop the server, delete `sortivra.db`, rerun `bootstrap.py` |
 | Port 8000 busy | `uvicorn ... --port 8001` |
 
 ## Limits and honesty notes
-- Relevance quality (Precision@K) is not claimed: it needs the manual labelling set (`python scripts/label_relevance.py`, rubric in `docs/relevance-rubric.md`); the report says "pending" until it is done.
+- Relevance quality (Precision@K) is not claimed: it needs the manual labelling set (`python scripts/label_relevance.py`, [rubric](docs/relevance-rubric.md)); the report says "pending" until it is done.
 - A profile with only target roles (no skills) is matched by job-title words instead of skills; see `docs/decisions.md`.
 - Scores favour jobs that list few skills, because the skill component is `|matched| / |job skills|` as specified.
 
 ## Licence
-MIT (`LICENSE`). The VietJobs dataset is MIT-licensed by VinNLP (2025).
+Code: MIT ([LICENSE](LICENSE)). The VietJobs dataset is MIT-licensed by VinNLP (2025). Photo credits:
+[frontend/public/img/landing/CREDITS.md](frontend/public/img/landing/CREDITS.md).

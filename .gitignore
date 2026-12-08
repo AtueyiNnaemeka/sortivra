@@ -19,5 +19,10 @@ data/rejected/*.csv
 frontend/e2e/screenshots/
 test-results/
 playwright-report/
-# built by scripts/make_deploy_db.py and baked into the Cloud Run image; never committed
+# built by scripts/make_deploy_db.py for deployment; never committed
 deploy/data/
+# built by scripts/make_azure_package.py
+deploy/models/
+deploy/azure.zip
+# one file per benchmark run; latest.json and latest.csv are the committed copies
+data/benchmarks/????????-*.json

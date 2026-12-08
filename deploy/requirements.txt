@@ -1,0 +1,17 @@
+# Versions the API was tested with (Python 3.12). Mirrors backend/pyproject.toml with the ml and translate extras.
+alembic==1.20.1
+ctranslate2==4.9.2
+fastapi==0.165.2
+fastembed==0.9.1
+huggingface_hub==1.33.0
+numpy==2.5.5
+onnxruntime==1.23.2
+pdfplumber==0.11.11
+psycopg[binary]==3.3.9
+pydantic==2.14.4
+python-docx==1.2.0
+python-multipart==0.0.34
+sentencepiece==0.2.2
+SQLAlchemy==2.1.10
+tokenizers==0.23.3
+uvicorn[standard]==0.55.0

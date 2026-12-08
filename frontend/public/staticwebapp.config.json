@@ -1,0 +1,7 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/assets/*", "/img/*", "/*.{ico,png,svg,webp,js,css,json,txt,woff,woff2}"]
+  },
+  "mimeTypes": { ".webp": "image/webp" }
+}

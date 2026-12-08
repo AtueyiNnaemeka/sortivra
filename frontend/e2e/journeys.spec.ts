@@ -171,8 +171,9 @@ test("TC-13 TC-14 TC-16 TC-17 TC-18 TC-19: result size, filters, salary, graduat
   // TC-17/18: graduate mode; every card is badged; learn-next has no personality traits
   await page.getByRole("checkbox", { name: /Open to graduates only/ }).check();
   await expect(active).toContainText("Open to graduates");
-  const n = await cards.count();
-  if (n > 0) await expect(page.locator("article", { hasText: "Open to graduates" })).toHaveCount(n);
+  // the list is replaced a moment after the chip appears, so poll until every card shown carries the badge
+  const badged = page.locator("article", { hasText: "Open to graduates" });
+  await expect.poll(async () => (await cards.count()) - (await badged.count())).toBe(0);
   const learn = page.getByRole("list", { name: "Skills to learn, ranked" });
   if (await learn.count()) for (const trait of ["honesty", "trung thực", "careful", "cẩn thận"]) await expect(learn).not.toContainText(trait);
 

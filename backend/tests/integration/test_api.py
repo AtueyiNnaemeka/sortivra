@@ -360,7 +360,7 @@ def test_match_feedback_is_one_vote_per_shown_result(client):
 
 
 def test_jobs_can_load_from_a_separate_read_only_database(seeded, tmp_path, monkeypatch):
-    """Cloud Run layout: the job catalogue comes from JOBS_DATABASE_URL; runs and votes go to a small database."""
+    """Deployment layout: the job catalogue comes from JOBS_DATABASE_URL; runs and votes go to a small database."""
     jobs_url, _ = seeded
     runs_url = f"sqlite:///{tmp_path / 'app.db'}"
     monkeypatch.setenv("JOBS_DATABASE_URL", jobs_url)

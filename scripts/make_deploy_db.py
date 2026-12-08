@@ -1,4 +1,4 @@
-"""Split sortivra.db into the two SQLite files the Cloud Run image bakes in (deploy/data/, git-ignored).
+"""Split sortivra.db into the two SQLite files the deployment package ships (deploy/data/, git-ignored).
 
 - jobs.db: the job catalogue (jobs, skills, job_skills, job_embeddings). Read-only at run time (JOBS_DATABASE_URL).
 - app.db:  everything a visitor writes (runs, votes, consented profiles), shipped empty except for the benchmark

@@ -23,7 +23,7 @@ export async function open(page: Page, path: string, lang: Lang, draft = true) {
 }
 
 export async function requireApi(page: Page) {
-  const response = await page.request.get("http://localhost:8000/api/v1/health");
+  const response = await page.request.get(`${process.env.E2E_API_URL ?? "http://localhost:8000/api/v1"}/health`);
   expect(response.ok(), "the API must be running on :8000 (make run)").toBeTruthy();
 }
 

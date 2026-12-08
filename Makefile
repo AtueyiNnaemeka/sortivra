@@ -1,4 +1,4 @@
-.PHONY: deploy-db openapi label install setup run web test lint format sample benchmarks evaluate
+.PHONY: deploy-package openapi label install setup run web test lint format sample benchmarks evaluate
 install:      ## install backend + dev tools into the active virtualenv
 	pip install -e "backend[test]" ruff
 setup:        ## create tables and load the bundled sample (FULL=1 for the whole dataset)
@@ -25,5 +25,6 @@ openapi:     ## regenerate docs/openapi.json (the API contract)
 	python scripts/export_openapi.py
 label:       ## label the relevance set by hand in the terminal
 	python scripts/label_relevance.py
-deploy-db:   ## split sortivra.db into deploy/data/jobs.db + app.db for the Cloud Run image (docs/deployment.md)
+deploy-package:  ## build deploy/azure.zip for Azure App Service (docs/deployment.md)
 	python scripts/make_deploy_db.py
+	python scripts/make_azure_package.py

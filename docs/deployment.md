@@ -1,87 +1,111 @@
-# Deployment: Cloud Run (API) + Cloudflare Pages (frontend)
+# Deployment: Azure App Service (API) + Static Web Apps (frontend)
 
-The API runs on Google Cloud Run in `asia-southeast1` (Singapore, closest to Vietnam). The frontend is a static
-build on Cloudflare Pages. Both fit the free tiers for demo traffic; a $5 budget alert guards the Google side.
+The API runs on a Linux App Service plan and the frontend on Azure Static Web Apps (free plan). This guide deploys
+your own copy from a fresh clone; the project's live copy is linked in the [README](../README.md).
 
-| Part | Where | Settings |
-| --- | --- | --- |
-| API | Cloud Run service `sortivra-api` | 1 vCPU, 2 GiB, min 0 / max 1 instance, request-based billing, startup CPU boost |
-| Image | Artifact Registry `sortivra` | about 1.2 GB: code, 35,404 jobs + vectors, embedding and translation models |
-| Frontend | Cloudflare Pages project `sortivra` | `frontend/dist`, built with `VITE_API_BASE_URL` pointing at the API |
+## What you need
 
-Free-tier facts this plan relies on (checked 2026-12-08; Google and Cloudflare can change them):
+- An Azure subscription ([Azure for Students](https://azure.microsoft.com/free/students/) gives credit without a card)
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli), Node 18+, Python 3.11 or 3.12
+- The local [quick start](../README.md#run-it-locally) done, so that `sortivra.db` exists with vectors
 
-- Cloud Run (request-based billing): 180,000 vCPU-seconds, 360,000 GiB-seconds and 2 million requests per month.
-  At 1 vCPU / 2 GiB that is about 50 hours of active instance time a month. A billing account is required.
-- Artifact Registry: 0.5 GB free; the image is larger, so expect roughly $0.10 a month for storage.
-- Cloud Build: 2,500 free build-minutes a month on the default machine (one build takes about 10 minutes).
-- Cloudflare Pages (free): 500 builds a month, 20,000 files, 25 MiB per file. With no `404.html`, Pages serves
-  `index.html` for unknown paths, so `/results` and `/jobs/...` work on refresh without a redirect rule.
+**Cost:** the B2 plan is about $28 a month in East Asia (December 2026); the static site is free. B1 (1.75 GB) is too
+small for the full application. See [Saving money](#saving-money).
 
-Known trade-offs, accepted for this deployment:
+## 1. Choose names
 
-- **Cold start.** With min-instances 0, the first visit after about 15 idle minutes starts a new instance, which
-  loads the index and models before it accepts traffic (`BACKGROUND_LOAD=false`); expect about a minute.
-- **Visitor data is temporary.** Runs, "Useful match?" votes and consented profiles live in the instance's `app.db`
-  and disappear when the instance stops. The job catalogue (`jobs.db`) is baked into the image and never changes.
-
-## One-time setup (account owner)
+Web app names are unique across Azure, so pick your own. Student subscriptions only allow some regions; list yours
+with `az policy assignment list --query "[].parameters.listOfAllowedLocations.value"`. Static Web Apps is offered in
+only a few regions (East Asia is one).
 
 ```bash
-brew install --cask google-cloud-sdk        # Google Cloud CLI
-gcloud auth login
-gcloud projects create PROJECT_ID           # or pick an existing project
-gcloud config set project PROJECT_ID
-gcloud billing accounts list                # note the ACCOUNT_ID
-gcloud billing projects link PROJECT_ID --billing-account=ACCOUNT_ID
-gcloud services enable run.googleapis.com artifactregistry.googleapis.com cloudbuild.googleapis.com \
-  billingbudgets.googleapis.com
-gcloud artifacts repositories create sortivra --repository-format=docker --location=asia-southeast1
-
-# budget alert: e-mails the billing admins at 50%, 90% and 100% of $5 a month
-gcloud billing budgets create --billing-account=ACCOUNT_ID --display-name="sortivra monthly" \
-  --budget-amount=5USD --filter-projects=projects/PROJECT_ID \
-  --threshold-rule=percent=0.5 --threshold-rule=percent=0.9 --threshold-rule=percent=1.0
-
-cd frontend && npx wrangler login           # Cloudflare account (free)
+az login
+RG=sortivra-rg
+REGION=eastasia
+API=sortivra-api-yourname
+WEB=sortivra-web
 ```
 
-## Deploy the API
-
-The image needs three local artefacts that are not in git: the full database with vectors (`sortivra.db`, see
-"The full dataset" in the README), the translation model (`data/models/opus-mt-vi-en-ct2`) and the English display
-labels (`data/processed/display_en.json`).
+## 2. Create the resources (once)
 
 ```bash
-python scripts/make_deploy_db.py            # -> deploy/data/jobs.db (catalogue) + app.db (benchmarks only)
-gcloud meta list-files-for-upload | head    # optional: what .gcloudignore will upload (about 320 MB)
+az provider register -n Microsoft.Web --wait
+az group create -n $RG -l $REGION
+az appservice plan create -g $RG -n sortivra-plan --is-linux --sku B2 -l $REGION
+az webapp create -g $RG -p sortivra-plan -n $API --runtime "PYTHON:3.12"
+az staticwebapp create -g $RG -n $WEB -l $REGION --sku Free
+SITE=https://$(az staticwebapp show -g $RG -n $WEB --query defaultHostname -o tsv)
 
-IMAGE=asia-southeast1-docker.pkg.dev/PROJECT_ID/sortivra/api
-gcloud builds submit --config deploy/cloudbuild.yaml --substitutions=_IMAGE=$IMAGE
-
-gcloud run deploy sortivra-api --image $IMAGE --region asia-southeast1 \
-  --cpu 1 --memory 2Gi --min-instances 0 --max-instances 1 --concurrency 10 \
-  --cpu-boost --execution-environment gen2 --port 8080 --allow-unauthenticated \
-  --set-env-vars FRONTEND_ORIGIN=https://sortivra.pages.dev
+az webapp config appsettings set -g $RG -n $API --settings SCM_DO_BUILD_DURING_DEPLOYMENT=true \
+  WEBSITES_CONTAINER_START_TIME_LIMIT=900 SEMANTIC_ENABLED=true TRANSLATION_ENABLED=true FRONTEND_ORIGIN=$SITE
+az webapp config set -g $RG -n $API --startup-file "sh startup.sh" --always-on true \
+  --min-tls-version 1.2 --ftps-state Disabled --generic-configurations '{"healthCheckPath":"/api/v1/health"}'
+az webapp update -g $RG -n $API --https-only true
 ```
 
-`gcloud run deploy` prints the service URL (`https://sortivra-api-....asia-southeast1.run.app`). Check it:
-`curl $API_URL/api/v1/health` should say `"status":"ready"` with 35,404 jobs.
+## 3. Deploy the API
 
-## Deploy the frontend
+From the repository root, with the virtualenv active:
+
+```bash
+pip install -e "backend[ml,translate]"
+make deploy-package        # -> deploy/azure.zip (about 430 MB with the full dataset)
+az webapp deploy -g $RG -n $API --src-path deploy/azure.zip --type zip --async true
+curl https://$API.azurewebsites.net/api/v1/health     # "status":"ready" after a few minutes
+```
+
+The first upload straight after changing settings can fail with a 502 while the app restarts; run it again.
+
+The package ships whatever `sortivra.db` holds: the 5,000-job sample after the quick start, or about 35,000 jobs after
+the [full import](../README.md#full-dataset-optional). Without the optional local files (translation model, English
+display labels) it still deploys; the model is then downloaded on the first translation.
+
+## 4. Deploy the frontend
 
 ```bash
 cd frontend
-VITE_API_BASE_URL=$API_URL/api/v1 npm run build
-npx wrangler pages deploy dist --project-name sortivra --branch main
+npm install
+VITE_API_BASE_URL=https://$API.azurewebsites.net/api/v1 npm run build
+SWA_CLI_DEPLOYMENT_TOKEN=$(az staticwebapp secrets list -n $WEB -g $RG --query properties.apiKey -o tsv) \
+  npx -y @azure/static-web-apps-cli@2 deploy dist --env production
+echo $SITE
 ```
 
-If the Pages address is not `https://sortivra.pages.dev` (the name can be taken), update the API's allowed origin:
-`gcloud run services update sortivra-api --region asia-southeast1 --update-env-vars FRONTEND_ORIGIN=https://...`.
-Several origins can be given, comma-separated.
+`public/staticwebapp.config.json` serves `index.html` for application routes, so refreshing `/results` works.
 
-## Updating
+## 5. Test the deployed copy
 
-- Code change in the API: rebuild the image and `gcloud run deploy` again (same commands).
-- New jobs or vectors: rebuild `sortivra.db`, rerun `scripts/make_deploy_db.py`, then rebuild and deploy.
-- Frontend change: build and `wrangler pages deploy` again.
+With Google Chrome installed, still in `frontend/`:
+
+```bash
+E2E_BASE_URL=$SITE E2E_API_URL=https://$API.azurewebsites.net/api/v1 npx playwright test
+```
+
+The suite creates ordinary anonymous searches on the server. It intercepts its own "Useful match?" vote, so it adds no
+votes. Against a sample-only deployment, expect the two English-label tests to fail (see the README), and run the
+benchmarks before packaging so that the Insights page has data.
+
+## How the API runs
+
+`deploy/startup.sh`:
+
+- copies the read-only catalogue `jobs.db` to local disk,
+- keeps visitor data (runs, votes, consented profiles) in `/home/data/app.db`, which survives restarts and redeploys,
+- trusts `X-Forwarded-For` only from private addresses, so visitors cannot spoof the IP used for rate limiting.
+
+Measured on the live service with the full dataset: a search takes 120-170 ms on the server, the application uses up
+to 1.6 GB of memory, and the B2 plan sits around 60-90% memory with short peaks above 90% during restarts.
+
+## Saving money
+
+Stopping the web app does not stop the charge for the plan. Between demos you can switch to the free F1 tier with the
+two models off. This path has not been tried on Azure; without models the API used under 400 MB locally.
+
+```bash
+az webapp config appsettings set -g $RG -n $API --settings SEMANTIC_ENABLED=false TRANSLATION_ENABLED=false
+az webapp config set -g $RG -n $API --always-on false
+az appservice plan update -g $RG -n sortivra-plan --sku F1
+```
+
+To go back: `--sku B2`, `--always-on true`, and set both settings to `true`. To remove everything:
+`az group delete -n $RG`.

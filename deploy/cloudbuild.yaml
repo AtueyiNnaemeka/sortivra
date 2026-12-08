@@ -1,7 +1,0 @@
-# gcloud builds submit --config deploy/cloudbuild.yaml --substitutions=_IMAGE=REGION-docker.pkg.dev/PROJECT/sortivra/api
-steps:
-  - name: gcr.io/cloud-builders/docker
-    args: ["build", "-f", "deploy/api.Dockerfile", "-t", "${_IMAGE}", "."]
-images: ["${_IMAGE}"]
-# default machine (e2-standard-2): the one the Cloud Build free tier covers
-timeout: 1800s

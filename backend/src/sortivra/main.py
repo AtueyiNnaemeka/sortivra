@@ -84,8 +84,8 @@ def create_app(
     version, weights = load_weights(ROOT / "backend" / "config" / "scoring_v1.json")
     sessions, engine = session_factory(database_url)
     prepare_schema(engine)
-    # Optional split for hosts with an in-memory writable layer (Cloud Run): the large job catalogue is read from a
-    # read-only file, so writing a run or a vote never copies it into memory. Unset = one database, as before.
+    # Optional split for deployment: the large job catalogue is read from a file on fast local disk, while runs and
+    # votes go to a small database on persistent storage. Unset = one database, as before.
     jobs_url = getenv("JOBS_DATABASE_URL")
     job_sessions = session_factory(jobs_url)[0] if jobs_url else None
     services = Services(
@@ -108,8 +108,8 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-        # BACKGROUND_LOAD=false builds the indexes before the server accepts traffic: on Cloud Run the CPU is only
-        # fully available during start-up (and requests), so a background build after start-up would crawl.
+        # BACKGROUND_LOAD=false builds the indexes before the server listens, so a host never routes visitors to an
+        # instance that would still answer 503.
         if background_load and getenv("BACKGROUND_LOAD", "true").casefold() != "false":  # 503 until ready
             threading.Thread(target=load, daemon=True, name="index-build").start()
         else:
