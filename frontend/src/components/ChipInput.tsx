@@ -62,7 +62,8 @@ export const ChipInput = forwardRef<HTMLInputElement, Props>(function ChipInput(
     if (active >= 0 && options[active]) return add([options[active].value]);
     const typed = text.trim();
     if (!typed) return;
-    if (allowFree) return add([typed]);
+    // split here too: phone keyboards, autofill and dropped text insert commas without a "," key event
+    if (allowFree) return add(typed.split(/[,;\n]/));
     const match = options.find((o) => o.label.toLowerCase() === typed.toLowerCase()) ?? options[0];
     if (match) add([match.value]);
   };
