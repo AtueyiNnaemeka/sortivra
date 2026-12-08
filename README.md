@@ -194,7 +194,7 @@ cd frontend
 npm run i18n:check     # en/vi have the same keys, placeholders and markup; no empty or unused strings
 npm run lint           # no hardcoded text in JSX (eslint-plugin-i18next)
 npm run i18n:values    # regenerate docs/i18n-data-values.md from the running API
-npm run test:e2e       # Playwright + axe in both languages (needs the API on :8000 and Chrome)
+npm run test:e2e       # Playwright: 24 browser tests (i18n + axe in both languages, and the UAT journeys TC-01..TC-29); needs the API on :8000 and Chrome
 ```
 
 In development `?lang=pseudo` turns every translated string into accented, longer text in brackets: anything still in plain
