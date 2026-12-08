@@ -33,10 +33,19 @@ function Header({ overlay }: { overlay: boolean }) {
   const location = useLocation();
   const saved = useSavedJobs();
   useEffect(() => setOpen(false), [location.pathname]);
+  // over the landing hero the bar is see-through; once light sections scroll under it, it turns solid
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    if (!overlay) return;
+    const onScroll = () => setScrolled(window.scrollY > 48);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [overlay]);
   const links = (
     <>
       <NavLink to="/how-it-works">{t("nav.howItWorks")}</NavLink>
-      {/* Insights (benchmarks) is for markers and the curious, not for job seekers: footer + landing link only */}
+      {/* Insights (benchmarks) is for markers and the curious, not for job seekers: footer link only */}
       <NavLink to="/saved">
         <span>{t("nav.saved")}</span>
         {saved.length > 0 && <span className={styles.count}>{saved.length}</span>}
@@ -44,7 +53,7 @@ function Header({ overlay }: { overlay: boolean }) {
     </>
   );
   return (
-    <header className={styles.header} data-overlay={overlay}>
+    <header className={styles.header} data-overlay={overlay} data-scrolled={overlay && scrolled}>
       <div className={styles.bar}>
         <Wordmark />
         <nav className={styles.nav} aria-label={t("nav.main")}>

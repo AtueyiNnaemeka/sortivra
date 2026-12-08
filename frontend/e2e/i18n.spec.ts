@@ -13,7 +13,7 @@ test("(a) landing: switch to Vietnamese changes the headline and <html lang>", a
   await page.evaluate(() => localStorage.clear());
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Find the jobs that fit you");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Your first job, matched to what you can already do");
   await page.getByRole("button", { name: /^Language/ }).click();
   await page.getByRole("option", { name: "Tiếng Việt" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "vi");

@@ -137,4 +137,15 @@ How it is built:
   The Vietnamese UI shows the data as written (the dataset is Vietnamese; English titles such as "Data Engineer" are how
   Vietnamese ads are written, so they are not translated back).
 - Insights moved out of the header nav after tester feedback ("why would a job seeker need this?"). It stays in the footer
-  ("Speed & algorithms") and the landing page, because it is the evidence for the data-structures marking.
+  ("Speed & algorithms"), because it is the evidence for the data-structures marking.
+
+## 2026-12-08: landing page as a product page
+
+- The landing page explains the product to a job seeker: who it is for, the gap it closes (ranked fit, reasons, what to
+  learn next), how it works, real numbers from the live index (jobs, entry-level jobs, industries, top cities) and an FAQ.
+  The data-structure cards and benchmark link were removed from it; the algorithms live in the README, docs and the
+  final deck (speed and algorithm slides are required there).
+- Photos are free Unsplash-licensed images, cropped to WebP (about 200 KB in total); credits in
+  `frontend/public/img/landing/CREDITS.md`.
+- No "trusted by" logo wall. No employer has used or endorsed Sortivra, and the dataset has no company names, so a wall
+  of Amazon/Meta logos would be a false claim (and trademark misuse). Real partner or tester quotes can replace it later.

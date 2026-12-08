@@ -51,7 +51,7 @@ For the Insights page, run `python scripts/run_benchmarks.py` once (about a minu
 
 ### Demo script (3 minutes, in the browser)
 
-1. **Landing** (`/`): about 35,000 points drift in fog; scroll and the camera flies into the field.
+1. **Landing** (`/`): the product page (who it is for, the gap it closes, how it works, live job counts, FAQ) over the 3D field of about 35,000 points.
 2. **Find my matches**: drop a CV or type skills (autocomplete after two letters, comma-separated paste works), add a role
    such as "Data Engineer", pick cities, then **Show my matches**.
 3. **Matching** (`/matching`): the field narrows to the jobs that share a skill with you, the survivors gather, and the

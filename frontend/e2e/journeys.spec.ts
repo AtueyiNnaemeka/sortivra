@@ -30,7 +30,7 @@ async function cardTitles(page: Page) {
 test("TC-01 TC-05 TC-07 TC-09 TC-10 TC-11 TC-12 TC-20 TC-22: graduate (EN) from CV upload to an explained match", async ({ page }) => {
   await freshStart(page, "en");
   await page.goto("/?lang=en");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Find the jobs that fit you");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Your first job, matched to what you can already do");
   // Insights is not in the header any more; it is in the footer
   await expect(page.getByRole("banner").getByRole("link", { name: /Speed & algorithms|Insights/ })).toHaveCount(0);
   await page.getByRole("banner").getByRole("link", { name: "Start" }).click();
@@ -160,10 +160,13 @@ test("TC-13 TC-14 TC-16 TC-17 TC-18 TC-19: result size, filters, salary, graduat
   await page.getByPlaceholder("Max").fill("20");
   await page.getByRole("heading", { name: "Filters" }).click(); // click outside the box
   await expect(active).toContainText("10–20M VND");
-  for (const salary of await page.locator("article li", { hasText: "VND" }).allInnerTexts()) {
-    const numbers = (salary.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
-    expect(Math.min(...numbers)).toBeLessThanOrEqual(20);
-  }
+  // the chip appears at once; the filtered results arrive a moment later, so poll until the cards reflect it
+  await expect
+    .poll(async () => {
+      const salaries = await page.locator("article li", { hasText: "VND" }).allInnerTexts();
+      return salaries.every((s) => Math.min(...(s.match(/\d+(?:\.\d+)?/g) ?? []).map(Number)) <= 20);
+    })
+    .toBe(true);
 
   // TC-17/18: graduate mode; every card is badged; learn-next has no personality traits
   await page.getByRole("checkbox", { name: /Open to graduates only/ }).check();

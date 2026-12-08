@@ -1,6 +1,6 @@
 {
   "titles": {
-    "home": "Sortivra · The Living Index",
+    "home": "Sortivra · Jobs that fit your skills",
     "start": "Build your profile · Sortivra",
     "matching": "Matching · Sortivra",
     "results": "Results · Sortivra",
@@ -36,7 +36,7 @@
     "startingUp": "Search is starting up. Results will appear as soon as the API answers."
   },
   "footer": {
-    "blurb": "A COMP50065 class project. Job ads from the VietJobs dataset (MIT licence). Ranking runs on hand-written data structures; nothing about you is stored unless you tick the consent box.",
+    "blurb": "Sortivra matches new graduates with the jobs they are closest to. Job ads from the open VietJobs dataset (MIT licence). Photos from Unsplash. Nothing about you is stored unless you tick the consent box.",
     "apiDocs": "API docs"
   },
   "actions": {

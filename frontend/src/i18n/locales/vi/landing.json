@@ -1,31 +1,85 @@
 {
-  "kicker": "The Living Index",
-  "headline": "Tìm công việc phù hợp với bạn, <em>xếp hạng theo mức độ phù hợp.</em>",
-  "lede": "Mỗi điểm sáng phía sau dòng chữ này là một tin tuyển dụng trong chỉ mục. Hãy cho Sortivra biết kỹ năng của bạn và xem chỉ mục thu hẹp lại còn vài việc làm phù hợp nhất, kèm lý do cho từng thứ hạng.",
-  "cta": { "primary": "Tìm việc phù hợp với tôi", "secondary": "Cách tính điểm", "cue": "Cuộn xuống để khám phá" },
-  "stats": { "jobs": "Việc làm trong chỉ mục", "search": "Thời gian tìm kiếm điển hình", "searchValue": "< 50 ms", "semantic": "Chấm điểm ngữ nghĩa" },
+  "kicker": "Dành cho sinh viên mới tốt nghiệp tại Việt Nam và Vương quốc Anh",
+  "headline": "Tìm công việc phù hợp với bạn, <em>dựa trên những gì bạn đã làm được.</em>",
+  "lede": "Sortivra đọc CV hoặc danh sách kỹ năng của bạn và xếp hạng các tin tuyển dụng thật theo mức độ phù hợp. Mỗi kết quả đều cho biết vì sao phù hợp và kỹ năng nào sẽ giúp bạn tiến gần hơn.",
+  "cta": { "primary": "Tìm việc phù hợp với tôi", "secondary": "Xem cách hoạt động" },
+  "trust": { "free": "Miễn phí", "noAccount": "Không cần tài khoản", "time": "Chỉ khoảng một phút" },
+  "photoAlt": "Một bạn tân cử nhân mặc áo tốt nghiệp, mỉm cười và cầm bó hoa",
   "sample": {
     "label": "Ví dụ về một kết quả được xếp hạng",
-    "meta": "Acme Vietnam · Hà Nội · Kết hợp",
-    "caption": "Thẻ minh họa. Kết quả thật của bạn lấy từ chỉ mục đang hoạt động."
+    "meta": "Hà Nội · Toàn thời gian",
+    "learn": "Kỹ năng nên học",
+    "caption": "Thẻ minh họa"
+  },
+  "proof": {
+    "jobs": "tin tuyển dụng thật để so khớp",
+    "entry": "tin dành cho người mới tốt nghiệp",
+    "industries": "ngành nghề, từ CNTT đến nhà hàng khách sạn",
+    "languages": "ngôn ngữ: xem mọi kết quả bằng tiếng Việt hoặc tiếng Anh"
+  },
+  "gap": {
+    "kicker": "Khoảng trống",
+    "title": "Bạn có kỹ năng. Chỉ là các trang tuyển dụng không cho bạn thấy chúng phù hợp ở đâu.",
+    "lede": "Sinh viên mới ra trường gửi hàng chục hồ sơ mà không nhận được phản hồi. Vấn đề hiếm khi là thiếu kỹ năng, mà là không ai cho bạn biết công việc nào bạn đã gần đạt.",
+    "p1": { "title": "Hàng nghìn tin, không có thứ tự", "text": "Các trang tuyển dụng sắp xếp theo ngày đăng. Bạn phải đọc từng tin và tự đoán mình có đủ điều kiện hay không." },
+    "p2": { "title": "Yêu cầu khó so sánh", "text": "Điều nhà tuyển dụng thật sự cần bị chìm trong những đoạn mô tả dài, đôi khi bằng một ngôn ngữ khác." },
+    "p3": { "title": "Im lặng sau khi nộp hồ sơ", "text": "Thư từ chối không bao giờ nói bạn thiếu kỹ năng gì, nên bạn không biết nên học gì tiếp theo." },
+    "bridge": "Sortivra lấp đầy khoảng trống đó: so sánh kỹ năng của bạn với từng tin tuyển dụng, đưa những việc phù hợp nhất lên đầu và cho bạn biết còn thiếu gì."
   },
   "how": {
-    "kicker": "Ba bước",
-    "title": "Từ danh sách kỹ năng đến danh sách việc làm được xếp hạng.",
-    "s1": { "title": "Cho chúng tôi biết kỹ năng của bạn", "text": "Tải CV lên hoặc nhập kỹ năng. Thêm số năm kinh nghiệm, vị trí mong muốn và các thành phố bạn muốn làm việc." },
-    "s2": { "title": "Chúng tôi tìm trong chỉ mục", "text": "Chỉ mục đảo ngược chỉ lấy những việc làm có chung kỹ năng với bạn. Bộ lọc thu hẹp thêm danh sách." },
-    "s3": { "title": "Xem vì sao bạn xếp hạng như vậy", "text": "Mỗi việc làm có năm điểm thành phần, kết hợp theo trọng số cố định. Một heap giữ lại K việc tốt nhất; mỗi thẻ đều nêu rõ lý do." }
+    "kicker": "Cách hoạt động",
+    "title": "Từ CV đến danh sách việc làm được xếp hạng chỉ trong ba bước.",
+    "s1": { "title": "Thêm CV hoặc kỹ năng", "text": "Tải CV lên (PDF, Word hoặc văn bản) hoặc nhập kỹ năng. Thêm vị trí và thành phố bạn mong muốn." },
+    "s2": { "title": "Nhận danh sách của bạn", "text": "Chưa đến một giây, mọi việc làm có chung kỹ năng với bạn đều được chấm điểm và việc phù hợp nhất hiện lên đầu." },
+    "s3": { "title": "Biết vì sao, và bước tiếp theo", "text": "Mỗi kết quả cho thấy kỹ năng bạn đã có, kỹ năng còn thiếu và điều nên học để được xếp hạng cao hơn." }
   },
-  "engine": {
-    "kicker": "Bên dưới chỉ mục",
-    "title": "Cấu trúc dữ liệu tự viết, mỗi loại một nhiệm vụ.",
-    "inverted": { "name": "Chỉ mục đảo ngược", "text": "Kỹ năng → danh sách việc làm, nên chỉ những việc có chung kỹ năng mới được chấm điểm." },
-    "heap": { "name": "Min-heap Top-K", "text": "Giữ K việc tốt nhất trong O(m log K) thay vì sắp xếp toàn bộ." },
-    "avl": { "name": "Cây AVL cho mức lương", "text": "Truy vấn khoảng cân bằng cho bộ lọc mức lương." },
-    "binary": { "name": "Tìm kiếm nhị phân", "text": "Gợi ý tự động trên danh sách bí danh kỹ năng và chức danh đã sắp xếp." },
-    "hash": { "name": "Loại trùng bằng SHA-256", "text": "Các tin đăng lặp lại được gộp thành một trước khi lập chỉ mục." },
-    "embedding": { "name": "Mô hình nhúng đa ngôn ngữ", "text": "So sánh tin tuyển dụng tiếng Việt và tiếng Anh theo ý nghĩa, không chỉ theo từ khóa." },
-    "note": "Có đo đạc, không chỉ tuyên bố: <insights>trang Phân tích</insights> so sánh quy trình tối ưu với quét tuần tự và sắp xếp toàn bộ trên cùng dữ liệu."
+  "features": {
+    "kicker": "Vì sao sinh viên chọn Sortivra",
+    "explain": {
+      "title": "Mỗi kết quả đều tự giải thích",
+      "text": "Không có hộp đen. Mỗi việc làm có điểm phù hợp trên thang 100 kèm lý do cụ thể.",
+      "b1": "Những kỹ năng bạn đã có được làm nổi bật",
+      "b2": "Những kỹ năng nhà tuyển dụng cần mà bạn chưa liệt kê",
+      "b3": "Mức lương, địa điểm và loại hợp đồng trong nháy mắt"
+    },
+    "learn": {
+      "title": "Tự tin bước vào phỏng vấn",
+      "text": "Xem những kỹ năng xuất hiện nhiều lần trong các việc phù hợp nhất với bạn, và lưu việc làm để so sánh sau.",
+      "b1": "Kỹ năng nên học, xếp theo số việc phù hợp yêu cầu kỹ năng đó",
+      "b2": "Lưu việc làm ngay trên trình duyệt",
+      "b3": "Mở toàn bộ tin tuyển dụng trước khi ứng tuyển"
+    },
+    "language": {
+      "title": "Việc làm tại Việt Nam, bằng ngôn ngữ của bạn",
+      "text": "Học ở Hà Nội hay ở Manchester? Dùng Sortivra bằng tiếng Việt hoặc tiếng Anh và chuyển đổi bất cứ lúc nào.",
+      "b1": "Hỗ trợ cả CV tiếng Việt và tiếng Anh",
+      "b2": "Chức danh và kỹ năng hiển thị theo ngôn ngữ bạn chọn",
+      "b3": "Dịch bất kỳ tin tuyển dụng nào chỉ với một cú nhấp"
+    },
+    "photoLaptop": "Một bạn trẻ đang làm việc với máy tính xách tay",
+    "photoInterview": "Một ứng viên đang phỏng vấn tại văn phòng",
+    "photoTeam": "Một nhóm sinh viên cùng xem máy tính xách tay"
   },
-  "final": { "title": "Kỹ năng của bạn chính là câu truy vấn.", "text": "Chỉ mất khoảng một phút để điền. Không cần tài khoản, không cần đăng ký.", "cta": "Bắt đầu tìm việc" }
+  "personas": {
+    "kicker": "Dành cho ai",
+    "title": "Được xây dựng cho bước đầu tiên của sự nghiệp.",
+    "vn": { "title": "Tốt nghiệp tại Việt Nam", "text": "Biến bằng cấp, kỳ thực tập và dự án của bạn thành danh sách việc làm phù hợp.", "alt": "Hai bạn tân cử nhân mặc áo tốt nghiệp tạo hình trái tim bằng tay" },
+    "uk": { "title": "Tốt nghiệp từ đại học tại Anh", "text": "Về nước hoặc chuyển đến Việt Nam? Tìm kiếm bằng tiếng Anh mà vẫn thấy các tin tiếng Việt phù hợp với bạn.", "alt": "Một bạn tân cử nhân mặc váy đỏ và đội mũ tốt nghiệp" },
+    "start": { "title": "Thực tập sinh và người mới đi làm", "text": "Chưa có nhiều kinh nghiệm? Có rất nhiều tin dành cho bạn, và Sortivra đưa chúng lên trước.", "alt": "Một bạn tân cử nhân mặc áo và đội mũ tốt nghiệp, mỉm cười ngoài trời" }
+  },
+  "industries": {
+    "kicker": "Việc làm ở đâu",
+    "title": "Cơ hội trong mọi ngành nghề chính.",
+    "jobs": "{{n}} việc làm",
+    "cities": "Thành phố hàng đầu"
+  },
+  "faq": {
+    "kicker": "Câu hỏi",
+    "title": "Những điều nên biết",
+    "q1": { "q": "Sortivra có miễn phí không?", "a": "Có. Không cần tài khoản, không cần đăng ký và không mất phí." },
+    "q2": { "q": "Việc làm lấy từ đâu?", "a": "Từ VietJobs, một bộ dữ liệu mở gồm các tin tuyển dụng thật tại Việt Nam (VinNLP, 2025). Đây là dữ liệu tại một thời điểm, vì vậy hãy kiểm tra nhà tuyển dụng còn đang tuyển trước khi ứng tuyển." },
+    "q3": { "q": "CV của tôi được xử lý thế nào?", "a": "CV chỉ được đọc để tìm kỹ năng, sau đó bị loại bỏ. Thông tin tìm kiếm chỉ nằm trong thẻ trình duyệt này. Không có gì về bạn được lưu lại trừ khi bạn đánh dấu ô đồng ý." },
+    "q4": { "q": "Điểm phù hợp được tính như thế nào?", "a": "Điểm kết hợp kỹ năng, kinh nghiệm, vị trí mong muốn, địa điểm và ý nghĩa của tin tuyển dụng. <how>Xem chi tiết cách tính điểm.</how>" }
+  },
+  "final": { "title": "Tìm những công việc bạn gần đạt hơn bạn nghĩ.", "text": "Chỉ mất khoảng một phút để điền. Không cần tài khoản, không cần đăng ký.", "cta": "Bắt đầu tìm việc" }
 }

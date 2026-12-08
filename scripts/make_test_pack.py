@@ -35,7 +35,7 @@ CASES: list[tuple[str, str, str, str, str, str, str]] = [
         "Landing",
         "Home page loads",
         f"Open {APP} in Chrome.",
-        "Within about 3 s the page shows the Sortivra header, the headline “Find the jobs that fit you” and a Start button. "
+        "Within about 3 s the page shows the Sortivra header, the headline “Your first job, matched to what you can already do”, a graduate photo and a Find my matches button. Scroll down: the job counts, industries and FAQ appear. "
         "No error message.",
         "High",
         "A+B",
