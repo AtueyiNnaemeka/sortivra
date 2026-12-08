@@ -28,7 +28,7 @@ Built for COMP50065 Data Structures & Algorithms. The assessed core is a hand-wr
 Requirements: **Python 3.11 or 3.12**, **Node 18+** and `git`. No database server, no Docker, no dataset download.
 
 ```bash
-git clone https://github.com/<your-username>/sortivra.git
+git clone https://github.com/AtueyiNnaemeka/sortivra.git
 cd sortivra
 
 python3 -m venv .venv
