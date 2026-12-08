@@ -87,7 +87,20 @@ def ablation_section(on: MatchingOrchestrator | None, off: MatchingOrchestrator)
         )
     a, b = runs.values()
     overlap = sum(len(set(a[p]) & set(b[p])) for p in a) / (K * len(a))
-    lines += ["", f"Mean Top-{K} overlap between the two variants: {overlap:.2f}.", ""]
+    lines += [
+        "",
+        f"Mean Top-{K} overlap between the two variants: {overlap:.2f}.",
+        "",
+        "Reading: semantic scoring improves every metric slightly even though part of its Top-10 was never labelled and",
+        "counts against it, so the true gain is at least this large. The sample is small (19-23 labelled profiles), so",
+        "treat the size of the gain as indicative, not statistically established. Semantic scoring re-scores the pool the",
+        "lexical indexes retrieve; it does not by itself retrieve ads that share no skill or title word with the profile.",
+        "",
+        'Since 2026-12-08 the location score uses canonical cities ("TP.HCM" = Hồ Chí Minh; a Hà Đông or Quận 7 ad',
+        "counts as its city). Metrics moved by under 0.01 and label coverage fell a few points: the new Top-10s include",
+        "district ads the labelling never saw, which count as not relevant until someone labels them.",
+        "",
+    ]
     return lines
 
 

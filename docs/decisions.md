@@ -149,3 +149,19 @@ How it is built:
   `frontend/public/img/landing/CREDITS.md`.
 - No "trusted by" logo wall. No employer has used or endorsed Sortivra, and the dataset has no company names, so a wall
   of Amazon/Meta logos would be a false claim (and trademark misuse). Real partner or tester quotes can replace it later.
+
+## 2026-12-08: shortlist tools and city matching
+
+- **City matching (approved scoring change).** The location score used plain text containment, so "Hồ Chí Minh" missed
+  "TP.HCM" and a Hanoi search scored Hà Đông, Cầu Giấy or Quận 7 ads as elsewhere (about 2,000 ads give only a district).
+  Profile cities and job locations now both go through `canonical_city`, and districts and towns of Hà Nội and Hồ Chí
+  Minh (plus Vinh, Nha Trang, Biên Hòa, Đà Lạt, Buôn Ma Thuột) also count as their city, in the filter facet and in
+  the score. Weights and the DSA engine are unchanged. Evaluation metrics moved by under 0.01 (see the report).
+- **Course links** search Coursera by the skill's English name ("tiếng anh" -> "English"); no API, no tracking, opens in
+  a new tab. Coursera was chosen because most of its courses can be audited free and its search accepts plain names.
+- **Export** is client-side only: "Copy list" writes numbered text with job links; "Save as PDF" is the browser's print
+  dialog with print rules that keep just the shortlist. No server endpoint, nothing stored.
+- **Match feedback** stores one anonymous vote per (run, job) and only for results that were really shown in that run
+  (checked against `recommendation_items`), so the useful-rate cannot be padded with arbitrary job IDs. Votes carry
+  rank and score so the report can show usefulness by rank band. The e2e test intercepts the vote so test runs never
+  add to the real numbers.

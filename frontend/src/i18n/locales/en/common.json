@@ -39,6 +39,22 @@
     "blurb": "Sortivra matches new graduates with the jobs they are closest to. Job ads from the open VietJobs dataset (MIT licence). Photos from Unsplash. Nothing about you is stored unless you tick the consent box.",
     "apiDocs": "API docs"
   },
+  "feedback": {
+    "question": "Useful match?",
+    "yes": "Yes",
+    "no": "No",
+    "thanks": "Thanks for the feedback.",
+    "failed": "Couldn't send that. Try again."
+  },
+  "share": {
+    "copy": "Copy list",
+    "pdf": "Save as PDF",
+    "copied": "Copied. Paste it anywhere.",
+    "copyFailed": "Couldn't copy. Your browser blocked the clipboard.",
+    "score": "{{score}}% match",
+    "headingResults": "My Sortivra matches",
+    "headingSaved": "My saved jobs on Sortivra"
+  },
   "actions": {
     "tryAgain": "Try again",
     "back": "Back",

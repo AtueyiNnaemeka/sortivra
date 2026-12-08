@@ -1,0 +1,50 @@
+.row {
+  /* above the card's stretched title link, so the votes are clickable on their own */
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 2px;
+  font-size: 13.5px;
+}
+.question {
+  color: var(--text-muted);
+}
+.vote {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--color-white);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.vote:hover {
+  border-color: var(--color-fern);
+}
+.vote[aria-pressed="true"] {
+  background: var(--color-forest);
+  border-color: var(--color-forest);
+  color: var(--color-white);
+}
+.vote:focus-visible {
+  outline: var(--focus);
+  outline-offset: 2px;
+}
+.status {
+  color: var(--text-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .vote {
+    transition: none;
+  }
+}

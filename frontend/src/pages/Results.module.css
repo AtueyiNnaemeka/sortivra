@@ -115,3 +115,12 @@
     margin-top: 20px;
   }
 }
+@media print {
+  .bandActions {
+    display: none !important;
+  }
+  .role {
+    color: #000;
+    border-color: #999;
+  }
+}

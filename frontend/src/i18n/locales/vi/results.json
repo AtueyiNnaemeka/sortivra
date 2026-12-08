@@ -58,6 +58,8 @@
     "jobs_other": "Được yêu cầu trong {{formatted}} việc làm",
     "unlocks_other": "{{count}} việc làm chỉ còn thiếu kỹ năng này",
     "aria": "Kỹ năng nên học, đã xếp hạng",
-    "none": "Bạn đã có mọi kỹ năng mà các việc làm này yêu cầu."
+    "none": "Bạn đã có mọi kỹ năng mà các việc làm này yêu cầu.",
+    "course": "Tìm khóa học",
+    "courseFor": "về {{skill}} trên Coursera (mở trong thẻ mới)"
   }
 }

@@ -62,6 +62,8 @@
     "unlocks_one": "{{count}} job needs only this skill from you",
     "unlocks_other": "{{count}} jobs need only this skill from you",
     "aria": "Skills to learn, ranked",
-    "none": "You already have every skill these jobs ask for."
+    "none": "You already have every skill these jobs ask for.",
+    "course": "Find a course",
+    "courseFor": "for {{skill}} on Coursera (opens in a new tab)"
   }
 }

@@ -24,6 +24,3 @@ export const bus = {
   debug: typeof window !== "undefined" && new URLSearchParams(window.location.search).has("fps"),
 };
 
-export function wake() {
-  bus.invalidate();
-}

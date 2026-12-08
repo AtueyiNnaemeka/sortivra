@@ -5,9 +5,10 @@ import type { Result } from "../api/types";
 import { useFormat } from "../i18n/useFormat";
 import { toggleSaved, useSavedJobs } from "../state/profile";
 import styles from "./JobCard.module.css";
-import { ScoreRing } from "./ScoreRing";
-import { DataText } from "./DataText";
 import { machineLabel } from "../i18n/dataLabels";
+import { DataText } from "./DataText";
+import { MatchFeedback } from "./MatchFeedback";
+import { ScoreRing } from "./ScoreRing";
 
 /** Skill names come from the backend as canonical names. Tool names (python, sql) are never translated; Vietnamese skill names get an English label. */
 export function SkillChips({ matched, missing, limit = 4 }: { matched: string[]; missing: string[]; limit?: number }) {
@@ -63,7 +64,8 @@ export function SaveButton({ job }: { job: Pick<Result, "job_id" | "title" | "co
 }
 
 /**
- * PRD 12.3 JobCard: rank, title, company, location, salary, score ring, matched/missing chips (4 then +N), save.
+ * PRD 12.3 JobCard: rank, title, company, location, salary, score ring, matched/missing chips (4 then +N), save,
+ * and a "useful match?" vote.
  * The dataset has no company for any job, so the line is omitted instead of repeating "company not named" on every card;
  * the job detail states it once.
  */
@@ -110,6 +112,7 @@ export function JobCard({ result, runId, index = 0 }: { result: Result; runId: s
           )}
         </ul>
         <SkillChips matched={result.matched_skills} missing={result.missing_skills} />
+        <MatchFeedback runId={runId} jobId={result.job_id} />
       </div>
       <div className={styles.side}>
         <ScoreRing score={result.total_score} />

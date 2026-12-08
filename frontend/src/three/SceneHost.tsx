@@ -1,6 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { bus, type CardSpec, type SceneMode } from "./bus";
-import { useTier, type Tier } from "./capability";
+import { useTier } from "./capability";
 import styles from "./SceneHost.module.css";
 import { StaticField } from "./StaticField";
 
@@ -19,10 +19,6 @@ class SceneBoundary extends Component<{ onError: () => void; children: ReactNode
   render() {
     return this.state.failed ? null : this.props.children;
   }
-}
-
-export function useSceneTier(): Tier {
-  return useTier()[0];
 }
 
 /**

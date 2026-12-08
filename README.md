@@ -13,10 +13,15 @@ Built for COMP50065 Data Structures & Algorithms. The assessed core is a hand-wr
 ## Features
 - Ranked Top-K recommendations with explanations (`total = 0.45·skill + 0.20·semantic + 0.15·experience + 0.10·role + 0.10·location`)
 - CV upload (PDF, DOCX, TXT) with skill extraction; skill and job-title autocomplete (aliases such as `js` -> `javascript`)
-- Filters: category, city, work mode, employment type, salary range
+- Filters: category, city, work mode, employment type, salary range. Cities are canonical in both the filter and the
+  location score ("TP.HCM" = Hồ Chí Minh; a Hà Đông or Quận 7 ad counts as its city)
+- "What to learn next": missing skills ranked by how many matching jobs ask for them, each with a course search link
+- Copy the shortlist as text (with links) or save it as a clean PDF; save jobs in the browser
+- "Useful match?" votes on every result, anonymous and one per run and job; `GET /api/v1/feedback/summary` gives the
+  share rated useful, overall and by rank band (for the evaluation report)
 - Benchmark suite comparing every DSA choice with its classic baseline, with correctness checks
 - Optional multilingual semantic similarity (Sentence-Transformers)
-- No accounts, no tracking: a profile is stored only if the user ticks consent
+- No accounts, no tracking: a profile is stored only if the user ticks consent; match votes carry no profile or identity
 
 ## Quick start (5 minutes, any laptop)
 
@@ -58,6 +63,7 @@ For the Insights page, run `python scripts/run_benchmarks.py` once (about a minu
    Top-K glass cards rise onto a stepped podium in score order. Each of the four stages shows its real server time
    from `timings_ms`. Press **Stay on this view** to hold it while presenting.
 4. **Results**: filters re-rank live; open a job to see the five score bars, matched skills and "Skills to learn".
+   Show **What to learn next** (with course links), **Copy list** / **Save as PDF**, and a **Useful match?** vote.
 5. **Insights**: optimised vs baseline latency, comparison counts, correctness badge.
 
 Add `?fps` to any URL for a frame-rate meter, `?tier=static|lite|full` to force a rendering tier.
@@ -122,7 +128,7 @@ ruff check backend scripts                   # lint (pip install ruff)
 python scripts/run_benchmarks.py             # latency/comparison tables, JSON + CSV in data/benchmarks/
 python scripts/label_relevance.py            # label the relevance set by hand (about 20 min) for Precision@K
 python scripts/run_evaluation.py             # regenerates docs/evaluation-report.md
-python scripts/export_openapi.py             # writes docs/openapi.json for frontend type generation
+python scripts/export_openapi.py             # writes the API contract to docs/openapi.json
 ```
 
 Measured on the full 35,404-job dataset: end-to-end recommendation **median 38 ms, p95 112 ms** (target < 300 ms);
@@ -194,7 +200,7 @@ cd frontend
 npm run i18n:check     # en/vi have the same keys, placeholders and markup; no empty or unused strings
 npm run lint           # no hardcoded text in JSX (eslint-plugin-i18next)
 npm run i18n:values    # regenerate docs/i18n-data-values.md from the running API
-npm run test:e2e       # Playwright: 24 browser tests (i18n + axe in both languages, and the UAT journeys TC-01..TC-29); needs the API on :8000 and Chrome
+npm run test:e2e       # Playwright: 25 browser tests (i18n + axe in both languages, and the UAT journeys TC-01..TC-32); needs the API on :8000 and Chrome
 ```
 
 In development `?lang=pseudo` turns every translated string into accented, longer text in brackets: anything still in plain

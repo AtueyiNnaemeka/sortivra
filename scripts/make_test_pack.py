@@ -307,6 +307,36 @@ CASES: list[tuple[str, str, str, str, str, str, str]] = [
     ),
     (
         "TC-30",
+        "Results",
+        "What to learn next: course links",
+        "On the results page, in “What to learn next”, click “Find a course” next to one skill.",
+        "A new tab opens a Coursera search for that skill (in English, even for a Vietnamese skill such as “tiếng anh”). "
+        "The Sortivra tab stays open.",
+        "Low",
+        "A",
+    ),
+    (
+        "TC-31",
+        "Results",
+        "Copy the list and save it as a PDF",
+        "Click “Copy list” and paste into Notes or a message. Then click “Save as PDF” and look at the print preview.",
+        "The paste is a numbered list with each job's title, match %, city, salary and a link. The print preview shows "
+        "only the shortlist: no menu, filters or buttons.",
+        "Medium",
+        "A+B",
+    ),
+    (
+        "TC-32",
+        "Results",
+        "Rate a match",
+        "Under a job card, answer “Useful match?” with Yes or No. Then change your answer.",
+        "The chosen button turns dark green and “Thanks for the feedback.” appears. Changing the answer moves the "
+        "highlight; clicking the buttons does not open the job.",
+        "Medium",
+        "A+B",
+    ),
+    (
+        "TC-33",
         "Overall",
         "First impressions",
         "Answer the short feedback form at the end of this pack.",

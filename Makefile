@@ -21,7 +21,7 @@ benchmarks:
 	python scripts/run_benchmarks.py
 evaluate:
 	python scripts/run_evaluation.py
-openapi:     ## regenerate docs/openapi.json (frontend type generation)
+openapi:     ## regenerate docs/openapi.json (the API contract)
 	python scripts/export_openapi.py
 label:       ## label the relevance set by hand in the terminal
 	python scripts/label_relevance.py

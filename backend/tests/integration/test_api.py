@@ -338,3 +338,21 @@ def test_display_labels_missing_file_is_empty(tmp_path):
     assert labels.for_values(["a"], ["b"]) == {"titles": {}, "skills": {}}
     (tmp_path / "bad.json").write_text("{not json")
     assert DisplayLabels.from_file(tmp_path / "bad.json").titles == {}
+
+
+def test_match_feedback_is_one_vote_per_shown_result(client):
+    run = client.post("/api/v1/recommendations", json={"profile": PROFILE, "k": 3}).json()
+    first, second = run["results"][0]["job_id"], run["results"][1]["job_id"]
+    assert client.get("/api/v1/feedback/summary").json()["votes"] == 0
+    vote = {"run_id": run["run_id"], "job_id": first, "useful": True}
+    assert client.post("/api/v1/feedback", json=vote).json()["useful"] is True
+    client.post("/api/v1/feedback", json={**vote, "useful": False})  # changing your mind replaces the vote
+    client.post("/api/v1/feedback", json={"run_id": run["run_id"], "job_id": second, "useful": True})
+    summary = client.get("/api/v1/feedback/summary").json()
+    assert summary["votes"] == 2 and summary["useful"] == 1 and summary["useful_rate"] == 0.5
+    assert summary["by_rank"]["top_3"] == {"votes": 2, "useful": 1, "useful_rate": 0.5}
+    assert summary["by_rank"]["rank_11_plus"]["useful_rate"] is None
+    # only results that were really shown in that run can be rated
+    error_of(client.post("/api/v1/feedback", json={**vote, "job_id": "NOPE"}), 404, "NOT_FOUND")
+    error_of(client.post("/api/v1/feedback", json={**vote, "run_id": "unknown"}), 404, "NOT_FOUND")
+    error_of(client.post("/api/v1/feedback", json={"run_id": run["run_id"], "job_id": first}), 422, "VALIDATION_ERROR")

@@ -14,7 +14,7 @@ from sortivra.ai.display_labels import DisplayLabels
 from sortivra.ai.translator import Translator, TranslatorUnavailable
 from sortivra.api.deps import RateLimiter
 from sortivra.api.errors import ApiError
-from sortivra.api.schemas import RecommendationInput, StoredProfileInput, TranslateInput
+from sortivra.api.schemas import FeedbackInput, RecommendationInput, StoredProfileInput, TranslateInput
 from sortivra.application.orchestrator import MatchingOrchestrator
 from sortivra.domain.levels import is_entry_level
 from sortivra.domain.models import CandidateProfile, Filters
@@ -196,6 +196,25 @@ def create_router() -> APIRouter:
             [s for r in results for s in (*r["matched_skills"], *r["missing_skills"])] + [r["skill"] for r in learn],
         )
         return response
+
+    @router.post("/feedback", dependencies=[Depends(_throttle)])
+    def feedback(request: Request, payload: FeedbackInput) -> dict[str, object]:
+        """Anonymous "was this match useful?" vote on a result that was actually shown in a stored run."""
+        services: Services = request.app.state.services
+        with services.sessions() as session:  # type: ignore[operator]
+            repository = RunRepository(session)
+            item = repository.run_item(payload.run_id, payload.job_id)
+            if item is None:
+                raise ApiError(404, "NOT_FOUND", "That job was not part of this run")
+            repository.save_feedback(item, payload.useful)
+        return {"run_id": payload.run_id, "job_id": payload.job_id, "useful": payload.useful}
+
+    @router.get("/feedback/summary")
+    def feedback_summary(request: Request) -> dict[str, object]:
+        """Share of matches users rated useful, overall and by rank band (for the evaluation report)."""
+        services: Services = request.app.state.services
+        with services.sessions() as session:  # type: ignore[operator]
+            return RunRepository(session).feedback_summary()
 
     @router.get("/jobs/{job_id}")
     def job_detail(request: Request, job_id: str, run_id: str | None = None) -> dict[str, object]:

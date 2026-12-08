@@ -5,7 +5,7 @@ import { open, requireApi } from "./helpers";
 
 /**
  * The user acceptance test pack (docs/testing/test-cases.md), automated: each test names the TC-xx cases it covers.
- * TC-30 (feedback form) is the only case that needs a human. TC-21 (translate an ad) is test (i) in i18n.spec.ts.
+ * TC-33 (feedback form) is the only case that needs a human. TC-21 (translate an ad) is test (i) in i18n.spec.ts.
  */
 const TEST_DATA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../docs/testing/test-data");
 const VI_CHARS = /[\u00C0-\u024F\u1E00-\u1EFF]/; // any accented letter: Vietnamese text, including "bán hàng"
@@ -254,4 +254,60 @@ test("TC-29: the API going away gives a friendly error, and Try again recovers",
   await page.unroute("**/api/v1/recommendations");
   await retry.click();
   await expect(page.locator("article").first()).toBeVisible({ timeout: 20_000 });
+});
+
+test("TC-30 TC-31 TC-32: course links, copy list, print layout and match feedback", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await freshStart(page);
+  await page.evaluate(() =>
+    sessionStorage.setItem(
+      "sortivra-draft",
+      JSON.stringify({
+        skills: ["sql", "excel", "power bi"],
+        experience_years: 0,
+        target_roles: ["Data Analyst"],
+        preferred_locations: ["hà nội"],
+        preferred_work_modes: [],
+        summary: "",
+        k: 10,
+        consent: false,
+      }),
+    ),
+  );
+  await open(page, "/results", "en");
+  await page.waitForSelector("article");
+
+  // course links on "What to learn next"
+  const course = page.getByRole("link", { name: /Find a course/ }).first();
+  await expect(course).toHaveAttribute("href", /^https:\/\/www\.coursera\.org\/search\?query=/);
+  await expect(course).toHaveAttribute("target", "_blank");
+
+  // copy list
+  await page.getByRole("button", { name: "Copy list" }).click();
+  await expect(page.getByText("Copied. Paste it anywhere.")).toBeVisible();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied.split("\n")[0]).toBe("My Sortivra matches");
+  expect(copied).toMatch(/^1\. .+ · \d+% match/m);
+  expect(copied).toContain("/jobs/");
+
+  // print layout (Save as PDF): only the shortlist, no header, filters or controls
+  await page.emulateMedia({ media: "print", reducedMotion: "reduce" });
+  await expect(page.getByRole("banner")).toBeHidden();
+  await expect(page.getByRole("complementary", { name: "Filters" })).toBeHidden();
+  await expect(page.getByRole("button", { name: "Copy list" })).toBeHidden();
+  await expect(page.locator("article").first()).toBeVisible();
+  await page.emulateMedia({ media: "screen", reducedMotion: "reduce" });
+
+  // match feedback: the vote is sent for this run and job and stays pressed. The request is intercepted so test
+  // runs never add votes to the real feedback numbers (the API side is covered by the backend integration test).
+  const votes: unknown[] = [];
+  await page.route("**/api/v1/feedback", async (route) => {
+    votes.push(route.request().postDataJSON());
+    await route.fulfill({ json: { ok: true } });
+  });
+  const first = page.locator("article").first();
+  await first.getByRole("button", { name: "Yes" }).click();
+  await expect(first.getByText("Thanks for the feedback.")).toBeVisible();
+  await expect(first.getByRole("button", { name: "Yes" })).toHaveAttribute("aria-pressed", "true");
+  expect(votes).toEqual([expect.objectContaining({ useful: true, job_id: expect.any(String), run_id: expect.any(String) })]);
 });

@@ -197,3 +197,8 @@
   display: block;
   margin-top: 4px;
 }
+@media print {
+  .activeBar {
+    display: none !important;
+  }
+}

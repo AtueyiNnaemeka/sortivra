@@ -131,6 +131,18 @@ class RecommendationItemRecord(Base):
     missing_skills: Mapped[list[str]] = mapped_column(JSON, default=list)
 
 
+class MatchFeedbackRecord(Base):
+    """One anonymous "was this match useful?" vote per shown result; voting again replaces it."""
+
+    __tablename__ = "match_feedback"
+    run_id: Mapped[str] = mapped_column(String, ForeignKey("recommendation_runs.run_id"), primary_key=True)
+    job_id: Mapped[str] = mapped_column(String, primary_key=True)
+    rank: Mapped[int] = mapped_column(Integer, nullable=False)
+    total_score: Mapped[float] = mapped_column(Float, nullable=False)
+    useful: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
 class IngestionTaskRecord(Base):
     __tablename__ = "ingestion_tasks"
     task_id: Mapped[str] = mapped_column(String, primary_key=True)

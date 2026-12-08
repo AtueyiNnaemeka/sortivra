@@ -5,6 +5,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from sortivra.domain.locations import canonical_city, city_set
 from sortivra.domain.models import CandidateProfile, Job
 
 TOKEN_PATTERN = re.compile(r"[\w+#.]+", re.UNICODE)
@@ -46,7 +47,7 @@ def features_for(profile: CandidateProfile) -> ProfileFeatures:
     """Precompute profile features in O(profile size) time and space."""
     return ProfileFeatures(
         tuple(tokens(role) for role in profile.target_roles),
-        tuple(city.casefold().strip() for city in profile.preferred_locations if city.strip()),
+        tuple(canonical_city(city) or city.casefold().strip() for city in profile.preferred_locations if city.strip()),
         frozenset(profile.preferred_work_modes),
         profile.experience_years,
     )
@@ -89,8 +90,15 @@ def score(
         )
     parts: list[float] = []
     if features.cities:
-        location_cf = (job.location or "").casefold()
-        parts.append(0.5 if not location_cf else float(any(city in location_cf for city in features.cities)))
+        # canonical cities on both sides: "TP.HCM" matches "hồ chí minh", and a Hà Đông job matches Hà Nội
+        job_cities = city_set(job.location)
+        if not job.location:
+            parts.append(0.5)
+        elif job_cities:
+            parts.append(float(any(city in job_cities for city in features.cities)))
+        else:  # a location we cannot parse into a city: fall back to plain text containment
+            location_cf = job.location.casefold()
+            parts.append(float(any(city in location_cf for city in features.cities)))
     if features.work_modes:
         parts.append(0.5 if not job.work_mode else float(job.work_mode in features.work_modes))
     location = sum(parts) / len(parts) if parts else 0.5

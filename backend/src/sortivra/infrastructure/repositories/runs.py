@@ -10,6 +10,7 @@ from sortivra.infrastructure.repositories.database import (
     BenchmarkRunRecord,
     CandidateProfileRecord,
     IngestionTaskRecord,
+    MatchFeedbackRecord,
     RecommendationItemRecord,
     RecommendationRunRecord,
 )
@@ -76,6 +77,40 @@ class RunRepository:
                 RecommendationItemRecord.run_id == run_id, RecommendationItemRecord.job_id == job_id
             )
         )
+
+    def save_feedback(self, item: RecommendationItemRecord, useful: bool) -> None:
+        """Insert or replace the vote for one shown result in O(log n) time (primary-key lookup)."""
+        vote = self.session.get(MatchFeedbackRecord, (item.run_id, item.job_id))
+        if vote is None:
+            vote = MatchFeedbackRecord(
+                run_id=item.run_id, job_id=item.job_id, rank=item.rank, total_score=item.total_score
+            )
+            self.session.add(vote)
+        vote.useful = useful
+        vote.created_at = _now()
+        self.session.commit()
+
+    def feedback_summary(self) -> dict[str, object]:
+        """Count votes overall and by rank band in O(v) time and O(1) space (v votes)."""
+        bands = {"top_3": (1, 3), "rank_4_10": (4, 10), "rank_11_plus": (11, 10**9)}
+        totals = {name: [0, 0] for name in bands}  # [votes, useful]
+        for rank, useful in self.session.execute(select(MatchFeedbackRecord.rank, MatchFeedbackRecord.useful)):
+            for name, (low, high) in bands.items():
+                if low <= rank <= high:
+                    totals[name][0] += 1
+                    totals[name][1] += int(useful)
+        votes = sum(v for v, _ in totals.values())
+        useful = sum(u for _, u in totals.values())
+
+        def rate(v: int, u: int) -> float | None:
+            return round(u / v, 3) if v else None
+
+        return {
+            "votes": votes,
+            "useful": useful,
+            "useful_rate": rate(votes, useful),
+            "by_rank": {name: {"votes": v, "useful": u, "useful_rate": rate(v, u)} for name, (v, u) in totals.items()},
+        }
 
     def save_profile(self, candidate_id: str, profile: CandidateProfile, skills: list[str]) -> int:
         """Create or update a consented profile, bumping its version, in O(s) time."""

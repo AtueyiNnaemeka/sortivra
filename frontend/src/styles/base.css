@@ -346,3 +346,46 @@ body:not([data-immersive="true"]) #fps-meter {
     opacity: 0.55;
   }
 }
+
+/* "Save as PDF" prints the shortlist itself: no navigation, filters, controls or dark bands */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body,
+  body[data-immersive="true"] {
+    background: #fff;
+    color: #000;
+  }
+  header,
+  footer,
+  aside,
+  nav,
+  canvas,
+  button,
+  select,
+  .no-print,
+  [class*="skip"] {
+    display: none !important;
+  }
+  main section,
+  main [class*="band"] {
+    background: #fff !important;
+    color: #000 !important;
+    padding-top: 0 !important;
+    padding-bottom: 12px !important;
+  }
+  main [class*="layout"] {
+    display: block !important;
+    margin-top: 0 !important;
+  }
+  .card,
+  article {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

@@ -171,6 +171,9 @@ def test_cities_of_cleans_scraped_location_noise():
     assert cities_of("hà nội/hồ chí minh") == cities_of("hà nội & hồ chí minh") == ["hà nội", "hồ chí minh"]
     assert cities_of("'hoà bình']") == cities_of("hòa bình") == ["hòa bình"]
     assert cities_of("bắc ninh: lô 5") == ["bắc ninh"]
-    assert cities_of("quận 7") == ["quận 7"]
+    assert cities_of("quận 7") == ["quận 7", "hồ chí minh"]  # a district also counts as its city
+    assert cities_of("Hà Đông") == ["hà đông", "hà nội"]
+    assert cities_of("Hai Bà Trưng, Hà Nội") == ["hai bà trưng", "hà nội"]
+    assert cities_of("Nha Trang") == ["nha trang", "khánh hòa"]
     assert cities_of("176/1 -176/3") == [] and cities_of("'kcn tân quang") == [] and cities_of(None) == []
     assert cities_of("hà nội, hà nội, Việt Nam") == ["hà nội"]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the API contract to docs/openapi.json (the frontend generates its TypeScript types from it)."""
+"""Write the API contract to docs/openapi.json (frontend/src/api/types.ts mirrors it by hand)."""
 
 import json
 import sys

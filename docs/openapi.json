@@ -273,6 +273,68 @@
         }
       }
     },
+    "/api/v1/feedback": {
+      "post": {
+        "summary": "Feedback",
+        "description": "Anonymous \"was this match useful?\" vote on a result that was actually shown in a stored run.",
+        "operationId": "feedback_api_v1_feedback_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Feedback Api V1 Feedback Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/feedback/summary": {
+      "get": {
+        "summary": "Feedback Summary",
+        "description": "Share of matches users rated useful, overall and by rank band (for the evaluation report).",
+        "operationId": "feedback_summary_api_v1_feedback_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Feedback Summary Api V1 Feedback Summary Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/jobs/{job_id}": {
       "get": {
         "summary": "Job Detail",
@@ -313,6 +375,47 @@
                   "type": "object",
                   "additionalProperties": true,
                   "title": "Response Job Detail Api V1 Jobs  Job Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/translate": {
+      "post": {
+        "summary": "Translate",
+        "description": "Translate one stored ad field vi->en. Takes a job_id, never free text, so it is not an open translator.",
+        "operationId": "translate_api_v1_translate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TranslateInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Translate Api V1 Translate Post"
                 }
               }
             }
@@ -481,6 +584,7 @@
         "properties": {
           "file": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "File"
           }
@@ -490,6 +594,33 @@
           "file"
         ],
         "title": "Body_parse_cv_api_v1_cv_parse_post"
+      },
+      "FeedbackInput": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Run Id"
+          },
+          "job_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Job Id"
+          },
+          "useful": {
+            "type": "boolean",
+            "title": "Useful"
+          }
+        },
+        "type": "object",
+        "required": [
+          "run_id",
+          "job_id",
+          "useful"
+        ],
+        "title": "FeedbackInput"
       },
       "FilterInput": {
         "properties": {
@@ -544,6 +675,11 @@
               }
             ],
             "title": "Salary Max"
+          },
+          "entry_level": {
+            "type": "boolean",
+            "title": "Entry Level",
+            "default": false
           }
         },
         "type": "object",
@@ -748,6 +884,30 @@
         },
         "type": "object",
         "title": "StoredProfileInput"
+      },
+      "TranslateInput": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Job Id"
+          },
+          "field": {
+            "type": "string",
+            "enum": [
+              "description",
+              "requirements"
+            ],
+            "title": "Field"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "field"
+        ],
+        "title": "TranslateInput"
       },
       "ValidationError": {
         "properties": {

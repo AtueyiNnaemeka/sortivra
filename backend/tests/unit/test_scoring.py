@@ -68,6 +68,17 @@ def test_location_and_work_mode_mean():
     assert run(p, job(location=None, work_mode=None)).location == 0.5  # unknown -> neutral
 
 
+def test_location_uses_canonical_cities():
+    base = dict(skills=frozenset({"a"}))
+    hcm = CandidateProfile(**base, preferred_locations=("Hồ Chí Minh",))
+    assert run(hcm, job(location="TP.HCM")).location == 1.0  # spelling variant
+    assert run(hcm, job(location="Quận 7")).location == 1.0  # district of the chosen city
+    assert run(hcm, job(location="Hà Nội")).location == 0.0
+    hanoi = CandidateProfile(**base, preferred_locations=("hà nội",))
+    assert run(hanoi, job(location="Hà Đông, Việt Nam")).location == 1.0
+    assert run(hanoi, job(location="Hồ Chí Minh")).location == 0.0
+
+
 def test_scores_stay_in_unit_interval():
     s = run(
         CandidateProfile(frozenset({"a", "b"}), 99, ("Data Engineer",), ("x",), ("remote",)),

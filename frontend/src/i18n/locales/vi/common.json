@@ -39,6 +39,22 @@
     "blurb": "Sortivra kết nối sinh viên mới tốt nghiệp với những công việc họ gần đạt nhất. Tin tuyển dụng lấy từ bộ dữ liệu mở VietJobs (giấy phép MIT). Ảnh từ Unsplash. Thông tin của bạn không được lưu trừ khi bạn đồng ý.",
     "apiDocs": "Tài liệu API"
   },
+  "feedback": {
+    "question": "Kết quả này có hữu ích không?",
+    "yes": "Có",
+    "no": "Không",
+    "thanks": "Cảm ơn bạn đã góp ý.",
+    "failed": "Chưa gửi được. Vui lòng thử lại."
+  },
+  "share": {
+    "copy": "Sao chép danh sách",
+    "pdf": "Lưu thành PDF",
+    "copied": "Đã sao chép. Bạn có thể dán ở bất cứ đâu.",
+    "copyFailed": "Không sao chép được. Trình duyệt đã chặn bộ nhớ tạm.",
+    "score": "phù hợp {{score}}%",
+    "headingResults": "Việc làm phù hợp với tôi trên Sortivra",
+    "headingSaved": "Việc làm tôi đã lưu trên Sortivra"
+  },
   "actions": {
     "tryAgain": "Thử lại",
     "back": "Quay lại",

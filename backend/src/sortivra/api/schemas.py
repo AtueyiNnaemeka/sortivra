@@ -57,3 +57,9 @@ class StoredProfileInput(ProfileInput):
 class TranslateInput(BaseModel):
     job_id: str = Field(min_length=1, max_length=64)
     field: Literal["description", "requirements"]
+
+
+class FeedbackInput(BaseModel):
+    run_id: str = Field(min_length=1, max_length=64)
+    job_id: str = Field(min_length=1, max_length=64)
+    useful: bool

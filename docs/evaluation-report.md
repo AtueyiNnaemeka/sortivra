@@ -9,7 +9,7 @@ Semantic off (the configuration the labels were collected for).
 | Variant | Profiles | Precision@10 | Recall@10 | F1@10 |
 | --- | ---: | ---: | ---: | ---: |
 | skill-only, strict (label 2) | 19 | 0.268 | 0.762 | 0.332 |
-| skill-only, lenient (labels 1-2) | 23 | 0.461 | 0.682 | 0.477 |
+| skill-only, lenient (labels 1-2) | 23 | 0.452 | 0.675 | 0.469 |
 
 Semantic on vs off: see Ablation.
 
@@ -21,15 +21,19 @@ of each Top-10 was judged.
 
 | Variant | Precision@10 strict | Precision@10 lenient | Recall@10 lenient | F1@10 lenient | labelled |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| semantic off (skill weight 0.65) | 0.268 | 0.461 | 0.682 | 0.477 | 100% |
-| semantic on (weights as configured) | 0.289 | 0.465 | 0.735 | 0.488 | 93% |
+| semantic off (skill weight 0.65) | 0.268 | 0.452 | 0.675 | 0.469 | 97% |
+| semantic on (weights as configured) | 0.289 | 0.461 | 0.732 | 0.485 | 91% |
 
 Mean Top-10 overlap between the two variants: 0.75.
 
-Reading: semantic scoring improves every metric slightly even though 7% of its Top-10 was never labelled and counts
-against it, so the true gain is at least this large. The sample is small (19-23 labelled profiles), so treat the size of
-the gain as indicative, not statistically established. Semantic scoring re-scores the pool the lexical indexes retrieve;
-it does not by itself retrieve ads that share no skill or title word with the profile.
+Reading: semantic scoring improves every metric slightly even though part of its Top-10 was never labelled and
+counts against it, so the true gain is at least this large. The sample is small (19-23 labelled profiles), so
+treat the size of the gain as indicative, not statistically established. Semantic scoring re-scores the pool the
+lexical indexes retrieve; it does not by itself retrieve ads that share no skill or title word with the profile.
+
+Since 2026-12-08 the location score uses canonical cities ("TP.HCM" = Hồ Chí Minh; a Hà Đông or Quận 7 ad
+counts as its city). Metrics moved by under 0.01 and label coverage fell a few points: the new Top-10s include
+district ads the labelling never saw, which count as not relevant until someone labels them.
 
 ## Weight sensitivity
 
@@ -37,11 +41,11 @@ Mean Top-10 overlap with the default ranking when one weight moves by ±0.05 (ot
 
 | Weight | Mean overlap |
 | --- | ---: |
-| skill | 0.943 |
-| semantic | 0.943 |
-| experience | 0.907 |
-| role | 0.927 |
-| location | 0.845 |
+| skill | 0.940 |
+| semantic | 0.940 |
+| experience | 0.905 |
+| role | 0.922 |
+| location | 0.843 |
 
 Note: with semantic scoring off, the semantic weight is added to the skill weight, so the semantic row measures nearly the same shift as the skill row.
 

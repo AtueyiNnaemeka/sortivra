@@ -1,0 +1,10 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.status {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}

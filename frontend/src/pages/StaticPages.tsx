@@ -1,9 +1,10 @@
 import { ArrowRight } from "lucide-react";
-import { DataText } from "../components/DataText";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 import { WEIGHTS } from "../api/types";
+import { DataText } from "../components/DataText";
 import { SaveButton } from "../components/JobCard";
+import { ShareBar } from "../components/ShareBar";
 import { EmptyState } from "../components/States";
 import { useFormat } from "../i18n/useFormat";
 import { useSavedJobs } from "../state/profile";
@@ -92,6 +93,8 @@ export function Saved() {
             {t("saved.emptyText")}
           </EmptyState>
         ) : (
+          <>
+          <ShareBar heading={t("common:share.headingSaved")} items={saved} />
           <ul className={styles.savedList}>
             {saved.map((job) => (
               <li key={job.job_id} className={`card ${styles.saved}`}>
@@ -109,6 +112,7 @@ export function Saved() {
               </li>
             ))}
           </ul>
+          </>
         )}
       </div>
     </div>
