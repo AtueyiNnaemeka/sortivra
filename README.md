@@ -23,6 +23,11 @@ Built for COMP50065 Data Structures & Algorithms. The assessed core is a hand-wr
 - Optional multilingual semantic similarity (Sentence-Transformers)
 - No accounts, no tracking: a profile is stored only if the user ticks consent; match votes carry no profile or identity
 
+## Live deployment
+
+The API runs on Google Cloud Run and the site on Cloudflare Pages; [docs/deployment.md](docs/deployment.md) has the
+exact commands, the free-tier limits it relies on and the trade-offs (cold start, temporary visitor data).
+
 ## Quick start (5 minutes, any laptop)
 
 Requirements: **Python 3.11 or 3.12**, **Node 18+** and `git`. No database server, no Docker, no dataset download.

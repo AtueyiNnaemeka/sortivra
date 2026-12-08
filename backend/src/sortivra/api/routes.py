@@ -41,6 +41,7 @@ class Services:
     running_benchmarks: set[str] = field(default_factory=set)
     translator: Translator | None = None
     labels: DisplayLabels = field(default_factory=DisplayLabels)
+    job_sessions: object | None = None  # read-only job catalogue, if it lives apart from runs (see JOBS_DATABASE_URL)
 
 
 def _ready(request: Request) -> Services:

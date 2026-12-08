@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sortivra.api.deps import Settings
 from sortivra.main import create_app
+from sqlalchemy import create_engine, text
 
 PROFILE = {
     "skills": ["Python", "SQL", "ETL"],
@@ -356,3 +357,20 @@ def test_match_feedback_is_one_vote_per_shown_result(client):
     error_of(client.post("/api/v1/feedback", json={**vote, "job_id": "NOPE"}), 404, "NOT_FOUND")
     error_of(client.post("/api/v1/feedback", json={**vote, "run_id": "unknown"}), 404, "NOT_FOUND")
     error_of(client.post("/api/v1/feedback", json={"run_id": run["run_id"], "job_id": first}), 422, "VALIDATION_ERROR")
+
+
+def test_jobs_can_load_from_a_separate_read_only_database(seeded, tmp_path, monkeypatch):
+    """Cloud Run layout: the job catalogue comes from JOBS_DATABASE_URL; runs and votes go to a small database."""
+    jobs_url, _ = seeded
+    runs_url = f"sqlite:///{tmp_path / 'app.db'}"
+    monkeypatch.setenv("JOBS_DATABASE_URL", jobs_url)
+    with TestClient(create_app(Settings(), runs_url, background_load=False)) as split:
+        assert split.get("/api/v1/health").json()["jobs_indexed"] == 30
+        run = split.post("/api/v1/recommendations", json={"profile": PROFILE, "k": 3}).json()
+        top = run["results"][0]["job_id"]
+        assert split.get(f"/api/v1/jobs/{top}", params={"run_id": run["run_id"]}).json()["breakdown"]
+        vote = {"run_id": run["run_id"], "job_id": top, "useful": True}
+        assert split.post("/api/v1/feedback", json=vote).status_code == 200
+    with create_engine(runs_url).connect() as connection:  # the run landed in the small database, not the catalogue
+        assert connection.execute(text("select count(*) from recommendation_runs")).scalar() == 1
+        assert connection.execute(text("select count(*) from jobs")).scalar() == 0

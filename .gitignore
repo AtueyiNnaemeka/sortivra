@@ -19,3 +19,5 @@ data/rejected/*.csv
 frontend/e2e/screenshots/
 test-results/
 playwright-report/
+# built by scripts/make_deploy_db.py and baked into the Cloud Run image; never committed
+deploy/data/

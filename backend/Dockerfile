@@ -4,7 +4,8 @@ WORKDIR /app
 ARG INSTALL_ML=false
 COPY backend/pyproject.toml backend/alembic.ini backend/
 COPY backend/src backend/src
-RUN pip install --no-cache-dir ./backend$( [ "$INSTALL_ML" = "true" ] && echo "[ml]" )
+# editable: the app resolves backend/config and data/ from its source path, which must stay under /app
+RUN pip install --no-cache-dir -e ./backend$( [ "$INSTALL_ML" = "true" ] && echo "[ml]" )
 COPY backend/config backend/config
 COPY backend/alembic backend/alembic
 COPY scripts scripts
