@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sortivra – live 3D system architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#FFFFFF;--bg2:#DDEBD5;--fg:#164A41;--mut:#4D774E;--panel:rgba(255,255,255,.86);--line:rgba(22,74,65,.30);--floor:rgba(22,74,65,.09);--pk:rgba(22,74,65,.75);--btn:#164A41;--btnfg:#FFFFFF;--evalpk:#164A41;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#164A41;--bg2:#0A2621;--fg:#FFFFFF;--mut:#9DC88D;--panel:rgba(10,38,33,.82);--line:rgba(157,200,141,.38);--floor:rgba(157,200,141,.10);--pk:rgba(255,255,255,.7);--btn:#F1B24A;--btnfg:#164A41;--evalpk:#FFFFFF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#164A41;--bg2:#0A2621;--fg:#FFFFFF;--mut:#9DC88D;--panel:rgba(10,38,33,.82);--line:rgba(157,200,141,.38);--floor:rgba(157,200,141,.10);--pk:rgba(255,255,255,.7);--btn:#F1B24A;--btnfg:#164A41;--evalpk:#FFFFFF;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg2);color:var(--fg);font-family:"DM Sans",system-ui,sans-serif;overflow:hidden}
+main{position:relative;height:100%;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+canvas:active{cursor:grabbing}
+.hud{position:absolute;z-index:2}
+.top{left:20px;top:18px;max-width:min(560px,calc(100% - 40px))}
+h1{font:700 clamp(26px,3.4vw,40px)/1 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.02em}
+.top p{margin:0 0 14px;color:var(--mut);font-size:14px;line-height:1.4}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
+.row b{font-size:12px;color:var(--mut);margin-right:2px;font-weight:500}
+button,select{font:500 13px "DM Sans",system-ui,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:999px;cursor:pointer;backdrop-filter:blur(8px)}
+button[aria-pressed="true"]{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
+button:focus-visible,select:focus-visible{outline:3px solid #F1B24A;outline-offset:2px}
+.legend{left:20px;bottom:18px;display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);max-width:calc(100% - 40px)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.detail{right:20px;top:18px;width:300px;max-height:calc(100% - 36px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;backdrop-filter:blur(10px)}
+.detail h2{font:700 20px/1.15 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px}
+.detail .tag{font-size:12px;color:var(--mut);margin-bottom:10px}
+.detail dt{font-size:12px;color:var(--mut);margin-top:10px}
+.detail dd{margin:2px 0 0;font-size:14px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chips button{padding:4px 10px;font-size:12px}
+@media (max-width:760px){.detail{top:auto;right:8px;left:8px;bottom:56px;width:auto;max-height:34%}.legend{bottom:10px;left:12px;font-size:11px;gap:10px}.top{left:12px;top:10px}.top p{display:none}}
+</style>
+</head>
+<body>
+<main>
+<canvas id="c" aria-label="Interactive 3D diagram of the Sortivra system architecture. Use the component menu to read each part."></canvas>
+<section class="hud top">
+  <h1>Sortivra</h1>
+  <p>AI-powered job discovery and intelligent ranking. Live system architecture: drag to rotate, scroll to zoom, select any block.</p>
+  <div class="row" role="group" aria-label="Data flow"><b>Flow</b>
+    <button data-mode="all" aria-pressed="true">All flows</button><button data-mode="online" aria-pressed="false">Search request</button><button data-mode="ingest" aria-pressed="false">Data ingestion</button><button data-mode="eval" aria-pressed="false">Benchmarks</button></div>
+  <div class="row" role="group" aria-label="Camera"><b>View</b>
+    <button data-view="0.62,0.38">Overview</button><button data-view="0,0.1">Front</button><button data-view="1.3,0.18">Side</button><button data-view="0.3,1.3">Top</button>
+    <button id="orbit" aria-pressed="true">Auto-orbit</button><button id="theme">Theme</button></div>
+  <div class="row"><b>Component</b><select id="pick" aria-label="Select a component"></select></div>
+</section>
+<aside class="hud detail" id="detail" aria-live="polite"></aside>
+<div class="hud legend"><span><i style="background:#F1B24A"></i>Request</span><span><i style="border:2px solid #F1B24A;box-sizing:border-box"></i>Response</span><span><i style="background:#9DC88D;outline:1px solid var(--line)"></i>Ingestion</span><span><i style="background:var(--evalpk);outline:1px solid var(--line)"></i>Benchmark</span></div>
+</main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s), cv=$('#c'), ctx=cv.getContext('2d');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KC={ui:['#FFFFFF','#164A41'],eng:['#4D774E','#FFFFFF'],data:['#F1B24A','#164A41'],ing:['#9DC88D','#164A41'],ev:['#164A41','#FFFFFF']};
+const LANE={o:'Search request lane',i:'Background ingestion lane',e:'Evaluation lane'};
+const N=[
+{id:'user',n:'Candidate',sub:'Opens the Sortivra URL',k:'ui',l:'o',p:[0,5.6,0],what:'Opens Sortivra in a browser, builds a profile from a CV or typed skills, and reads ranked job matches.',stack:'Any modern browser'},
+{id:'ui',n:'React Frontend',sub:'Vite · TypeScript',k:'ui',l:'o',p:[0,4.5,0],what:'Landing page, profile builder, ranked results with score rings, job detail, and a benchmark insights page.',stack:'React 18, Vite, TypeScript, CSS tokens in the Sortivra palette',dsa:'Skill autocomplete calls the sorted-array binary search endpoint.'},
+{id:'api',n:'FastAPI Gateway',sub:'Validation · REST /api/v1',k:'eng',l:'o',p:[0,3.4,0],what:'Validates every request with Pydantic, exposes the versioned REST API, and maps failures to typed errors.',stack:'FastAPI, Pydantic v2, Uvicorn'},
+{id:'orch',n:'Matching Orchestrator',sub:'Application service',k:'eng',l:'o',p:[0,2.3,0],w:2.9,what:'Runs the online path: normalise skills, embed the profile, retrieve candidates, score, select Top-K, explain, and store the run.',stack:'Plain Python services, no framework magic'},
+{id:'ai',n:'AI Processing',sub:'CV parse · embeddings',k:'eng',l:'o',p:[-3.3,0.9,0],what:'Extracts text and skills from a CV, creates sentence embeddings, and measures semantic similarity.',stack:'fastembed (ONNX runtime) with multilingual MiniLM (paraphrase-multilingual-MiniLM-L12-v2), NumPy; Sentence-Transformers only as an optional fallback',dsa:'Cosine on normalised vectors is one matrix–vector product, O(M·D).'},
+{id:'dsa',n:'DSA Engine',sub:'Retrieval and ranking core',k:'eng',l:'o',p:[0,0.9,0],w:3.0,h:.95,core:1,what:'The assessed core. Exactly one best structure per job: dict, set, inverted index, AVL tree, sorted array with binary search, bounded min-heap.',stack:'Pure Python, no search libraries',dsa:'Retrieve O(df) per skill; AVL tree salary range O(log N + R); Top-K O(M log K).'},
+{id:'expl',n:'Explanation Module',sub:'Matched · missing · breakdown',k:'eng',l:'o',p:[3.3,0.9,0],w:2.9,what:'Builds matched and missing skill lists and the score breakdown from the same feature values used for scoring.',stack:'Deterministic templates, no generative text'},
+{id:'db',n:'SQLite + Embeddings',sub:'Single source of truth',k:'data',l:'o',p:[0,-0.35,0],w:3.1,what:'Stores canonical jobs, skills, persisted vectors, recommendation runs and benchmark results. All indexes rebuild from here.',stack:'SQLite (default and on the live service); PostgreSQL supported through DATABASE_URL. Vectors stored as float32 bytes',dsa:'Indexes are caches, never the only copy of the data.'},
+{id:'src',n:'VietJobs Dataset',sub:'Open Vietnamese job ads',k:'ing',l:'i',p:[5.3,5.0,-3.3],what:'48,092 raw job ads (VinNLP, MIT licence). Cleaning and de-duplication keep 35,404 unique ads; a 5,000-job sample ships with the repository for development.',stack:'CSV under data/raw (not committed)'},
+{id:'queue',n:'Ingestion Queue',sub:'FIFO deque',k:'ing',l:'i',p:[5.3,4.0,-3.3],what:'Holds import tasks in arrival order so the web request path never waits on data work.',stack:'collections.deque',dsa:'Enqueue and dequeue are O(1).'},
+{id:'worker',n:'Background Worker',sub:'Off the request path',k:'ing',l:'i',p:[5.3,3.0,-3.3],what:'Pulls tasks from the queue and runs the ingestion pipeline in batches.',stack:'Python worker process'},
+{id:'clean',n:'Clean & Normalise',sub:'Dedupe · skills · salary',k:'ing',l:'i',p:[5.3,2.0,-3.3],what:'Validates records, parses salary, maps skill aliases to canonical names, and removes duplicates by content hash.',stack:'Python standard library (csv, re, unicodedata); alias hash map from config/skill_aliases.json, no fuzzy matching',dsa:'Hash set of content fingerprints, O(1) duplicate check.'},
+{id:'embed',n:'Job Embeddings',sub:'Generated once, stored',k:'ing',l:'i',p:[5.3,0.9,-3.3],what:'Creates one vector per job at ingestion time and persists it. Never recomputed per search.',stack:'fastembed batch encode (256 jobs per batch), offline'},
+{id:'bench',n:'Benchmark Module',sub:'Baselines vs optimised',k:'ev',l:'e',p:[-5.3,3.4,3.3],what:'Runs linear scan, recursive binary search, and bubble, insertion, merge, quick and heap sort against the optimised path on identical inputs.',stack:'scripts/run_benchmarks.py: time.perf_counter, statistics, NumPy',dsa:'Baselines live here only and never run in production.'},
+{id:'rep',n:'Performance Reports',sub:'Latency · Precision@K',k:'ev',l:'e',p:[-5.3,2.0,3.3],what:'Median and p95 latency and comparison counts, shown on the Insights page. Precision@K, Recall@K and F1@K are in docs/evaluation-report.md.',stack:'CSV and JSON reports'}
+];
+const B={};N.forEach(n=>{n.w=n.w||2.6;n.h=n.h||.8;B[n.id]=n});
+const E=[['user','ui','o'],['ui','api','o'],['api','orch','o'],['orch','ai','o'],['ai','dsa','o'],['orch','db','o'],['db','dsa','o'],['dsa','expl','o'],
+['expl','orch','r'],['orch','api','r'],['api','ui','r'],['ui','user','r'],
+['src','queue','i'],['queue','worker','i'],['worker','clean','i'],['clean','embed','i'],['embed','db','i'],['clean','dsa','i'],
+['bench','dsa','e'],['bench','rep','e']];
+const SAT=['Hash map','Hash set','Inverted index','Min-heap','AVL tree','Binary search'];
+const PL=[{l:'o',x:[-5,5],z:[-1.7,1.7]},{l:'i',x:[3.5,7.1],z:[-5,-1.9]},{l:'e',x:[-7.1,-3.5],z:[1.9,5]}];
+const FY=-1.15,T=[0,2.4,0];
+let W,H,F,yaw=.62,pitch=.38,yawT=null,pitchT=null,zoom=1,mode='all',sel=null,orbit=!RM,idle=0,hits=[],th={};
+const dust=Array.from({length:70},()=>[(Math.random()-.5)*16,Math.random()*8-1,(Math.random()-.5)*10,Math.random()*.7+.3]);
+
+function readTheme(){const s=getComputedStyle(document.documentElement);['bg1','bg2','fg','mut','line','floor','pk','evalpk'].forEach(k=>th[k]=s.getPropertyValue('--'+k).trim())}
+function resize(){const d=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);F=Math.max(Math.min(W*.92,H*1.65),560);readTheme()}
+function P(x,y,z){x-=T[0];y-=T[1];z-=T[2];const c=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const x1=x*c+z*s,z1=-x*s+z*c,y1=y*cp-z1*sp,dz=18-(y*sp+z1*cp),k=F/dz*zoom;return{x:W/2+x1*k,y:H/2-y1*k,s:k,z:dz}}
+function bez(a,b,t){const u=1-t,L=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2+.25+L*.07,(a[2]+b[2])/2];
+ return[0,1,2].map(i=>u*u*a[i]+2*u*t*m[i]+t*t*b[i])}
+function active(e){return mode==='all'||(mode==='online'&&(e[2]==='o'||e[2]==='r'))||(mode==='ingest'&&e[2]==='i')||(mode==='eval'&&e[2]==='e')}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
+function pos(n,t){const bob=RM?0:Math.sin(t*1.1+n.p[1]*2+n.p[0])*.05;return[n.p[0],n.p[1]+bob,n.p[2]]}
+
+function drawFloor(t){PL.forEach(p=>{const c=[[p.x[0],p.z[0]],[p.x[1],p.z[0]],[p.x[1],p.z[1]],[p.x[0],p.z[1]]].map(q=>P(q[0],FY,q[1]));
+ ctx.beginPath();c.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.closePath();ctx.fillStyle=th.floor;ctx.fill();ctx.strokeStyle=th.line;ctx.lineWidth=1;ctx.stroke();
+ ctx.beginPath();for(let x=p.x[0];x<=p.x[1]+.01;x+=.8){const a=P(x,FY,p.z[0]),b=P(x,FY,p.z[1]);ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}
+ for(let z=p.z[0];z<=p.z[1]+.01;z+=.8){const a=P(p.x[0],FY,z),b=P(p.x[1],FY,z);ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}
+ ctx.globalAlpha=.35;ctx.stroke();ctx.globalAlpha=1;
+ const q=P(p.x[0]+.15,FY,p.z[1]-.1);ctx.fillStyle=th.mut;ctx.font='500 '+Math.max(9,q.s*.17)+'px "DM Sans",system-ui';ctx.textAlign='left';ctx.fillText(LANE[p.l],q.x,q.y)})}
+
+function drawEdges(t){E.forEach(e=>{const a=pos(B[e[0]],t),b=pos(B[e[1]],t),on=active(e)||(sel&&(sel===e[0]||sel===e[1]));
+ ctx.beginPath();for(let i=0;i<=18;i++){const q=bez(a,b,i/18),s=P(q[0],q[1],q[2]);i?ctx.lineTo(s.x,s.y):ctx.moveTo(s.x,s.y)}
+ ctx.strokeStyle=th.line;ctx.globalAlpha=on?.95:.18;ctx.lineWidth=e[2]==='r'?1:1.6;ctx.setLineDash(e[2]==='r'?[4,4]:[]);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+ if(!on)return;const sp=RM?.07:.2+(e[0].length%3)*.03;
+ for(let k=0;k<3;k++){const ph=(t*sp+k/3+e[0].length*.13)%1;
+  for(let tr=0;tr<4;tr++){const u=ph-tr*.018;if(u<0)continue;const q=bez(a,b,u),s=P(q[0],q[1],q[2]),r=Math.max(2.4,s.s*.065)*(1-tr*.17);
+   const col=e[2]==='i'?'#9DC88D':e[2]==='e'?th.evalpk:'#F1B24A';
+   ctx.globalAlpha=tr?0.28-tr*.05:1;ctx.beginPath();ctx.arc(s.x,s.y,r,0,7);
+   if(e[2]==='r'){ctx.lineWidth=1.8;ctx.strokeStyle=col;ctx.stroke()}else{ctx.fillStyle=col;ctx.fill();if(!tr){ctx.lineWidth=1;ctx.strokeStyle=th.pk;ctx.stroke()}}}
+  ctx.globalAlpha=1}})}
+
+function nodeItems(t,out){N.forEach(n=>{const w=pos(n,t),c=P(w[0],w[1],w[2]);out.push({z:c.z,f:()=>drawNode(n,w,c,t)})})
+ if(!RM||true){const d=B.dsa,w=pos(d,t);SAT.forEach((s,i)=>{const a=t*.55+i*Math.PI*2/SAT.length,r=1.9,
+  x=w[0]+Math.cos(a)*r*1.35,z=w[2]+Math.sin(a)*r*.62,y=w[1]+.05,c=P(x,y,z);out.push({z:c.z,f:()=>drawSat(s,c)})})}}
+
+function inMode(n){if(mode==='all')return true;return E.some(e=>active(e)&&(e[0]===n.id||e[1]===n.id))}
+function drawSat(s,c){const r=Math.max(3,c.s*.11);ctx.globalAlpha=mode==='all'||mode==='online'||mode==='eval'?1:.35;
+ ctx.beginPath();ctx.arc(c.x,c.y,r,0,7);ctx.fillStyle='#F1B24A';ctx.fill();ctx.lineWidth=1;ctx.strokeStyle=th.pk;ctx.stroke();
+ ctx.font='500 '+Math.max(9,c.s*.16)+'px "DM Sans",system-ui';ctx.textAlign='center';ctx.fillStyle=th.fg;ctx.fillText(s,c.x,c.y-r-4);ctx.globalAlpha=1}
+
+function drawNode(n,w,c,t){const on=inMode(n)||sel===n.id,col=KC[n.k],bw=n.w*c.s,bh=n.h*c.s,x=c.x-bw/2,y=c.y-bh/2;
+ ctx.globalAlpha=on?1:.28;
+ const fl=P(w[0],FY,w[2]);ctx.beginPath();ctx.ellipse(fl.x,fl.y,bw*.38,bw*.07,0,0,7);ctx.fillStyle='rgba(0,0,0,.18)';ctx.fill();
+ ctx.setLineDash([2,5]);ctx.strokeStyle=th.line;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(c.x,c.y+bh/2);ctx.lineTo(fl.x,fl.y);ctx.stroke();ctx.setLineDash([]);
+ const bk=P(w[0],w[1],w[2]-.42),dx=bk.x-c.x,dy=bk.y-c.y;
+ for(let i=7;i>=1;i--){const f=i/7;rr(x+dx*f,y+dy*f,bw,bh,bh*.22);ctx.fillStyle=col[0];ctx.fill();ctx.fillStyle='rgba(0,0,0,'+(.18+.3*f)+')';ctx.fill()}
+ if(n.core){const g=RM?.5:(Math.sin(t*2.2)+1)/2;ctx.lineWidth=2+g*3;ctx.strokeStyle='#F1B24A';rr(x-4,y-4,bw+8,bh+8,bh*.28);ctx.stroke()}
+ rr(x,y,bw,bh,bh*.22);ctx.fillStyle=col[0];ctx.fill();ctx.lineWidth=sel===n.id?3:1;ctx.strokeStyle=sel===n.id?'#F1B24A':th.line;ctx.stroke();
+ let fs=Math.max(9,c.s*.215);ctx.font='700 '+fs+'px "Bricolage Grotesque",system-ui';
+ const m=ctx.measureText(n.n).width;if(m>bw*.9)fs*=bw*.9/m;
+ ctx.font='700 '+fs+'px "Bricolage Grotesque",system-ui';ctx.textAlign='center';ctx.fillStyle=col[1];
+ if(c.s>40){ctx.fillText(n.n,c.x,c.y-bh*.04);let sf=Math.max(8,c.s*.14);ctx.font='400 '+sf+'px "DM Sans",system-ui';const m2=ctx.measureText(n.sub).width;if(m2>bw*.92)sf*=bw*.92/m2;ctx.font='400 '+sf+'px "DM Sans",system-ui';ctx.globalAlpha*=.85;ctx.fillText(n.sub,c.x,c.y+bh*.27)}
+ else ctx.fillText(n.n,c.x,c.y+fs*.35);
+ ctx.globalAlpha=1;hits.push({id:n.id,x,y,w:bw,h:bh})}
+
+function drawBg(){const g=ctx.createRadialGradient(W*.5,H*.45,20,W*.5,H*.5,Math.max(W,H)*.8);g.addColorStop(0,th.bg1);g.addColorStop(1,th.bg2);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+function drawDust(t){ctx.fillStyle=th.mut;dust.forEach(d=>{const y=RM?d[1]:((d[1]+1+t*.15*d[3])%8)-1,s=P(d[0],y,d[2]);ctx.globalAlpha=.18+d[3]*.2;ctx.beginPath();ctx.arc(s.x,s.y,Math.max(.8,s.s*.018),0,7);ctx.fill()});ctx.globalAlpha=1}
+
+let last=performance.now(),clock=0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
+ if(yawT!==null){yaw+=(yawT-yaw)*.09;pitch+=(pitchT-pitch)*.09;if(Math.abs(yawT-yaw)<.002&&Math.abs(pitchT-pitch)<.002)yawT=null}
+ else if(orbit&&!drag&&idle<=0)yaw+=dt*.07;
+ idle-=dt;hits=[];drawBg();drawFloor(clock);drawDust(clock);drawEdges(clock);
+ const it=[];nodeItems(clock,it);it.sort((a,b)=>b.z-a.z).forEach(o=>o.f());requestAnimationFrame(frame)}
+
+let drag=false,moved=0,px=0,py=0;
+cv.addEventListener('pointerdown',e=>{drag=true;moved=0;px=e.clientX;py=e.clientY;yawT=null;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);yaw-=dx*.006;pitch=Math.max(.05,Math.min(1.38,pitch+dy*.005));idle=5});
+cv.addEventListener('pointerup',e=>{drag=false;if(moved<6){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ for(let i=hits.length-1;i>=0;i--){const h=hits[i];if(x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h){select(h.id);return}}select(null)}});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.55,Math.min(2.4,zoom*(e.deltaY>0?.93:1.07)));idle=5},{passive:false});
+addEventListener('resize',resize);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>setTimeout(readTheme,30));
+
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{const v=b.dataset.view.split(',');yawT=+v[0];pitchT=+v[1];idle=6});
+$('#orbit').onclick=e=>{orbit=!orbit;e.currentTarget.setAttribute('aria-pressed',orbit)};
+$('#theme').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';readTheme()};
+const pick=$('#pick');pick.innerHTML='<option value="">Overview</option>'+N.map(n=>`<option value="${n.id}">${n.n}</option>`).join('');
+pick.onchange=()=>select(pick.value||null);
+
+function select(id){sel=id;pick.value=id||'';const d=$('#detail');
+ if(!id){d.innerHTML='<h2>How a search flows</h2><div class="tag">Select any block to inspect it</div><dl><dt>Search request</dt><dd>The candidate’s profile travels down the middle lane. Skills are looked up in the inverted index, scored, and only the best K are kept by a bounded min-heap.</dd><dt>Ingestion</dt><dd>The back lane cleans VietJobs records and stores vectors once, so searches stay fast.</dd><dt>Benchmarks</dt><dd>The front-left lane proves the optimised path beats the baselines.</dd></dl>';return}
+ const n=B[id],nb=[...new Set(E.filter(e=>e[0]===id||e[1]===id).map(e=>e[0]===id?e[1]:e[0]))];
+ d.innerHTML=`<h2>${n.n}</h2><div class="tag">${LANE[n.l]}</div><dl><dt>What it does</dt><dd>${n.what}</dd><dt>Built with</dt><dd>${n.stack}</dd>${n.dsa?`<dt>Algorithmic detail</dt><dd>${n.dsa}</dd>`:''}<dt>Connected to</dt><dd><div class="chips">${nb.map(x=>`<button data-go="${x}">${B[x].n}</button>`).join('')}</div></dd></dl>`;
+ d.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>select(b.dataset.go))}
+resize();select(null);requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
